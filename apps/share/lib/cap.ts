@@ -46,12 +46,15 @@ export type CapUpload = {
 };
 
 export class CapApiError extends Error {
-	constructor(
-		readonly status: number,
-		readonly code: string,
-		readonly retryAfter: string | null,
-	) {
+	readonly status: number;
+	readonly code: string;
+	readonly retryAfter: string | null;
+
+	constructor(status: number, code: string, retryAfter: string | null) {
 		super(`Cap API answered ${status} ${code}`);
+		this.status = status;
+		this.code = code;
+		this.retryAfter = retryAfter;
 	}
 }
 

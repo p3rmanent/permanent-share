@@ -26,7 +26,8 @@ export async function POST(request: Request) {
 		return new Response(null, { status: 400 });
 	}
 
-	const event = JSON.parse(rawBody) as CapEvent;
+	const event = parseEvent(rawBody);
+	if (!event) return new Response(null, { status: 400 });
 	const capId = (event.data as { id?: unknown } | null)?.id;
 	if (event.type.startsWith("video.") && typeof capId === "string") {
 		after(async () => {
@@ -35,6 +36,15 @@ export async function POST(request: Request) {
 		});
 	}
 	return new Response(null, { status: 200 });
+}
+
+function parseEvent(rawBody: string) {
+	try {
+		const event: CapEvent | null = JSON.parse(rawBody);
+		return typeof event?.type === "string" ? event : null;
+	} catch {
+		return null;
+	}
 }
 
 // Reads the raw body and stops as soon as it passes the limit, so a request

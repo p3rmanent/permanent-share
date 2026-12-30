@@ -4,6 +4,10 @@ import { openRangeProxy } from "./range-proxy.ts";
 
 export type CutRange = { start: number; end: number };
 
+// Long cuts use less work per frame, so 20 minutes of 1440p also fit into one
+// function run on a single CPU. The file is larger but stays as sharp.
+const LONG_SECONDS = 10 * 60;
+
 const DONE = /^out_time_us=(\d+)$/;
 
 export async function cutVideo(options: {
@@ -15,6 +19,7 @@ export async function cutVideo(options: {
 }) {
 	const { range, signal } = options;
 	const length = range.end - range.start;
+	const long = length > LONG_SECONDS;
 	const proxy = await openRangeProxy(options.sourceUrl);
 	const child = spawn(
 		options.ffmpegPath,
@@ -43,9 +48,10 @@ export async function cutVideo(options: {
 			"-c:v",
 			"libx264",
 			"-preset",
-			"superfast",
+			long ? "ultrafast" : "superfast",
 			"-crf",
 			"18",
+			...(long ? ["-fpsmax", "30"] : []),
 			"-pix_fmt",
 			"yuv420p",
 			"-g",

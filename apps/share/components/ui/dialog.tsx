@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useId, useRef } from "react";
+import { type ReactNode, useId, useLayoutEffect, useRef } from "react";
 import ui from "./ui.module.css";
 
 export function Dialog({
@@ -15,7 +15,7 @@ export function Dialog({
 	const ref = useRef<HTMLDialogElement>(null);
 	const heading = useId();
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const dialog = ref.current;
 		dialog?.showModal();
 		return () => dialog?.close();

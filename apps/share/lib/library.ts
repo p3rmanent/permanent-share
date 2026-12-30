@@ -40,6 +40,11 @@ const stateOf = (status: string | null): LibraryVideo["state"] =>
 			? "failed"
 			: "waiting";
 
+const wholeWords = (snippet: string | null, query: string) =>
+	snippet && snippet.toLowerCase().indexOf(query.toLowerCase()) >= 50
+		? snippet.replace(/^\S*\s+/, "")
+		: snippet;
+
 const likePattern = (text: string) =>
 	`%${text.replace(/[\\%_]/g, (sign) => `\\${sign}`)}%`;
 
@@ -86,6 +91,7 @@ export async function listVideos(filter: {
 		.slice(0, PAGE_SIZE)
 		.map(({ status, createdAt, ...row }) => ({
 			...row,
+			snippet: wholeWords(row.snippet, filter.query),
 			url: videoUrl(row.id),
 			createdAt: new Date(createdAt).toISOString(),
 			state: stateOf(status),

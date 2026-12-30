@@ -268,6 +268,7 @@ export async function syncAsset(assetId: string, force = false) {
 			ON CONFLICT DO NOTHING
 		), forgotten AS (
 			DELETE FROM transcripts WHERE asset_id IN (SELECT id FROM replaced)
+				AND (provider_id IS NULL OR provider_deleted_at IS NOT NULL)
 		)
 		SELECT id, video_id AS "videoId", kind, cap_id AS "capId", status, error,
 			hls_url AS "hlsUrl", mp4_url AS "mp4Url", poster_url AS "posterUrl",
@@ -310,6 +311,7 @@ export async function deleteVideo(id: string) {
 			RETURNING a.id, a.cap_id
 		), forgotten AS (
 			DELETE FROM transcripts WHERE asset_id IN (SELECT id FROM gone)
+				AND (provider_id IS NULL OR provider_deleted_at IS NOT NULL)
 		)
 		INSERT INTO cap_deletions (cap_id)
 		SELECT cap_id FROM gone WHERE cap_id IS NOT NULL
