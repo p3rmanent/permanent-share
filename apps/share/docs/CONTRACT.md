@@ -27,11 +27,11 @@ JSON in and out. Bearer token required. Errors: `{ "error": "<code>" }`. Unknown
 | `POST /api/app/videos` | `{ title, clientKey, source? }` | `{ id, url }`. The same `clientKey` returns the same video, so retrying is safe |
 | `GET /api/app/videos/:id` | | `{ id, url, title, state, error }` |
 | `PATCH /api/app/videos/:id` | `{ title }` | same as `GET` |
-| `DELETE /api/app/videos/:id` | | `204`. Also used when a recording is cancelled |
+| `DELETE /api/app/videos/:id` | | `204`. Also used when a recording is cancelled. The files at Cap Infra follow right after, and are tried again until they are gone |
 | `POST /api/app/videos/:id/upload` | `{ restart? }` | `{ capVideoId, token, uploadUrl, expiresAt }` |
 | `POST /api/app/videos/:id/uploaded` | `{ durationSeconds?, width?, height? }` | same as `GET` |
 
-`state` is `waiting`, `processing`, `ready`, `failed` or `deleted`.
+`state` is `waiting`, `processing`, `ready`, `failed` or `deleted`. An upload that is not finished after 7 days becomes `failed` with `upload_expired`; `POST …/upload` starts a new one. More than 200 new videos or 300 upload calls in an hour answer `429`.
 
 **Upload order**
 
@@ -72,9 +72,11 @@ A change outside your part: keep it tiny and name it in your report.
 - `lib/db.ts`: `sql`. `lib/auth.ts`: `currentUser()` for pages, `requestUser(request)` for APIs.
 - `lib/videos.ts`: create, read, upload, delete, and `syncAsset`, the only place that marks an asset ready.
 - `lib/on-ready.ts`: `onAssetReady(asset)` runs once per asset. Transcription starts here.
+- `lib/trim.ts` cuts with ffmpeg in one request, without a temporary file, and uploads while it cuts. The video keeps playing its old asset until the new one is ready.
+- `cap_deletions` holds everything that has to go at Cap Infra. Never call its delete directly: use `queueCapDeletion`. `lib/care.ts` runs every hour at `/api/cron/care` and repeats whatever did not finish.
 - `lib/transcripts.ts`: one row per asset. AssemblyAI calls `/api/webhooks/assembly`, signed per asset. A missed call is caught when someone opens the transcript, and by `/api/cron/transcripts` every hour. Not more often: each run wakes the free database, which has a monthly limit on awake time. That sweep also starts transcripts that never started, retries failures and removes the text of deleted videos. AssemblyAI's copy is deleted once ours is saved.
 - Pages for viewers read our database only. Checks with Cap Infra happen after the answer is sent.
 
 ## Environment
 
-`DATABASE_URL`, `CAP_SECRET_KEY`, `CAP_WEBHOOK_SECRET`, `ASSEMBLY_API_KEY`, `CRON_SECRET` (Vercel sends it with the sweep), `SITE_URL`, and later `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Google sign-in appears by itself when both exist.
+`DATABASE_URL`, `CAP_SECRET_KEY`, `CAP_WEBHOOK_SECRET`, `ASSEMBLY_API_KEY`, `CRON_SECRET` (Vercel sends it with both hourly checks), `SITE_URL`, and later `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Google sign-in appears by itself when both exist.

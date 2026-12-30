@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { sql } from "@/lib/db";
+import type { GooglePerson } from "@/lib/google";
 import { hashToken, newId, newToken } from "@/lib/ids";
 
 export type User = {
@@ -59,8 +60,11 @@ export async function createSession(
 }
 
 export async function startWebSession(userId: string) {
+	const jar = await cookies();
+	const previous = jar.get(SESSION_COOKIE)?.value;
 	const token = await createSession(userId, "web", null);
-	(await cookies()).set(SESSION_COOKIE, token, {
+	if (previous) await revokeToken(previous);
+	jar.set(SESSION_COOKIE, token, {
 		httpOnly: true,
 		secure,
 		sameSite: "lax",
@@ -69,13 +73,14 @@ export async function startWebSession(userId: string) {
 	});
 }
 
+const revokeToken = (token: string) =>
+	sql`UPDATE sessions SET revoked_at = now() WHERE token_hash = ${hashToken(token)} AND revoked_at IS NULL`;
+
 export async function endWebSession() {
 	const jar = await cookies();
 	const token = jar.get(SESSION_COOKIE)?.value;
-	if (token) {
-		await sql`UPDATE sessions SET revoked_at = now() WHERE token_hash = ${hashToken(token)}`;
-	}
-	jar.delete(SESSION_COOKIE);
+	if (token) await revokeToken(token);
+	jar.set(SESSION_COOKIE, "", { httpOnly: true, secure, path: "/", maxAge: 0 });
 }
 
 export async function redeemLoginLink(token: string) {
@@ -87,9 +92,26 @@ export async function redeemLoginLink(token: string) {
 	return link?.userId ?? null;
 }
 
-export function safeNext(next: string | null | undefined) {
-	if (!next?.startsWith("/") || next.startsWith("//") || next.includes("\\")) {
-		return "/library";
-	}
-	return next;
+export async function claimState(state: string) {
+	const [first] = await sql`
+		INSERT INTO used_sign_ins (state_hash) VALUES (${hashToken(state)})
+		ON CONFLICT DO NOTHING RETURNING state_hash`;
+	return Boolean(first);
+}
+
+export async function userForGoogle(person: GooglePerson) {
+	const [known] = await sql<{ id: string; blocked: boolean }>`
+		UPDATE users SET name = ${person.name}, picture_url = ${person.pictureUrl}
+		WHERE google_sub = ${person.sub}
+		RETURNING id, blocked_at IS NOT NULL AS blocked`;
+	if (known) return known.blocked ? "blocked" : { id: known.id };
+	const [row] = await sql<{ id: string; blocked: boolean }>`
+		INSERT INTO users AS u (id, email, name, picture_url, google_sub)
+		VALUES (${newId()}, ${person.email}, ${person.name}, ${person.pictureUrl}, ${person.sub})
+		ON CONFLICT (email) DO UPDATE SET google_sub = excluded.google_sub,
+			name = excluded.name, picture_url = excluded.picture_url
+		WHERE u.google_sub IS NULL
+		RETURNING id, blocked_at IS NOT NULL AS blocked`;
+	if (!row) return "other_account";
+	return row.blocked ? "blocked" : { id: row.id };
 }

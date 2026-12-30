@@ -1,3 +1,5 @@
+> **Permanent Share** is Permanent's version of Cap. What we added and how to run it: [apps/share/README.md](apps/share/README.md). Everything below is Cap's own README.
+
 <p align="center">
 	<img width="150" height="150" src="https://github.com/CapSoftware/Cap/blob/main/apps/desktop-gpui/icons/Square310x310Logo.png" alt="Cap logo">
 </p>

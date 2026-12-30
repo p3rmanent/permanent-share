@@ -6,6 +6,10 @@
 	"buildCommand": "bun run build",
 	"crons": [
 		{
+			"path": "/api/cron/care",
+			"schedule": "17 * * * *"
+		},
+		{
 			"path": "/api/cron/transcripts",
 			"schedule": "17 * * * *"
 		}

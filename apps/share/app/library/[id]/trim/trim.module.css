@@ -1,0 +1,138 @@
+.main {
+	max-width: 960px;
+	padding: 16px 20px 80px;
+}
+
+.main h1 {
+	margin: 0 0 20px;
+	font-size: 24px;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	overflow-wrap: anywhere;
+}
+
+.editor {
+	display: grid;
+	gap: 20px;
+}
+
+.video {
+	display: block;
+	width: 100%;
+	max-height: 50vh;
+	border-radius: var(--radius);
+	background: #000000;
+}
+
+.controls {
+	display: grid;
+	gap: 16px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.track {
+	position: relative;
+	height: 56px;
+	margin: 0 14px;
+	border-radius: 8px;
+	background: var(--surface);
+}
+
+.track[data-off="true"] {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.kept {
+	position: absolute;
+	inset: 0;
+	border: solid var(--accent);
+	border-width: 3px 0;
+	background: var(--line);
+}
+
+.now {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	margin-left: -1px;
+	background: var(--text);
+}
+
+.start,
+.end {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 28px;
+	background: var(--accent);
+	cursor: ew-resize;
+	touch-action: none;
+}
+
+.start {
+	margin-left: -28px;
+	border-radius: 8px 0 0 8px;
+}
+
+.end {
+	border-radius: 0 8px 8px 0;
+}
+
+.start::after,
+.end::after {
+	content: "";
+	position: absolute;
+	inset: 18px 13px;
+	background: var(--accent-text);
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.times {
+	margin: 0 0 0 auto;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.working,
+.done {
+	display: grid;
+	gap: 12px;
+}
+
+.working p {
+	margin: 0;
+}
+
+.working progress {
+	width: 100%;
+	accent-color: var(--accent);
+}
+
+.done h2 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 500;
+}
+
+.help {
+	margin: 0;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+@media (hover: none) {
+	.help {
+		display: none;
+	}
+}

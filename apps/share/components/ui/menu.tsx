@@ -1,0 +1,83 @@
+"use client";
+
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import ui from "./ui.module.css";
+
+const STEPS: Record<string, (index: number, count: number) => number> = {
+	ArrowDown: (index, count) => (index + 1) % count,
+	ArrowUp: (index, count) => (index - 1 + count) % count,
+	Home: () => 0,
+	End: (_index, count) => count - 1,
+};
+
+export function Menu({
+	label,
+	children,
+}: {
+	label: string;
+	children: ReactNode;
+}) {
+	const [open, setOpen] = useState(false);
+	const root = useRef<HTMLDivElement>(null);
+	const button = useRef<HTMLButtonElement>(null);
+	const id = useId();
+
+	useEffect(() => {
+		if (!open) return;
+		root.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus();
+		const outside = (event: PointerEvent) => {
+			if (!root.current?.contains(event.target as Node)) setOpen(false);
+		};
+		document.addEventListener("pointerdown", outside);
+		return () => document.removeEventListener("pointerdown", outside);
+	}, [open]);
+
+	return (
+		<div className={ui.menu} ref={root}>
+			<button
+				ref={button}
+				type="button"
+				className={ui.button}
+				aria-haspopup="menu"
+				aria-expanded={open}
+				aria-controls={open ? id : undefined}
+				aria-label={label}
+				onClick={() => setOpen(!open)}
+			>
+				•••
+			</button>
+			{open && (
+				<div
+					id={id}
+					role="menu"
+					tabIndex={-1}
+					aria-label={label}
+					className={ui.items}
+					onClick={() => {
+						setOpen(false);
+						button.current?.focus();
+					}}
+					onKeyDown={(event) => {
+						if (event.key === "Escape" || event.key === "Tab") {
+							setOpen(false);
+							button.current?.focus();
+							return;
+						}
+						const step = STEPS[event.key];
+						if (!step) return;
+						event.preventDefault();
+						const items = [
+							...event.currentTarget.querySelectorAll<HTMLElement>(
+								"[role=menuitem]",
+							),
+						];
+						const index = items.indexOf(document.activeElement as HTMLElement);
+						items[step(index, items.length)]?.focus();
+					}}
+				>
+					{children}
+				</div>
+			)}
+		</div>
+	);
+}
