@@ -682,7 +682,7 @@ mod tests {
         let key = trusted_key(UPDATER_PUBLIC_KEY).unwrap();
         assert_eq!(
             key.untrusted_comment(),
-            Some("untrusted comment: minisign public key: E290397E72EBDE93")
+            Some("untrusted comment: minisign public key: A574ED840E8CBFF9")
         );
     }
 

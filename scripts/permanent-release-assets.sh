@@ -24,8 +24,8 @@ archive="$out/Permanent-Share-$version.app.tar.gz"
 dmg="$out/Permanent-Share-$version.dmg"
 
 COPYFILE_DISABLE=1 tar -C "$bundle/macos" -czf "$archive" "Permanent Share.app"
-TAURI_SIGNING_PRIVATE_KEY="$(cat "$signing_dir/updater.key")" \
-	TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$(cat "$signing_dir/updater-password.txt")" \
+TAURI_PRIVATE_KEY_PATH="$signing_dir/updater.key" \
+	TAURI_PRIVATE_KEY_PASSWORD="$(cat "$signing_dir/updater-password.txt")" \
 	bunx tauri signer sign "$archive" > /dev/null
 
 ditto "$app" "$out/dmg/Permanent Share.app"
