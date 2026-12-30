@@ -364,11 +364,7 @@ impl Combiner {
             .ok_or_else(|| invalid("MP4 fragment is empty"))?;
         for item in boxes(&data, moof.body)? {
             match &item.kind {
-                b"mfhd" => put(
-                    &mut data,
-                    item.body.start + 4,
-                    &self.sequence.to_be_bytes(),
-                )?,
+                b"mfhd" => put(&mut data, item.body.start + 4, &self.sequence.to_be_bytes())?,
                 b"traf" => {
                     let tfhd = child(&data, &item, b"tfhd")?.body.start;
                     put(&mut data, tfhd + 4, &track_id.to_be_bytes())?;

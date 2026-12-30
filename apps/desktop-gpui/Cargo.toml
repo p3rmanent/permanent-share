@@ -5,7 +5,7 @@
 # gpui's tree does not want.
 [workspace]
 resolver = "2"
-members = [".", "kernels", "i18n-build", "glass", "notes", "notes-ui", "calendar", "meetings", "meeting-platform", "diarize", "nano-metal"]
+members = [".", "kernels", "i18n-build", "glass", "notes", "notes-ui", "calendar", "meetings", "meeting-platform", "diarize", "nano-metal", "share-upload"]
 
 [package]
 name = "cap-desktop-gpui"
@@ -34,6 +34,7 @@ cap-meetings = { path = "meetings" }
 cap-meeting-platform = { path = "meeting-platform" }
 cap-calendar = { path = "calendar" }
 cap-diarize = { path = "diarize" }
+permanent-share-upload = { path = "share-upload" }
 cap-notes = { path = "notes" }
 cap-notes-ui = { path = "notes-ui" }
 iana-time-zone = "0.1"

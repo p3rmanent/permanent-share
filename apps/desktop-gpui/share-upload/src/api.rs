@@ -70,6 +70,12 @@ pub(crate) async fn refusal(response: reqwest::Response) -> Error {
         return Error::Offline(format!("the server answered {status}"));
     }
     let body = response.json::<Value>().await.unwrap_or_default();
+    if body.get("fileRemoved").and_then(Value::as_bool) == Some(true) {
+        return Error::Refused {
+            status: status.as_u16(),
+            code: "file_removed".into(),
+        };
+    }
     let code = ["code", "error"]
         .iter()
         .find_map(|key| body.get(key).and_then(Value::as_str))

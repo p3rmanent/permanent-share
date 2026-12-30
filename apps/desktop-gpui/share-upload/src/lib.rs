@@ -8,4 +8,4 @@ pub mod upload;
 
 pub use api::{Client, CreatedVideo, Error, Me, Video, VideoState};
 pub use combine::{Combiner, Segment, Track};
-pub use upload::{Finish, Source, upload};
+pub use upload::{Finish, Options, Source, upload};

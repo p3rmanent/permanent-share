@@ -37,6 +37,13 @@ impl UploadProgress {
             })
     }
 
+    pub fn emptied(&self) -> Self {
+        Self {
+            video_id: self.video_id.clone(),
+            ..Self::default()
+        }
+    }
+
     pub fn save(&self, path: &Path) -> io::Result<()> {
         let temporary = path.with_extension("json.tmp");
         let mut file = std::fs::File::create(&temporary)?;
