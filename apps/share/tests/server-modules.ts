@@ -6,6 +6,7 @@ const root = new URL("../", import.meta.url).href;
 const empty = "data:text/javascript,";
 const stand: Record<string, string> = {
 	"server-only": empty,
+	"next/cache": `${empty}export const revalidatePath = (path) => globalThis.refreshed.push(path)`,
 	"next/server": `${empty}export const after = (work) => globalThis.afterWork.push(work)`,
 	"@/lib/on-ready": `${empty}export const onAssetReady = async (asset) => globalThis.readyAssets.push(asset.id)`,
 };

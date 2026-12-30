@@ -13,10 +13,15 @@ const skip =
 	!process.env.SITE_TEST ||
 	!process.env.SITE_URL?.startsWith("http://localhost:");
 
-type Shared = { afterWork: (() => unknown)[]; readyAssets: string[] };
+type Shared = {
+	afterWork: (() => unknown)[];
+	readyAssets: string[];
+	refreshed: string[];
+};
 const shared = globalThis as unknown as Shared;
 shared.afterWork = [];
 shared.readyAssets = [];
+shared.refreshed = [];
 
 const cap = {
 	down: false,
@@ -127,6 +132,7 @@ beforeEach(() => {
 	cap.deleted = [];
 	shared.afterWork.length = 0;
 	shared.readyAssets.length = 0;
+	shared.refreshed.length = 0;
 });
 
 after(async () => {
@@ -142,6 +148,7 @@ test("a failed deletion is kept and tried again", { skip }, async () => {
 	const { video, capId } = await addVideo({ status: "ready", mp4: "x" });
 	cap.down = true;
 	await videos.deleteVideo(video);
+	assert.deepEqual(shared.refreshed, [`/${video}`]);
 	await shared.afterWork[0]?.();
 	assert.equal((await load(video)).state, "deleted");
 	const kept = await deletionOf(capId);
@@ -248,5 +255,6 @@ test(
 		assert.deepEqual(old, { status: "deleted", mp4_url: null });
 		assert.ok(cap.deleted.includes(capId));
 		assert.deepEqual(shared.readyAssets, [job.assetId]);
+		assert.deepEqual(shared.refreshed, [`/${video}`]);
 	},
 );

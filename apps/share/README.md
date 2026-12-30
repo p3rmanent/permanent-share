@@ -36,6 +36,7 @@ Put the settings in `.env.local`, which git ignores:
 | `CRON_SECRET` | Long random text. Vercel sends it with the scheduled checks |
 | `SITE_URL` | `http://localhost:3000` here, `https://share.prmnt.is` live |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in, see below |
+| `TALK_TO_US_URL`, `TALK_TO_US_LABEL` | Optional link on the watch page |
 
 Never develop against the live database. At Permanent, `node scripts/dev-db.mjs <name>` makes a separate one and writes `.env.local`.
 
