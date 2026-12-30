@@ -59,6 +59,7 @@ export async function capApi<T>(
 	method: "GET" | "POST" | "DELETE",
 	path: string,
 	body?: unknown,
+	idempotencyKey?: string,
 ): Promise<T> {
 	const secretKey = process.env.CAP_SECRET_KEY;
 	if (!secretKey) throw new Error("CAP_SECRET_KEY is not set");
@@ -66,11 +67,13 @@ export async function capApi<T>(
 		Authorization: `Bearer ${secretKey}`,
 	};
 	if (body !== undefined) headers["Content-Type"] = "application/json";
+	if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
 	const response = await fetch(`${CAP_ORIGIN}/api/developer/v1${path}`, {
 		method,
 		headers,
 		body: body === undefined ? undefined : JSON.stringify(body),
 		cache: "no-store",
+		signal: AbortSignal.timeout(10_000),
 	});
 	const json = (await response.json().catch(() => null)) as {
 		data?: T;
@@ -84,22 +87,4 @@ export async function capApi<T>(
 		);
 	}
 	return json.data as T;
-}
-
-export const videoPath = (videoId: string, userId: string, suffix = "") =>
-	`/videos/${encodeURIComponent(videoId)}${suffix}?userId=${encodeURIComponent(userId)}`;
-
-export function errorResponse(error: unknown) {
-	if (error instanceof CapApiError) {
-		const headers = new Headers();
-		if (error.retryAfter) headers.set("Retry-After", error.retryAfter);
-		const keyRefused = error.status === 401 || error.status === 403;
-		if (keyRefused || error.status >= 500) console.error(error.message);
-		return Response.json(
-			{ error: error.code },
-			{ status: keyRefused ? 502 : error.status, headers },
-		);
-	}
-	console.error(error);
-	return Response.json({ error: "upstream_failed" }, { status: 502 });
 }

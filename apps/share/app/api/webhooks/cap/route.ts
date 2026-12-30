@@ -1,5 +1,6 @@
 import { after } from "next/server";
-import { handleCapEvent } from "@/lib/video-events";
+import { sql } from "@/lib/db";
+import { syncByCapId } from "@/lib/videos";
 import { type CapEvent, verifyCapSignature } from "@/lib/webhook";
 
 const MAX_BODY_BYTES = 1_000_000;
@@ -26,7 +27,13 @@ export async function POST(request: Request) {
 	}
 
 	const event = JSON.parse(rawBody) as CapEvent;
-	after(() => handleCapEvent(event));
+	const capId = (event.data as { id?: unknown } | null)?.id;
+	if (event.type.startsWith("video.") && typeof capId === "string") {
+		after(async () => {
+			await syncByCapId(capId);
+			await sql`INSERT INTO webhook_events (id, type) VALUES (${event.id}, ${event.type}) ON CONFLICT DO NOTHING`;
+		});
+	}
 	return new Response(null, { status: 200 });
 }
 

@@ -48,8 +48,24 @@ Cap Infra connections sometimes stall. Use short timeouts and retry.
 | Call | Answer |
 |---|---|
 | `GET /api/videos/:id/state` | `{ state, title, hlsUrl, mp4Url, posterUrl, width, height, durationSeconds }`. No sign-in. Addresses only when `ready` |
-| `GET /api/videos/:id/captions.vtt` | WebVTT made by us (transcripts lane) |
+| `GET /api/videos/:id/captions.vtt` | WebVTT made by us. `404` until the transcript is ready |
+| `GET /api/videos/:id/transcript` | `{ status, language, lines: [{ start, end, text }] }`, times in seconds. `status` is `none`, `working`, `ready`, `empty` or `failed`. No sign-in, and only for a video that is not deleted |
 | `GET /api/desktop-update/<platform>/<version>` | `204` when up to date, or `{ version, url, signature, notes }` |
+
+The update route reads `update.json`, a file attached to our latest GitHub Release: `{ version, url, signature, notes }`. `url` must start with `https://github.com/p3rmanent/permanent-share/releases/download/`, `version` is `x.y.z`, and the platform is `darwin-aarch64`.
+
+## Who owns what
+
+| Part | Lane |
+|---|---|
+| `app/[videoId]`, `components/watch*`, `components/player*`, error and not-found pages, `app/download`, `app/globals.css` | Watch page |
+| `app/library`, `app/login`, `app/welcome`, `app/connect`, `app/settings`, `app/api/auth`, `lib/auth.ts`, `lib/videos.ts`, `lib/trim*`, scripts, README, `.github/workflows/share-*` | Library and server |
+| `lib/on-ready.ts`, `lib/transcripts*`, the captions and transcript routes, `apps/cli`, the skill | Transcripts and agents |
+| `apps/desktop-gpui`, recording crates, release workflow | Mac app |
+
+Shared style names live in `app/globals.css`: `--bg --surface --text --muted --line --accent --accent-text --danger --radius --font`. The watch page lane sets the values. Others use the names, and keep their own styles in CSS modules.
+
+A change outside your part: keep it tiny and name it in your report.
 
 ## Server code
 
