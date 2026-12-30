@@ -21,6 +21,9 @@ use crate::auth;
 const PROGRESS_FILE: &str = "share-upload.json";
 const GIVE_UP_AFTER: Duration = Duration::from_secs(3 * 60);
 const CREATE_ATTEMPTS: u32 = 3;
+/// Off until it has been tried with real recordings: the app sends the MP4 it
+/// saves when recording stops instead of combining segments while recording.
+const UPLOAD_WHILE_RECORDING: bool = false;
 const WAITING: &str = "Waiting to upload";
 
 /// The recording is fine and will go out once the network or the service is
@@ -74,8 +77,8 @@ pub(super) async fn delete(video_id: &str) -> Result<(), String> {
         .map_err(|error| format!("Failed to delete instant recording: {error}"))
 }
 
-/// Sends the segments as the recorder finishes them. The upload completes only
-/// after the recording is saved on this Mac and `authorization` says so.
+/// Sends the recording once it is saved on this Mac and `authorization` says
+/// so, or with `UPLOAD_WHILE_RECORDING` its segments as they are finished.
 pub(super) async fn send_segments(
     project: &Path,
     video_id: &str,
@@ -85,6 +88,7 @@ pub(super) async fn send_segments(
     authorization: Option<CompletionRequirement>,
 ) -> Result<(), String> {
     let sent = Arc::new(Mutex::new(SegmentUploadManifest::default()));
+    let recorded = events.clone();
     let (segments, source) = flume::unbounded();
     let convert = {
         let sent = sent.clone();
@@ -133,6 +137,17 @@ pub(super) async fn send_segments(
         }
         measure(content).await
     };
+    if !UPLOAD_WHILE_RECORDING {
+        while let Ok(event) = recorded.recv_async().await {
+            sent.lock()
+                .unwrap_or_else(|error| error.into_inner())
+                .record(&event);
+        }
+        let finish = finish.await.map_err(describe)?;
+        let file = Source::File(project.join("content/output.mp4"));
+        return send(project, video_id, file, cancel, async { Ok(finish) }).await;
+    }
+    drop(recorded);
     let source = Source::Segments {
         events: source,
         has_audio,
