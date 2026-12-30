@@ -1,6 +1,6 @@
 # permanent-share
 
-Record a window or screen, or take a video file, and get a `share.prmnt.is` link. Made for people and for agents. `pshare` is the short name.
+Upload a video file and get a `share.prmnt.is` link. Made for people and for agents. `pshare` is the short name.
 
 ```bash
 permanent-share upload demo.mp4 --title "New menu" --json
@@ -35,20 +35,16 @@ permanent-share key set
 | Command | What it does |
 | --- | --- |
 | `upload <file>` | Uploads a video. MOV, M4V, MKV, WebM and AVI are converted to MP4 first |
-| `targets` | Lists the screens, windows and microphones |
-| `record --window <id> --duration 30` | Records, uploads, prints the link |
-| `record --screen main --detach`, then `stop` | Records in the background until you stop it |
 | `delete <link>` | Deletes one of your videos |
 | `key set`, `key status`, `key remove` | The access key |
-| `doctor` | Checks the key, the connection and the recording permission |
+| `doctor` | Checks the key and the connection |
 
-- The tool asks before it records and before it uploads. `--yes` skips the questions.
+- The tool asks before it uploads. `--yes` skips the question.
 - With `--json`, stdout is one object. When a command fails it is `{"error": "..."}` and the exit code is not 0. Progress goes to stderr.
 - If an upload is interrupted, run the same command again. It continues where it stopped.
-- A recording is deleted from this computer once the video plays. `record --no-upload` keeps it here and does not upload it.
 - It talks only to the Permanent Share server, and to the video storage for the file itself.
 
-macOS gives the screen permission to the program the command runs in, such as Terminal. The tool never asks for it. `permanent-share doctor` says whether it is there and how to allow it.
+The tool does not record. Record with the Mac app, or with any other program, and upload the file.
 
 `PERMANENT_SHARE_SERVER` points the tool at another server, for development. `PERMANENT_SHARE_HOME` moves its folder.
 
@@ -61,8 +57,6 @@ mkdir -p ~/.claude/skills && cp -R apps/share-cli/skill/permanent-share ~/.claud
 ```
 
 ## Code
-
-`record.rs`, `targets.rs`, `session.rs`, `instant_integrity.rs` and `file_identity.rs` are used directly from [Cap's tool](../cli) and stay unchanged. The commands that talk to Cap's cloud are not part of this program.
 
 Tests need the video libraries next to the test build:
 

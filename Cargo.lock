@@ -6344,27 +6344,13 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 name = "permanent-share-cli"
 version = "0.1.0"
 dependencies = [
- "cap-automation",
- "cap-camera",
- "cap-cli-install",
- "cap-enc-ffmpeg",
- "cap-project",
- "cap-recording",
- "cap-utils",
- "chrono",
- "cidre",
  "clap",
  "dirs 6.0.0",
  "ffmpeg-next",
- "flume",
  "futures",
- "kameo",
  "libc",
  "reqwest",
  "rpassword",
- "same-file",
- "scap-screencapturekit",
- "scap-targets",
  "serde",
  "serde_json",
  "sha2",
@@ -6373,7 +6359,6 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "uuid",
- "windows 0.60.0",
  "workspace-hack",
 ]
 
