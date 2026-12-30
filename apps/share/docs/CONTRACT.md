@@ -72,8 +72,9 @@ A change outside your part: keep it tiny and name it in your report.
 - `lib/db.ts`: `sql`. `lib/auth.ts`: `currentUser()` for pages, `requestUser(request)` for APIs.
 - `lib/videos.ts`: create, read, upload, delete, and `syncAsset`, the only place that marks an asset ready.
 - `lib/on-ready.ts`: `onAssetReady(asset)` runs once per asset. Transcription starts here.
+- `lib/transcripts.ts`: one row per asset. AssemblyAI calls `/api/webhooks/assembly`, signed per asset. A missed call is caught when someone opens the transcript, and by `/api/cron/transcripts` every five minutes. That sweep also starts transcripts that never started, retries failures and removes the text of deleted videos. AssemblyAI's copy is deleted once ours is saved.
 - Pages for viewers read our database only. Checks with Cap Infra happen after the answer is sent.
 
 ## Environment
 
-`DATABASE_URL`, `CAP_SECRET_KEY`, `CAP_WEBHOOK_SECRET`, `ASSEMBLY_API_KEY`, `SITE_URL`, and later `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Google sign-in appears by itself when both exist.
+`DATABASE_URL`, `CAP_SECRET_KEY`, `CAP_WEBHOOK_SECRET`, `ASSEMBLY_API_KEY`, `CRON_SECRET` (Vercel sends it with the sweep), `SITE_URL`, and later `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Google sign-in appears by itself when both exist.
