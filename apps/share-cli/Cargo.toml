@@ -1,0 +1,51 @@
+[package]
+name = "permanent-share-cli"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0"
+publish = false
+description = "Record or upload a video to Permanent Share from the command line"
+
+[[bin]]
+name = "permanent-share"
+path = "src/main.rs"
+
+[dependencies]
+cap-automation = { path = "../../crates/automation" }
+cap-camera = { path = "../../crates/camera" }
+cap-cli-install = { path = "../../crates/cli-install" }
+cap-enc-ffmpeg = { path = "../../crates/enc-ffmpeg" }
+cap-project = { path = "../../crates/project" }
+cap-recording = { path = "../../crates/recording" }
+cap-utils = { path = "../../crates/utils" }
+chrono = "0.4.31"
+clap = { version = "4.5.23", features = ["derive"] }
+dirs = "6.0.0"
+ffmpeg = { workspace = true }
+flume = { workspace = true }
+futures = { workspace = true }
+kameo = "0.17.2"
+reqwest = { version = "0.12.24", features = ["json"] }
+rpassword = "7.5.4"
+scap-targets = { path = "../../crates/scap-targets" }
+serde = { workspace = true }
+serde_json = "1.0.133"
+sha2 = "0.10.9"
+tokio = { workspace = true, features = ["io-std", "io-util", "net", "signal"] }
+tracing = { workspace = true }
+tracing-subscriber = "0.3.19"
+uuid = { version = "1.11.1", features = ["v4"] }
+workspace-hack = { version = "0.1", path = "../../crates/workspace-hack" }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+cidre = { workspace = true }
+scap-screencapturekit = { path = "../../crates/scap-screencapturekit" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
