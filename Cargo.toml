@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "apps/cli",
+    "apps/share-cli",
     "crates/*",
     "crates/workspace-hack",
 ]

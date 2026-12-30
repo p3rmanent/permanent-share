@@ -1,0 +1,40 @@
+[package]
+name = "permanent-share-cli"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0"
+publish = false
+description = "Upload a video to Permanent Share from the command line"
+
+[lib]
+name = "permanent_share_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "permanent-share"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5.23", features = ["derive"] }
+dirs = "6.0.0"
+ffmpeg = { workspace = true }
+futures = { workspace = true }
+reqwest = { version = "0.12.24", features = ["json"] }
+rpassword = "7.5.4"
+serde = { workspace = true }
+serde_json = "1.0.133"
+sha2 = "0.10.9"
+tokio = { workspace = true, features = ["rt-multi-thread", "time"] }
+tracing = { workspace = true }
+tracing-subscriber = "0.3.19"
+uuid = { version = "1.11.1", features = ["v4"] }
+workspace-hack = { version = "0.1", path = "../../crates/workspace-hack" }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
