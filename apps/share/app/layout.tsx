@@ -1,10 +1,16 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata, Viewport } from "next";
+import { brand } from "@/lib/brand";
 import "./globals.css";
 
 export const metadata: Metadata = {
-	title: "Cap Infra with Next.js",
-	description: "Upload, process and play videos with Cap Infra",
+	metadataBase: new URL(brand.origin),
+	title: { default: brand.name, template: `%s · ${brand.name}` },
+	robots: { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
 };
 
 export default function RootLayout({
@@ -14,12 +20,7 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang="en">
-			<body>
-				<header>
-					<Link href="/">Videos</Link>
-				</header>
-				<main>{children}</main>
-			</body>
+			<body>{children}</body>
 		</html>
 	);
 }
