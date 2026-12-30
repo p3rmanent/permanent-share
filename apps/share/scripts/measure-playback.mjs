@@ -11,8 +11,12 @@ const { values, positionals } = parseArgs({
 });
 const [url] = positionals;
 const kinds = {
-	chrome: () => playwright.chromium.launch({ channel: "chrome" }),
-	firefox: () => playwright.firefox.launch(),
+	chrome: () =>
+		playwright.chromium.launch({ channel: "chrome", args: ["--mute-audio"] }),
+	firefox: () =>
+		playwright.firefox.launch({
+			firefoxUserPrefs: { "media.volume_scale": "0.0" },
+		}),
 	safari: () => playwright.webkit.launch(),
 	iphone: () => playwright.webkit.launch(),
 };
@@ -46,6 +50,13 @@ async function open(browser, connection) {
 			? playwright.devices["iPhone 15"]
 			: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 },
 	);
+	await context.addInitScript(() => {
+		const { play } = HTMLMediaElement.prototype;
+		HTMLMediaElement.prototype.play = function () {
+			this.volume = 0;
+			return play.call(this);
+		};
+	});
 	const page = await context.newPage();
 	if (values.browser === "chrome") {
 		const session = await context.newCDPSession(page);

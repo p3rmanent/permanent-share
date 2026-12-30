@@ -6,7 +6,7 @@ import type { TranscriptLine, TranscriptView } from "@/lib/transcript-view";
 import styles from "./watch.module.css";
 
 const CHECK_EVERY = 5000;
-const CHECKS = 120;
+const CHECKS = { working: 120, none: 6 };
 
 export function useTranscript(id: string, ready: boolean) {
 	const [transcript, setTranscript] = useState<TranscriptView | null>(null);
@@ -25,8 +25,8 @@ export function useTranscript(id: string, ready: boolean) {
 				: null;
 			if (stopped) return;
 			if (next) setTranscript(next);
-			const unfinished = next?.status === "working" || next?.status === "none";
-			if (unfinished && ++checks < CHECKS)
+			if (next?.status !== "working" && next?.status !== "none") return;
+			if (++checks < CHECKS[next.status])
 				timer = setTimeout(check, CHECK_EVERY);
 		};
 		check();
