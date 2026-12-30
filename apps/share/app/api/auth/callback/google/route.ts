@@ -29,7 +29,12 @@ async function signIn(request: Request) {
 	const query = new URL(request.url).searchParams;
 	const jar = await cookies();
 	const attempt = readAttempt(jar.get(GOOGLE_COOKIE)?.value);
-	jar.delete(GOOGLE_COOKIE);
+	jar.set(GOOGLE_COOKIE, "", {
+		httpOnly: true,
+		secure: process.env.NODE_ENV === "production",
+		path: "/",
+		maxAge: 0,
+	});
 	const provider = googleProvider();
 	if (!provider) return { error: "unavailable" };
 	if (!(await allowed("google", callerAddress(request.headers), 30, 600))) {
