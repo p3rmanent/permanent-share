@@ -91,7 +91,7 @@ brew install libpq
 bun run export
 ```
 
-This saves every MP4, a list of the videos and a database dump to `~/permanent-share/backups/<database>`, then plays the newest video from start to end as a check. Run it again whenever you like: it only downloads what is new. It copies the database that `DATABASE_URL` points to, so use the live one.
+This saves every MP4, a list of the videos and a database dump to `~/permanent-share/backups/<database>`. Run it again whenever you like, also after a failed download: it only downloads what is new. It copies the database that `DATABASE_URL` points to, so use the live one.
 
 Backups are never deleted by the script. A video that was trimmed or deleted later is still in an older backup. Delete it there too if it has to be gone.
 
