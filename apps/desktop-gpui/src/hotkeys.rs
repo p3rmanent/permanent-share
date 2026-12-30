@@ -1271,6 +1271,9 @@ fn stored_binding(key: &str, value: &serde_json::Value) -> Option<(HotkeyAction,
         tracing::debug!(key, "hotkey action unknown to this build; skipped");
         return None;
     };
+    if !crate::simple::hotkey(action) {
+        return None;
+    }
     let Some(binding) = store::hotkey_from_value(value) else {
         tracing::warn!(key, "unparseable hotkey binding in the store");
         return None;

@@ -1159,7 +1159,11 @@ mod mac {
                 tr::menu::about::licensed().into(),
                 Some("https://github.com/CapSoftware/Cap/blob/main/LICENSE"),
             ),
-            (tr::menu::about::website().into(), Some("https://cap.so")),
+            ("Based on Cap, open source".into(), Some("https://github.com/CapSoftware/Cap")),
+            (
+                "Our source code".into(),
+                Some("https://github.com/p3rmanent/permanent-share"),
+            ),
         ]
     }
 

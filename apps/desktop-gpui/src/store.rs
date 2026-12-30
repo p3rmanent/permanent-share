@@ -1213,15 +1213,15 @@ impl WindowExclusion {
 /// `DEFAULT_EXCLUDED_WINDOW_TITLES` in `general_settings.rs`, which is what
 /// the page's Reset button asks the backend for.
 pub const DEFAULT_EXCLUDED_WINDOW_TITLES: &[&str] = &[
-    "Cap",
-    "Cap Settings",
-    "Cap Recording Controls",
-    "Cap Camera",
-    "Cap Window Capture Occluder",
-    "Cap Capture Area",
-    "Cap Mode Selection",
-    "Cap Recordings Overlay",
-    "Cap Teleprompter",
+    "Permanent Share",
+    "Permanent Share Settings",
+    "Permanent Share Recording Controls",
+    "Permanent Share Camera",
+    "Permanent Share Window Capture Occluder",
+    "Permanent Share Capture Area",
+    "Permanent Share Mode Selection",
+    "Permanent Share Recordings Overlay",
+    "Permanent Share Teleprompter",
 ];
 
 pub fn default_excluded_windows() -> Vec<WindowExclusion> {
@@ -1816,15 +1816,6 @@ impl Default for GeneralSettings {
 }
 
 impl GeneralSettings {
-    pub(crate) fn instant_resolution_limit(&self, upgraded: bool) -> u32 {
-        if upgraded {
-            self.instant_mode_max_resolution
-        } else {
-            self.instant_mode_max_resolution
-                .min(cap_recording::FREE_INSTANT_MODE_MAX_RESOLUTION)
-        }
-    }
-
     pub fn studio_frame_rate(&self) -> StudioFrameRate {
         if self.max_fps_match_display && self.max_fps == MATCH_DISPLAY_STORED_FPS {
             StudioFrameRate::MatchDisplay
@@ -3735,25 +3726,25 @@ mod tests {
     }
 
     #[test]
-    fn instant_resolution_limit_preserves_lower_caps_on_both_plans() {
-        let settings = GeneralSettings::default();
-        assert_eq!(settings.instant_resolution_limit(false), 1280);
-        assert_eq!(settings.instant_resolution_limit(true), 1920);
-        for (saved, free, pro) in [
-            (854_u64, 854, 854),
-            (1280, 1280, 1280),
-            (1920, 1280, 1920),
-            (2560, 1280, 2560),
-            (3840, 1280, 3840),
-            (0, 1280, 1920),
-            (1080, 1280, 1920),
-            ((1_u64 << 32) + 3840, 1280, 1920),
+    fn instant_recordings_are_2560_wide_unless_another_size_was_picked() {
+        assert_eq!(
+            GeneralSettings::default().instant_mode_max_resolution,
+            2560
+        );
+        for (saved, used) in [
+            (854_u64, 854),
+            (1280, 1280),
+            (1920, 1920),
+            (2560, 2560),
+            (3840, 3840),
+            (0, 2560),
+            (1080, 2560),
+            ((1_u64 << 32) + 3840, 2560),
         ] {
             let mut general = Map::new();
             general.insert("instantModeMaxResolution".into(), Value::from(saved));
             let settings = GeneralSettings::from_sections(&general, &Map::new(), &Map::new());
-            assert_eq!(settings.instant_resolution_limit(false), free);
-            assert_eq!(settings.instant_resolution_limit(true), pro);
+            assert_eq!(settings.instant_mode_max_resolution, used);
         }
     }
 
@@ -4110,7 +4101,7 @@ mod tests {
         assert!(settings.crash_recovery_recording);
         assert!(settings.confirm_without_microphone);
         assert!(settings.studio_sound_by_default);
-        assert_eq!(settings.instant_mode_max_resolution, 1920);
+        assert_eq!(settings.instant_mode_max_resolution, 2560);
         assert_eq!(GeneralSettings::default().new_zoom_amount(), 2.0);
         assert_eq!(GeneralSettings::default().zoom_amount_for(0), 1.5);
         assert!(GeneralSettings::default().auto_zoom_on_clicks);
@@ -4582,10 +4573,10 @@ mod tests {
     #[test]
     fn exclusion_matches_by_each_field_and_owner_title_requires_both() {
         let title = WindowExclusion {
-            window_title: Some("Cap Camera".into()),
+            window_title: Some("Permanent Share Camera".into()),
             ..Default::default()
         };
-        assert!(title.matches(None, None, Some("Cap Camera")));
+        assert!(title.matches(None, None, Some("Permanent Share Camera")));
         assert!(!title.matches(None, None, Some("Other Window")));
         assert!(!title.matches(None, None, None));
 
@@ -4597,21 +4588,21 @@ mod tests {
         assert!(!bundle.matches(Some("com.other.app"), None, None));
 
         let owner = WindowExclusion {
-            owner_name: Some("Cap".into()),
+            owner_name: Some("Permanent Share".into()),
             ..Default::default()
         };
-        assert!(owner.matches(None, Some("Cap"), None));
+        assert!(owner.matches(None, Some("Permanent Share"), None));
         assert!(!owner.matches(None, Some("Other"), None));
 
         let owner_and_title = WindowExclusion {
-            owner_name: Some("Cap".into()),
-            window_title: Some("Cap Camera".into()),
+            owner_name: Some("Permanent Share".into()),
+            window_title: Some("Permanent Share Camera".into()),
             ..Default::default()
         };
-        assert!(owner_and_title.matches(None, Some("Cap"), Some("Cap Camera")));
-        assert!(!owner_and_title.matches(None, Some("Cap"), Some("Wrong Title")));
-        assert!(!owner_and_title.matches(None, Some("Wrong Owner"), Some("Cap Camera")));
-        assert!(!owner_and_title.matches(None, None, Some("Cap Camera")));
+        assert!(owner_and_title.matches(None, Some("Permanent Share"), Some("Permanent Share Camera")));
+        assert!(!owner_and_title.matches(None, Some("Permanent Share"), Some("Wrong Title")));
+        assert!(!owner_and_title.matches(None, Some("Wrong Owner"), Some("Permanent Share Camera")));
+        assert!(!owner_and_title.matches(None, None, Some("Permanent Share Camera")));
 
         let empty = WindowExclusion::default();
         assert!(!empty.matches(None, None, None));
@@ -4619,7 +4610,7 @@ mod tests {
 
         let bundle_first = WindowExclusion {
             bundle_identifier: Some("com.cap.desktop".into()),
-            window_title: Some("Cap Camera".into()),
+            window_title: Some("Permanent Share Camera".into()),
             ..Default::default()
         };
         assert!(bundle_first.matches(Some("com.cap.desktop"), None, Some("Wrong")));
@@ -4719,7 +4710,7 @@ mod tests {
             absent
                 .excluded_windows
                 .iter()
-                .any(|e| e.window_title.as_deref() == Some("Cap Camera"))
+                .any(|e| e.window_title.as_deref() == Some("Permanent Share Camera"))
         );
 
         let mut general = Map::new();

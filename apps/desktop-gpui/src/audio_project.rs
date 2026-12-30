@@ -130,7 +130,7 @@ pub fn open_blank_in_editor(cx: &mut App) {
 pub fn save_audio_as(project_path: PathBuf, window: &mut Window, cx: &mut App) {
     let pretty_name = cap_project::RecordingMeta::load_for_project(&project_path)
         .map(|meta| meta.pretty_name)
-        .unwrap_or_else(|_| "Cap Recording".into());
+        .unwrap_or_else(|_| "Permanent Share Recording".into());
     save_prepared_audio_as(pretty_name, move || Ok((project_path, ())), window, cx);
 }
 

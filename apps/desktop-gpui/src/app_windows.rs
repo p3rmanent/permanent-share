@@ -1911,7 +1911,7 @@ pub fn open_settings(page: Page, cx: &mut App) {
             // repositions them. (The main window returns `None` there and
             // hand-draws its own.)
             titlebar: Some(gpui::TitlebarOptions {
-                title: Some("Cap Settings".into()),
+                title: Some("Permanent Share Settings".into()),
                 appears_transparent: true,
                 traffic_light_position: Some(settings_window::TRAFFIC_LIGHTS),
             }),
@@ -2124,7 +2124,7 @@ pub fn open_onboarding(cx: &mut App) {
             ..Default::default()
         },
         |window, cx| {
-            window.set_window_title("Welcome to Cap");
+            window.set_window_title("Welcome to Permanent Share");
             cx.new(|cx| OnboardingWindow::new(window, cx))
         },
     );
@@ -2365,7 +2365,7 @@ pub fn open_mode_select(cx: &mut App) -> bool {
             // puts them and only the title is hidden (`hidden_title(true)` +
             // `TitleBarStyle::Overlay`).
             titlebar: Some(gpui::TitlebarOptions {
-                title: Some("Cap Mode Selection".into()),
+                title: Some("Permanent Share Mode Selection".into()),
                 appears_transparent: true,
                 traffic_light_position: mode_select_window::TRAFFIC_LIGHTS,
             }),
@@ -2535,7 +2535,7 @@ pub fn open_teleprompter(cx: &mut App) {
             // true`, `trafficLightPosition: (14, 14)` -- the real AppKit
             // buttons, moved, as on the settings window.
             titlebar: Some(gpui::TitlebarOptions {
-                title: Some("Cap Teleprompter".into()),
+                title: Some("Permanent Share Teleprompter".into()),
                 appears_transparent: true,
                 traffic_light_position: Some(teleprompter_window::TRAFFIC_LIGHTS),
             }),
@@ -4694,16 +4694,16 @@ impl OwnWindow {
 
     pub fn title(self) -> &'static str {
         match self {
-            Self::Main => "Cap",
-            Self::Settings => "Cap Settings",
-            Self::Controls => "Cap Recording Controls",
-            Self::Camera => "Cap Camera",
-            Self::ModeSelect => "Cap Mode Selection",
-            Self::Teleprompter => "Cap Teleprompter",
-            Self::TargetSelect => "Cap Target Select",
-            Self::Editor => "Cap Editor",
-            Self::ScreenshotEditor => "Cap Screenshot Editor",
-            Self::Onboarding => "Welcome to Cap",
+            Self::Main => "Permanent Share",
+            Self::Settings => "Permanent Share Settings",
+            Self::Controls => "Permanent Share Recording Controls",
+            Self::Camera => "Permanent Share Camera",
+            Self::ModeSelect => "Permanent Share Mode Selection",
+            Self::Teleprompter => "Permanent Share Teleprompter",
+            Self::TargetSelect => "Permanent Share Target Select",
+            Self::Editor => "Permanent Share Editor",
+            Self::ScreenshotEditor => "Permanent Share Screenshot Editor",
+            Self::Onboarding => "Welcome to Permanent Share",
             Self::Notes => crate::meetings_ui::documents::TITLE,
             Self::MeetingSetup => crate::meetings_ui::setup::TITLE,
             Self::MeetingPrompt => crate::meetings_ui::live::prompt::TITLE,
@@ -5081,7 +5081,7 @@ pub fn restore_content_protection(cx: &mut App) {
 /// window to its launcher entry, icon and dock item; a window without it shows
 /// up as an unnamed "Unknown" app.
 #[cfg(target_os = "linux")]
-pub(crate) const APP_ID: &str = "Cap";
+pub(crate) const APP_ID: &str = "Permanent Share";
 
 /// The app id Cap's windows carry. GNOME Shell asks the portals' questions
 /// (screenshot access) only for the focused app, matched as the window's app
@@ -7566,7 +7566,7 @@ pub fn open_camera_window(cx: &mut App) {
             titlebar: None,
             #[cfg(target_os = "linux")]
             titlebar: Some(gpui::TitlebarOptions {
-                title: Some("Cap Camera".into()),
+                title: Some("Permanent Share Camera".into()),
                 ..Default::default()
             }),
             #[cfg(target_os = "linux")]
@@ -8637,7 +8637,7 @@ fn open_editor_window(
             // `Some(Some(LogicalPosition::new(20.0, 32.0)))`, and the header's
             // left group reserves an `h-full w-16` spacer for them.
             titlebar: Some(gpui::TitlebarOptions {
-                title: Some("Cap Editor".into()),
+                title: Some("Permanent Share Editor".into()),
                 appears_transparent: true,
                 traffic_light_position: editor_window::TRAFFIC_LIGHTS,
             }),
@@ -10390,7 +10390,7 @@ pub(crate) fn request_editor_deletion(
             return;
         }
         if !platform::confirm_dialog(
-            "Cap",
+            "Permanent Share",
             tr::main::delete_recording_confirm(),
             tr::common::yes(),
             tr::common::no(),
@@ -11882,7 +11882,7 @@ fn open_screenshot_editor_window(
             window_bounds: Some(WindowBounds::Windowed(bounds)),
             display_id,
             titlebar: Some(gpui::TitlebarOptions {
-                title: Some("Cap Screenshot Editor".into()),
+                title: Some("Permanent Share Screenshot Editor".into()),
                 appears_transparent: true,
                 traffic_light_position: Some(screenshot_editor::TRAFFIC_LIGHTS),
             }),
@@ -14647,20 +14647,20 @@ mod tests {
     #[test]
     fn own_window_titles_match_cap_window_id() {
         let expected = [
-            (OwnWindow::Main, "Cap"),
-            (OwnWindow::Settings, "Cap Settings"),
-            (OwnWindow::Controls, "Cap Recording Controls"),
-            (OwnWindow::Camera, "Cap Camera"),
-            (OwnWindow::ModeSelect, "Cap Mode Selection"),
-            (OwnWindow::Teleprompter, "Cap Teleprompter"),
-            (OwnWindow::TargetSelect, "Cap Target Select"),
-            (OwnWindow::Editor, "Cap Editor"),
-            (OwnWindow::ScreenshotEditor, "Cap Screenshot Editor"),
-            (OwnWindow::Onboarding, "Welcome to Cap"),
-            (OwnWindow::Notes, "Cap Notes"),
-            (OwnWindow::MeetingSetup, "Cap Meeting Setup"),
-            (OwnWindow::MeetingPrompt, "Cap Meeting Prompt"),
-            (OwnWindow::MeetingIndicator, "Cap Meeting Indicator"),
+            (OwnWindow::Main, "Permanent Share"),
+            (OwnWindow::Settings, "Permanent Share Settings"),
+            (OwnWindow::Controls, "Permanent Share Recording Controls"),
+            (OwnWindow::Camera, "Permanent Share Camera"),
+            (OwnWindow::ModeSelect, "Permanent Share Mode Selection"),
+            (OwnWindow::Teleprompter, "Permanent Share Teleprompter"),
+            (OwnWindow::TargetSelect, "Permanent Share Target Select"),
+            (OwnWindow::Editor, "Permanent Share Editor"),
+            (OwnWindow::ScreenshotEditor, "Permanent Share Screenshot Editor"),
+            (OwnWindow::Onboarding, "Welcome to Permanent Share"),
+            (OwnWindow::Notes, "Permanent Share Notes"),
+            (OwnWindow::MeetingSetup, "Permanent Share Meeting Setup"),
+            (OwnWindow::MeetingPrompt, "Permanent Share Meeting Prompt"),
+            (OwnWindow::MeetingIndicator, "Permanent Share Meeting Indicator"),
         ];
         assert_eq!(OwnWindow::ALL.len(), expected.len());
         for (kind, title) in expected {
@@ -14686,12 +14686,12 @@ mod tests {
         assert_eq!(
             shared,
             vec![
-                &"Cap",
-                &"Cap Settings",
-                &"Cap Recording Controls",
-                &"Cap Camera",
-                &"Cap Mode Selection",
-                &"Cap Teleprompter",
+                &"Permanent Share",
+                &"Permanent Share Settings",
+                &"Permanent Share Recording Controls",
+                &"Permanent Share Camera",
+                &"Permanent Share Mode Selection",
+                &"Permanent Share Teleprompter",
             ]
         );
 
@@ -14702,9 +14702,9 @@ mod tests {
         assert_eq!(
             defaults_without_a_window,
             vec![
-                &"Cap Window Capture Occluder",
-                &"Cap Capture Area",
-                &"Cap Recordings Overlay",
+                &"Permanent Share Window Capture Occluder",
+                &"Permanent Share Capture Area",
+                &"Permanent Share Recordings Overlay",
             ]
         );
 
@@ -14771,9 +14771,9 @@ mod tests {
     fn the_teleprompter_rule_is_always_present_and_never_duplicated() {
         let from_nothing = own_window_exclusion_rules(Vec::new(), RecordingMode::Instant);
         let always = vec![
-            title_rule("Cap Teleprompter"),
-            title_rule("Cap Meeting Prompt"),
-            title_rule("Cap Meeting Indicator"),
+            title_rule("Permanent Share Teleprompter"),
+            title_rule("Permanent Share Meeting Prompt"),
+            title_rule("Permanent Share Meeting Indicator"),
         ];
         assert_eq!(from_nothing, always);
         assert_eq!(
@@ -14801,12 +14801,12 @@ mod tests {
                 ..Default::default()
             },
             WindowExclusion {
-                owner_name: Some("Cap".to_string()),
+                owner_name: Some("Permanent Share".to_string()),
                 ..Default::default()
             },
             WindowExclusion {
-                owner_name: Some("Cap".to_string()),
-                window_title: Some("Cap".to_string()),
+                owner_name: Some("Permanent Share".to_string()),
+                window_title: Some("Permanent Share".to_string()),
                 ..Default::default()
             },
         ];

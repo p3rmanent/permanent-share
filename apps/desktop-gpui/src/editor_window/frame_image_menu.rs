@@ -91,7 +91,7 @@ impl EditorWindow {
             .summary()
             .map(|summary| summary.pretty_name.clone())
             .filter(|name| !name.trim().is_empty())
-            .unwrap_or_else(|| "Cap Recording".into());
+            .unwrap_or_else(|| "Permanent Share Recording".into());
         let name = frame_image::capture_name(&recording, time);
         tracing::info!(?action, time, "frame to image");
         let render = frame_image::render(

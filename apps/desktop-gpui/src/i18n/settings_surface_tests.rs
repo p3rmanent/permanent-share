@@ -267,7 +267,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::quality::instant::title(), "Instant mode"),
         (
             tr::settings::quality::instant::description(),
-            "Cap uploads as you record. For more detail, record in Studio mode and export up to 4K.",
+            "Permanent Share uploads as you record. For more detail, record in Studio mode and export up to 4K.",
         ),
         (
             tr::settings::quality::instant::auto_resolution(),
@@ -275,7 +275,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::quality::instant::auto_resolution_description(),
-            "When you start recording, Cap uses recent upload speeds to choose a resolution between 480p and your maximum.",
+            "When you start recording, Permanent Share uses recent upload speeds to choose a resolution between 480p and your maximum.",
         ),
         (
             tr::settings::quality::instant::max_resolution(),
@@ -283,7 +283,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::quality::instant::free_plan(),
-            "Record up to 720p on the free plan or up to 4K with Cap Pro.",
+            "Record up to 720p on the free plan or up to 4K with Permanent Share Pro.",
         ),
         (
             tr::settings::quality::instant::res_480p(),
@@ -383,7 +383,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::shortcuts::recording_title(), "Recording"),
         (
             tr::settings::shortcuts::recording_description(),
-            "Start a recording without opening Cap first.",
+            "Start a recording without opening Permanent Share first.",
         ),
         (tr::settings::shortcuts::cancelling_title(), "Cancelling"),
         (
@@ -408,12 +408,12 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::shortcuts::after_screenshot::hint(),
-            "For every screenshot, from a shortcut or from Cap",
+            "For every screenshot, from a shortcut or from Permanent Share",
         ),
         (tr::settings::screenshots::hdr::label(), "HDR screenshots"),
         (
             tr::settings::screenshots::hdr::description(),
-            "Keep the HDR original alongside the PNG when available. Cap uses the SDR version for editing, copying and sharing.",
+            "Keep the HDR original alongside the PNG when available. Permanent Share uses the SDR version for editing, copying and sharing.",
         ),
         (
             tr::settings::shortcuts::after_studio::title(),
@@ -465,7 +465,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::shortcuts::outcome::instant_show_cap(),
-            "Show Cap",
+            "Show Permanent Share",
         ),
         (
             tr::settings::shortcuts::outcome::instant_show_cap_hint(),
@@ -489,7 +489,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::shortcuts::outcome::cancel_show_cap(),
-            "Show Cap",
+            "Show Permanent Share",
         ),
         (
             tr::settings::shortcuts::outcome::cancel_show_cap_hint(),
@@ -501,7 +501,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::shortcuts::outcome::cancel_stay_hidden_hint(),
-            "Unless Cap was open",
+            "Unless Permanent Share was open",
         ),
         (
             tr::settings::shortcuts::on_editor_close::title(),
@@ -513,7 +513,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::shortcuts::outcome::editor_close_show_cap(),
-            "Show Cap",
+            "Show Permanent Share",
         ),
         (
             tr::settings::shortcuts::outcome::editor_close_show_cap_hint(),
@@ -525,7 +525,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::shortcuts::outcome::editor_close_stay_hidden_hint(),
-            "Until you open Cap",
+            "Until you open Permanent Share",
         ),
         (
             tr::settings::shortcuts::label::screenshot_area(),
@@ -623,7 +623,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::mcp::custom(), "Use any MCP client over stdio"),
         (
             tr::settings::mcp::description(),
-            "Choose what each agent can do in Cap. Only allow recording for agents you trust with your screen, camera and microphone.",
+            "Choose what each agent can do in Permanent Share. Only allow recording for agents you trust with your screen, camera and microphone.",
         ),
         (tr::settings::mcp::disable(), "Disable"),
         (tr::settings::mcp::disabling(), "Disabling…"),
@@ -635,12 +635,12 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::mcp::hide(), "Hide"),
         (
             tr::settings::mcp::instructions(),
-            "Add Cap to your client’s MCP settings, then restart it. Merge this entry with any existing servers.",
+            "Add Permanent Share to your client’s MCP settings, then restart it. Merge this entry with any existing servers.",
         ),
         (tr::settings::mcp::other_agent(), "Other agent"),
         (
             tr::settings::mcp::passed(),
-            "Cap’s MCP server responded with the selected tools.",
+            "Permanent Share’s MCP server responded with the selected tools.",
         ),
         (
             tr::settings::mcp::restart(),
@@ -653,7 +653,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::cli::title(), "Command line"),
         (
             tr::settings::cli::description(),
-            "Install the Cap command for terminals, agents, scripts, and local automation.",
+            "Install the Permanent Share command for terminals, agents, scripts, and local automation.",
         ),
         (tr::settings::cli::retry(), "Retry"),
         (tr::settings::cli::repairing(), "Repairing..."),
@@ -678,12 +678,12 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::dictionary::placeholder(),
-            "Add a name or term, like Cap",
+            "Add a name or term, like Permanent Share",
         ),
         (tr::settings::dictionary::sounds_like(), "+ Sounds like"),
         (
             tr::settings::dictionary::row_description(),
-            "Names and terms Cap spells right everywhere.",
+            "Names and terms Permanent Share spells right everywhere.",
         ),
         (
             tr::settings::dictionary::sounds_placeholder(),
@@ -723,9 +723,9 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::feedback::join_discord(), "Join Discord"),
         (tr::settings::feedback::performance(), "Performance"),
         (tr::settings::feedback::frame_time(), "UI draw time"),
-        (tr::settings::feedback::cpu(), "Cap CPU"),
+        (tr::settings::feedback::cpu(), "Permanent Share CPU"),
         (tr::settings::feedback::logs_title(), "App logs"),
-        (tr::settings::feedback::memory(), "Cap memory"),
+        (tr::settings::feedback::memory(), "Permanent Share memory"),
         (tr::settings::feedback::disk_free(), "Free space"),
         (tr::settings::feedback::peak(), "Peak"),
         (tr::settings::feedback::live(), "Live"),
@@ -743,7 +743,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::feedback::agent_hint(),
-            "Copy for agent includes your message, metrics and instructions for a Cap pull request.",
+            "Copy for agent includes your message, metrics and instructions for a Permanent Share pull request.",
         ),
         (tr::settings::feedback::recent(), "Recent activity"),
         (
@@ -752,7 +752,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::feedback::email_notice(),
-            "Cap will email you a copy of your message and diagnostics. The report excludes logs, paths and recordings.",
+            "Permanent Share will email you a copy of your message and diagnostics. The report excludes logs, paths and recordings.",
         ),
         (tr::settings::feedback::failed(), "Failed"),
         (tr::settings::feedback::interrupted(), "Interrupted"),
@@ -761,7 +761,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::feedback::observed(), "Observed"),
         (
             tr::settings::feedback::unclean_exit(),
-            "Cap didn’t quit cleanly last time.",
+            "Permanent Share didn’t quit cleanly last time.",
         ),
         (
             tr::settings::feedback::frozen(),
@@ -823,11 +823,11 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::feedback::diagnostic::run(), "Run diagnostic"),
         (
             tr::settings::feedback::diagnostic::no_cli(),
-            "The Cap command-line tool was not found next to this build, so the report will cover your environment only.",
+            "The Permanent Share command-line tool was not found next to this build, so the report will cover your environment only.",
         ),
         (
             tr::settings::feedback::diagnostic::no_cli_sync(),
-            "The Cap command-line tool was not found next to this build, so the sync test could not run.",
+            "The Permanent Share command-line tool was not found next to this build, so the sync test could not run.",
         ),
         (
             tr::settings::feedback::diagnostic::warning_title(),
@@ -835,7 +835,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::feedback::diagnostic::warning_body(),
-            "A fullscreen window flashes black and white while 1kHz beeps play through your speakers, and Cap records it and measures how far the picture and the sound have drifted apart. Leave the machine alone while it runs. Both modes together take a couple of minutes.",
+            "A fullscreen window flashes black and white while 1kHz beeps play through your speakers, and Permanent Share records it and measures how far the picture and the sound have drifted apart. Leave the machine alone while it runs. Both modes together take a couple of minutes.",
         ),
         (
             tr::settings::feedback::diagnostic::mode_label(),
@@ -862,7 +862,10 @@ fn settings_surfaces_match_the_literals_they_replaced() {
             "Also record your microphone and check that it hears the beeps in time. Needs speakers the mic can actually hear.",
         ),
         (tr::settings::feedback::diagnostic::sending(), "Sending..."),
-        (tr::settings::feedback::diagnostic::send(), "Send to Cap"),
+        (
+            tr::settings::feedback::diagnostic::send(),
+            "Send to Permanent Share",
+        ),
         (tr::settings::feedback::diagnostic::show_file(), "Show file"),
         (tr::settings::feedback::diagnostic::run_again(), "Run again"),
         (tr::settings::feedback::diagnostic::try_again(), "Try again"),
@@ -891,7 +894,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::license::title(), "Plan & license"),
         (
             tr::settings::license::description(),
-            "Your Cap plan and desktop license, in one place.",
+            "Your Permanent Share plan and desktop license, in one place.",
         ),
         (tr::settings::license::plan_title(), "Your plan"),
         (
@@ -901,7 +904,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::license::desktop_name(), "Desktop license"),
         (
             tr::settings::license::desktop_description(),
-            "Your desktop license covers commercial recording and editing. Cap Pro adds cloud sharing and collaboration features.",
+            "Your desktop license covers commercial recording and editing. Permanent Share Pro adds cloud sharing and collaboration features.",
         ),
         (
             tr::settings::license::free_description(),
@@ -915,7 +918,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::license::sign_in_hint(),
-            "Already have Cap Pro? Sign in with your account from the sidebar.",
+            "Already have Permanent Share Pro? Sign in with your account from the sidebar.",
         ),
         (tr::settings::license::explore_title(), "Explore plans"),
         (
@@ -928,7 +931,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::license::explore_pro(),
-            "Cap Pro · A desktop license, plus cloud sharing, AI features and collaboration.",
+            "Permanent Share Pro · A desktop license, plus cloud sharing, AI features and collaboration.",
         ),
         (
             tr::settings::license::view_pricing(),
@@ -959,11 +962,11 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::integrations::title(), "Integrations"),
         (
             tr::settings::integrations::description(),
-            "Configure integrations to extend Cap's functionality and connect with third-party services.",
+            "Configure integrations to extend Permanent Share's functionality and connect with third-party services.",
         ),
         (
             tr::settings::integrations::google_drive_description(),
-            "Connect Google Drive for new shareable link uploads. Cap stores new videos in a private Cap folder in your Drive and continues serving them through Cap after normal access checks.",
+            "Connect Google Drive for new shareable link uploads. Permanent Share stores new videos in a private Permanent Share folder in your Drive and continues serving them through Permanent Share after normal access checks.",
         ),
         (tr::settings::integrations::s3_name(), "S3 config"),
         (
@@ -1050,7 +1053,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::integrations::gdrive::connection_description(),
-            "Google Drive stores new uploads in a private Cap folder in your Drive. Existing Cap-hosted and S3 videos keep using their current storage.",
+            "Google Drive stores new uploads in a private Permanent Share folder in your Drive. Existing Cap-hosted and S3 videos keep using their current storage.",
         ),
         (
             tr::settings::integrations::gdrive::active_for_uploads(),
@@ -1125,7 +1128,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         (tr::settings::automations::title(), "Automations"),
         (
             tr::settings::automations::description(),
-            "Rules are shared with the Cap CLI. Cap runs enabled rules automatically.",
+            "Rules are shared with the Permanent Share CLI. Permanent Share runs enabled rules automatically.",
         ),
         (tr::settings::automations::templates_title(), "Templates"),
         (
@@ -1183,11 +1186,11 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::automations::compatibility_checked(),
-            "Compatibility checked: every action in this automation runs in Cap. No actions were run.",
+            "Compatibility checked: every action in this automation runs in Permanent Share. No actions were run.",
         ),
         (
             tr::settings::automations::action_unsupported(),
-            "Cap doesn't run this action yet, so it is skipped.",
+            "Permanent Share doesn't run this action yet, so it is skipped.",
         ),
         (
             tr::settings::automations::delete_guarded(),
@@ -1203,7 +1206,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::automations::compatibility_unsupported(),
-            "Compatibility checked: text recognition doesn't run in Cap yet and will be skipped. The other actions run. No actions were run.",
+            "Compatibility checked: text recognition doesn't run in Permanent Share yet and will be skipped. The other actions run. No actions were run.",
         ),
         (
             tr::settings::automations::condition_never_matches(),
@@ -1382,7 +1385,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::automations::trigger::meeting_started::runs(),
-            "Runs when Cap Notes starts recording a new meeting.",
+            "Runs when Permanent Share Notes starts recording a new meeting.",
         ),
         (
             tr::settings::automations::trigger::meeting_ended::label(),
@@ -1390,7 +1393,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::automations::trigger::meeting_ended::runs(),
-            "Runs after Cap saves the meeting transcript.",
+            "Runs after Permanent Share saves the meeting transcript.",
         ),
         (
             tr::settings::automations::trigger::meeting_summary_ready::label(),
@@ -1398,7 +1401,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::automations::trigger::meeting_summary_ready::runs(),
-            "Runs when Cap saves the first summary for a new meeting.",
+            "Runs when Permanent Share saves the first summary for a new meeting.",
         ),
         (
             tr::settings::automations::meeting::url(),
@@ -1406,7 +1409,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::automations::meeting::description(),
-            "Cap sends the event and meeting ID as JSON. Choose what else to send. The summary can include details from your notes.",
+            "Permanent Share sends the event and meeting ID as JSON. Choose what else to send. The summary can include details from your notes.",
         ),
         (tr::settings::automations::meeting::title(), "Meeting title"),
         (tr::settings::automations::meeting::date(), "Date and time"),
@@ -1638,7 +1641,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::automations::template::ocr_screenshot::description(),
-            "Cap reads the text in your screenshot and copies it for you.",
+            "Permanent Share reads the text in your screenshot and copies it for you.",
         ),
         (
             tr::settings::automations::template::save_screenshot::name(),
@@ -1849,7 +1852,7 @@ fn settings_surface_messages_format_like_the_code_they_replaced() {
         guide.split_once(marker),
         Some((
             "It should take under 10 minutes to set up and connect your storage \
-             bucket to Cap. View the\u{a0}",
+             bucket to Permanent Share. View the\u{a0}",
             "\u{a0}to get started."
         ))
     );
@@ -1864,7 +1867,7 @@ fn settings_surface_messages_format_like_the_code_they_replaced() {
     assert_eq!(
         tr::settings::feedback::diagnostic::confirm_body(crate::diagnostics::DEFAULT_DURATION_SECS),
         format!(
-            "Cap will take over your screen with a flashing pattern and play loud beeps for \
+            "Permanent Share will take over your screen with a flashing pattern and play loud beeps for \
              about {} seconds per pipeline. Take your headphones off, leave the volume \
              audible, and leave the machine alone until it finishes.",
             crate::diagnostics::DEFAULT_DURATION_SECS

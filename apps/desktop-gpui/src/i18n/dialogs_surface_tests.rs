@@ -182,7 +182,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::dialog::delete_recording::finishing_body(),
-            "Cap is waiting for recording cleanup to finish before completing this deletion.",
+            "Permanent Share is waiting for recording cleanup to finish before completing this deletion.",
         ),
         (
             tr::dialog::delete_recording::finishing_title(),
@@ -206,7 +206,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::dialog::capture::approve_shortcut(),
-            "Approve a recording shortcut, or activate the Cap record tray icon when it appears. Recording has not started.",
+            "Approve a recording shortcut, or activate the Permanent Share record tray icon when it appears. Recording has not started.",
         ),
         (
             tr::dialog::capture::area_unavailable(),
@@ -218,11 +218,11 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::dialog::capture::camera_notice(),
-            "Cap will hide its camera preview and recording controls. Any selected camera will keep recording as a separate editable track.",
+            "Permanent Share will hide its camera preview and recording controls. Any selected camera will keep recording as a separate editable track.",
         ),
         (
             tr::dialog::capture::camera_notice_instant(),
-            "Cap will hide its preview and controls. Any selected camera will appear at its preview position with the selected shape and effects. Keep the whole preview inside the capture area. Opening Cap will stop this Instant recording before showing its controls.",
+            "Permanent Share will hide its preview and controls. Any selected camera will appear at its preview position with the selected shape and effects. Keep the whole preview inside the capture area. Opening Permanent Share will stop this Instant recording before showing its controls.",
         ),
         (
             tr::dialog::capture::camera_outside_area(),
@@ -242,23 +242,26 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::dialog::capture::shortcut_conflict(),
-            "Ctrl+Shift+F9 is assigned to another Cap action. Change that shortcut before recording.",
+            "Ctrl+Shift+F9 is assigned to another Permanent Share action. Change that shortcut before recording.",
         ),
         (
             tr::dialog::capture::shortcut_description(),
-            "Start or stop this Cap recording",
+            "Start or stop this Permanent Share recording",
         ),
         (tr::dialog::capture::tray_start_entry(), "Start recording"),
         (
             tr::dialog::capture::tray_start_title(),
-            "Start Cap recording",
+            "Start Permanent Share recording",
         ),
         (tr::dialog::capture::tray_stop_entry(), "Stop recording"),
         (
             tr::dialog::capture::tray_stop_hint(),
-            "Activate the Cap record tray icon to start. It turns into a stop icon while recording. Activate it again to stop.",
+            "Activate the Permanent Share record tray icon to start. It turns into a stop icon while recording. Activate it again to stop.",
         ),
-        (tr::dialog::capture::tray_stop_title(), "Stop Cap recording"),
+        (
+            tr::dialog::capture::tray_stop_title(),
+            "Stop Permanent Share recording",
+        ),
         (
             tr::dialog::capture::window_unavailable(),
             "The selected window is no longer available. Select it again.",
@@ -297,11 +300,11 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::dialog::file::unconfirmed(),
-            "Cap could not confirm that the file dialog closed. Close any remaining file dialog and restart Cap before trying again.",
+            "Permanent Share could not confirm that the file dialog closed. Close any remaining file dialog and restart Permanent Share before trying again.",
         ),
         (
             tr::dialog::capture::source_lost(),
-            "Cap stopped recording because what it was capturing went away, for example the display went to sleep or the window closed. Everything recorded up to then was saved.",
+            "Permanent Share stopped recording because what it was capturing went away, for example the display went to sleep or the window closed. Everything recorded up to then was saved.",
         ),
         (
             tr::dialog::capture::source_lost_title(),
@@ -317,7 +320,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::dialog::saving::stalled(),
-            "Your recording stopped making progress while it was saving. Nothing was deleted. If it does not appear in your library, Cap will offer to recover it the next time it starts. You can start a new recording now.",
+            "Your recording stopped making progress while it was saving. Nothing was deleted. If it does not appear in your library, Permanent Share will offer to recover it the next time it starts. You can start a new recording now.",
         ),
         (tr::dialog::saving::stalled_title(), "Not saved yet"),
         (tr::dialog::saving::title(), "Still saving"),
@@ -336,7 +339,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         (tr::dialog::teleprompter::cue_markers(), "Cue markers"),
         (
             tr::dialog::teleprompter::hidden(),
-            "This window is hidden from Cap recordings",
+            "This window is hidden from Permanent Share recordings",
         ),
         (tr::dialog::teleprompter::mirror(), "Mirror text"),
         (
@@ -438,7 +441,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::overlay::window::size_needs_permission_body(),
-            "Click to see how to let Cap resize windows.",
+            "Click to see how to let Permanent Share resize windows.",
         ),
         (
             tr::overlay::window::size_unavailable_title(),
@@ -520,7 +523,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
             tr::overlay::start::instant_sign_in(),
             "Instant mode · Share with a link",
         ),
-        (tr::overlay::start::sign_in(), "Sign in to Cap"),
+        (tr::overlay::start::sign_in(), "Sign in to Permanent Share"),
         (tr::overlay::start::start_recording(), "Start recording"),
         (
             tr::overlay::start::studio(),
@@ -551,7 +554,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         (tr::permission::onboarding::skip(), "Skip for now"),
         (
             tr::permission::onboarding::switch_on_title(),
-            "Switch Cap on in System Settings",
+            "Switch Permanent Share on in System Settings",
         ),
         (
             tr::permission::onboarding::accessibility::allow(),
@@ -559,7 +562,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::onboarding::accessibility::body(),
-            "Accessibility lets Cap see your clicks and cursor, on this Mac only, so auto zoom knows where to look.",
+            "Accessibility lets Permanent Share see your clicks and cursor, on this Mac only, so auto zoom knows where to look.",
         ),
         (
             tr::permission::onboarding::accessibility::done_body(),
@@ -571,15 +574,15 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::onboarding::accessibility::title(),
-            "Let Cap follow your cursor",
+            "Let Permanent Share follow your cursor",
         ),
         (
             tr::permission::onboarding::all_set::body(),
-            "Cap has everything it needs. Next, a quick look at what it can do.",
+            "Permanent Share has everything it needs. Next, a quick look at what it can do.",
         ),
         (
             tr::permission::onboarding::all_set::regained(),
-            "Thanks. Cap can record again.",
+            "Thanks. Permanent Share can record again.",
         ),
         (
             tr::permission::onboarding::all_set::title(),
@@ -600,7 +603,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::onboarding::camera::title(),
-            "Let Cap see you",
+            "Let Permanent Share see you",
         ),
         (
             tr::permission::onboarding::checklist::lede(),
@@ -612,35 +615,35 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::onboarding::checklist::regained_title(),
-            "Cap needs a permission back",
+            "Permanent Share needs a permission back",
         ),
         (
             tr::permission::onboarding::checklist::title(),
-            "Let's get Cap ready",
+            "Let's get Permanent Share ready",
         ),
         (
             tr::permission::onboarding::hint::add_with_plus(),
-            "Click + under the Screen & System Audio Recording list in System Settings, then choose Cap. Already listed? Just switch it on.",
+            "Click + under the Screen & System Audio Recording list in System Settings, then choose Permanent Share. Already listed? Just switch it on.",
         ),
         (
             tr::permission::onboarding::hint::drag_into_list(),
-            "Drag Cap from the panel under System Settings into the list. Already listed? Just switch it on.",
+            "Drag Permanent Share from the panel under System Settings into the list. Already listed? Just switch it on.",
         ),
         (
             tr::permission::onboarding::hint::find_in_list(),
-            "Find Cap in the list and switch it on. If macOS asked first, choose Open System Settings.",
+            "Find Permanent Share in the list and switch it on. If macOS asked first, choose Open System Settings.",
         ),
         (
             tr::permission::onboarding::hint::no_prompt(),
-            "No prompt showed up? Switch Cap on in System Settings.",
+            "No prompt showed up? Switch Permanent Share on in System Settings.",
         ),
         (
             tr::permission::onboarding::hint::open_settings(),
-            "Open System Settings, find Cap in the list and switch it on.",
+            "Open System Settings, find Permanent Share in the list and switch it on.",
         ),
         (
             tr::permission::onboarding::hint::turned_off(),
-            "It was turned off earlier, so switch Cap on in System Settings. Or skip it for now.",
+            "It was turned off earlier, so switch Permanent Share on in System Settings. Or skip it for now.",
         ),
         (
             tr::permission::onboarding::microphone::allow(),
@@ -660,20 +663,20 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::onboarding::microphone::title(),
-            "Let Cap hear you",
+            "Let Permanent Share hear you",
         ),
         (
             tr::permission::onboarding::relaunch::body(),
-            "macOS turns on screen recording once Cap restarts. You'll pick up right here.",
+            "macOS turns on screen recording once Permanent Share restarts. You'll pick up right here.",
         ),
         (tr::permission::onboarding::relaunch::button(), "Relaunch"),
         (
             tr::permission::onboarding::relaunch::hint(),
-            "Switched on but still waiting? Restart Cap to apply it.",
+            "Switched on but still waiting? Restart Permanent Share to apply it.",
         ),
         (
             tr::permission::onboarding::relaunch::later(),
-            "macOS applies it after Cap restarts. You can do that once you're done here.",
+            "macOS applies it after Permanent Share restarts. You can do that once you're done here.",
         ),
         (
             tr::permission::onboarding::relaunch::title(),
@@ -685,11 +688,11 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::onboarding::screen::body(),
-            "Screen Recording lets Cap capture your displays, windows and system audio.",
+            "Screen Recording lets Permanent Share capture your displays, windows and system audio.",
         ),
         (
             tr::permission::onboarding::screen::done_body(),
-            "Cap can capture your screen.",
+            "Permanent Share can capture your screen.",
         ),
         (
             tr::permission::onboarding::screen::done_title(),
@@ -697,7 +700,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::onboarding::screen::title(),
-            "Let Cap see your screen",
+            "Let Permanent Share see your screen",
         ),
         (tr::permission::onboarding::status::allowed(), "Allowed"),
         (
@@ -726,14 +729,17 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
             tr::permission::guide::screen_body(),
             "Drop it on the Screen & System Audio Recording list above, then make sure its switch is on.",
         ),
-        (tr::permission::guide::title(), "Drag Cap into the list"),
+        (
+            tr::permission::guide::title(),
+            "Drag Permanent Share into the list",
+        ),
         (
             tr::permission::guide::plus_title(),
-            "Add Cap with the + button",
+            "Add Permanent Share with the + button",
         ),
         (
             tr::permission::guide::screen_plus_body(),
-            "Click + under the Screen & System Audio Recording list above, then choose Cap.",
+            "Click + under the Screen & System Audio Recording list above, then choose Permanent Share.",
         ),
         (tr::permission::name::accessibility(), "Accessibility"),
         (tr::permission::name::camera(), "Camera"),
@@ -742,19 +748,19 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         (tr::permission::name::input_monitoring(), "Input Monitoring"),
         (
             tr::permission::guide::input_monitoring_plus_body(),
-            "Click + under the Input Monitoring list above, then choose Cap.",
+            "Click + under the Input Monitoring list above, then choose Permanent Share.",
         ),
         (
             tr::permission::guide::override_title(),
-            "Add Cap, then choose apps",
+            "Add Permanent Share, then choose apps",
         ),
         (
             tr::permission::guide::override_body(),
-            "Click + above and choose Cap. Then pick Choose Apps and add the apps Cap should resize.",
+            "Click + above and choose Permanent Share. Then pick Choose Apps and add the apps Permanent Share should resize.",
         ),
         (
             tr::permission::onboarding::hint::input_monitoring_plus(),
-            "Click + under the Input Monitoring list in System Settings, then choose Cap. Already listed? Just switch it on.",
+            "Click + under the Input Monitoring list in System Settings, then choose Permanent Share. Already listed? Just switch it on.",
         ),
         (
             tr::permission::onboarding::keystrokes::allow(),
@@ -762,7 +768,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::onboarding::keystrokes::body(),
-            "Cap can show the keys you press in your recordings. macOS calls this Input Monitoring. Skip it if you don't need it.",
+            "Permanent Share can show the keys you press in your recordings. macOS calls this Input Monitoring. Skip it if you don't need it.",
         ),
         (
             tr::permission::onboarding::keystrokes::done_body(),
@@ -779,7 +785,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         (tr::permission::help::done(), "Done"),
         (
             tr::permission::help::window_step_info(),
-            "Click ⓘ next to Cap.",
+            "Click ⓘ next to Permanent Share.",
         ),
         (
             tr::permission::help::window_step_add_apps(),
@@ -787,11 +793,11 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::help::relaunch_keystrokes(),
-            "macOS turns on keystrokes once Cap restarts.",
+            "macOS turns on keystrokes once Permanent Share restarts.",
         ),
         (
             tr::permission::onboarding::relaunch::keystrokes_body(),
-            "macOS turns on keystrokes once Cap restarts. You'll pick up right here.",
+            "macOS turns on keystrokes once Permanent Share restarts. You'll pick up right here.",
         ),
         (
             tr::permission::help::done_keystrokes(),
@@ -800,11 +806,11 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         (tr::permission::help::done_title(), "You're all set"),
         (
             tr::permission::help::done_window(),
-            "Cap can resize windows now.",
+            "Permanent Share can resize windows now.",
         ),
         (
             tr::permission::help::keystrokes_body(),
-            "macOS needs your OK before Cap can see the keys you press while recording.",
+            "macOS needs your OK before Permanent Share can see the keys you press while recording.",
         ),
         (
             tr::permission::help::keystrokes_title(),
@@ -813,11 +819,11 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         (tr::permission::help::not_now(), "Not now"),
         (
             tr::permission::help::step_accessibility(),
-            "Find Cap under Accessibility and switch it on.",
+            "Find Permanent Share under Accessibility and switch it on.",
         ),
         (
             tr::permission::help::step_choose_cap(),
-            "Choose Cap and enter your Mac password.",
+            "Choose Permanent Share and enter your Mac password.",
         ),
         (
             tr::permission::help::step_input_monitoring(),
@@ -829,7 +835,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::help::window_body(),
-            "macOS needs your OK before Cap can move or resize another app's window.",
+            "macOS needs your OK before Permanent Share can move or resize another app's window.",
         ),
         (
             tr::permission::help::window_step_any_time(),
@@ -841,11 +847,11 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::help::window_step_override(),
-            "Click + in the pane that opens and choose Cap.",
+            "Click + in the pane that opens and choose Permanent Share.",
         ),
         (
             tr::permission::help::window_title(),
-            "Let Cap resize windows",
+            "Let Permanent Share resize windows",
         ),
         (
             tr::permission::help::meeting_title(),
@@ -853,11 +859,11 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::permission::help::meeting_body(),
-            "macOS needs your OK before Cap can see who’s talking in Zoom, Teams or your browser.",
+            "macOS needs your OK before Permanent Share can see who’s talking in Zoom, Teams or your browser.",
         ),
         (
             tr::permission::help::done_meeting(),
-            "Cap can name speakers from your meeting apps now.",
+            "Permanent Share can name speakers from your meeting apps now.",
         ),
         (
             tr::permission::help::meeting_step_choose_apps(),
@@ -873,7 +879,7 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::screenshot_editor::project_lost(),
-            "Cap couldn't read this capture's edits. Its redactions aren't shown, so add them again before sharing.",
+            "Permanent Share couldn't read this capture's edits. Its redactions aren't shown, so add them again before sharing.",
         ),
         (tr::screenshot_editor::zoom_in(), "Zoom in"),
         (tr::screenshot_editor::zoom_out(), "Zoom out"),
@@ -1026,51 +1032,57 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
             tr::transcription::error::unsupported_language(),
             "This model doesn't support the selected language. Choose another model or change the language.",
         ),
-        (tr::dialog::quit::still_open(), "Cap is still open"),
-        (tr::dialog::startup::failed_title(), "Cap couldn't start"),
+        (
+            tr::dialog::quit::still_open(),
+            "Permanent Share is still open",
+        ),
+        (
+            tr::dialog::startup::failed_title(),
+            "Permanent Share couldn't start",
+        ),
         (tr::dialog::startup::quit_and_reopen(), "Quit and reopen"),
         (
             tr::dialog::startup::unresponsive(),
-            "Cap is already running but isn't responding. Quit that copy and open Cap again?",
+            "Permanent Share is already running but isn't responding. Quit that copy and open Permanent Share again?",
         ),
         (
             tr::dialog::startup::unresponsive_title(),
-            "Cap isn't responding",
+            "Permanent Share isn't responding",
         ),
         (
             tr::dialog::quit::files_kept(),
             "Everything recorded so far stays in the recording's folder.",
         ),
-        (tr::dialog::quit::keep_open(), "Keep Cap open"),
+        (tr::dialog::quit::keep_open(), "Keep Permanent Share open"),
         (
             tr::dialog::quit::meeting_title(),
             "Stop recording this meeting?",
         ),
         (
             tr::dialog::quit::meeting_message(),
-            "Quitting stops the recording. Cap keeps everything so far and finishes the transcript.",
+            "Quitting stops the recording. Permanent Share keeps everything so far and finishes the transcript.",
         ),
         (tr::dialog::quit::meeting_quit(), "Stop and quit"),
         (tr::dialog::quit::meeting_keep(), "Keep recording"),
         (tr::dialog::quit::quit_anyway(), "Quit anyway"),
         (
             tr::dialog::quit::pending(),
-            "Quit canceled because recording shutdown is still pending. Cap will stay open. Use Stop once available, then try Quit again.",
+            "Quit canceled because recording shutdown is still pending. Permanent Share will stay open. Use Stop once available, then try Quit again.",
         ),
         (
             tr::dialog::quit::unconfirmed(),
-            "Quit canceled because recording shutdown could not be confirmed. Cap will stay open. Use Stop, then try Quit again.",
+            "Quit canceled because recording shutdown could not be confirmed. Permanent Share will stay open. Use Stop, then try Quit again.",
         ),
-        (tr::dialog::update::title(), "Update Cap"),
-        (tr::dialog::update::busy_title(), "Cap is busy"),
+        (tr::dialog::update::title(), "Update Permanent Share"),
+        (tr::dialog::update::busy_title(), "Permanent Share is busy"),
         (
             tr::dialog::update::busy(),
-            "Finish your recording, export, upload, import, or transcription task before updating Cap.",
+            "Finish your recording, export, upload, import, or transcription task before updating Permanent Share.",
         ),
         (tr::dialog::update::no_update_title(), "No update available"),
         (
             tr::dialog::update::no_update(),
-            "You're already using the latest version of Cap.",
+            "You're already using the latest version of Permanent Share.",
         ),
         (tr::dialog::update::download(), "Download"),
         (tr::dialog::update::not_now(), "Not now"),
@@ -1078,11 +1090,11 @@ fn dialog_surfaces_match_the_literals_they_replaced() {
         (tr::dialog::update::later(), "Later"),
         (
             tr::dialog::update::package_not_installed(),
-            "The package wasn't installed. Approve the system prompt, or install it from Cap.so/download.",
+            "The package wasn't installed. Approve the system prompt, or install it from Permanent Share.so/download.",
         ),
         (
             tr::dialog::update::pkexec_missing(),
-            "Cap can't ask for permission to install updates on this system. Install the latest version from Cap.so/download.",
+            "Permanent Share can't ask for permission to install updates on this system. Install the latest version from Permanent Share.so/download.",
         ),
         (tr::recordings_overlay::close(), "Close"),
         (tr::recordings_overlay::copy(), "Copy to clipboard"),
@@ -1445,17 +1457,17 @@ fn update_and_quit_messages_format_like_the_code_they_replaced() {
         (
             tr::dialog::quit::canceled(error),
             format!(
-                "Quit canceled: {error}. Cap will stay open so you can finish or recover the recording."
+                "Quit canceled: {error}. Permanent Share will stay open so you can finish or recover the recording."
             ),
         ),
         (
             tr::dialog::update::already_getting(&version),
-            format!("Cap is already getting version {version} ready."),
+            format!("Permanent Share is already getting version {version} ready."),
         ),
         (
             tr::dialog::update::available(&version),
             format!(
-                "Version {version} of Cap is available. Cap will download it in the background and let you know when it's ready to install."
+                "Version {version} of Permanent Share is available. Permanent Share will download it in the background and let you know when it's ready to install."
             ),
         ),
         (
@@ -1472,11 +1484,13 @@ fn update_and_quit_messages_format_like_the_code_they_replaced() {
         ),
         (
             tr::dialog::update::ready(&version),
-            format!("Cap {version} is ready. Restart Cap to finish updating."),
+            format!("Cap {version} is ready. Restart Permanent Share to finish updating."),
         ),
         (
             tr::dialog::update::failed(error),
-            format!("{error}\n\nYou can always download the latest version from Cap.so/download."),
+            format!(
+                "{error}\n\nYou can always download the latest version from Permanent Share.so/download."
+            ),
         ),
         (
             tr::dialog::startup::failed(error, "C:\\logs"),

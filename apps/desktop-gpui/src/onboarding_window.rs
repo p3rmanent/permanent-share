@@ -330,10 +330,8 @@ impl OnboardingWindow {
             cx.defer(crate::app_windows::onboarding_closed);
             true
         });
-        let forced = crate::permissions_ui::surface_forced();
         let state = PermissionsState::initial();
-        let revisit = store::has_completed_onboarding() && !state.necessary_granted();
-        let permissions_only = revisit || forced;
+        let permissions_only = true;
         let first_step = Step::first(cfg!(target_os = "macos"), permissions_only);
         let welcome = !store::has_completed_startup() && !permissions_only;
         let muted = store::store_section("audioSettings")

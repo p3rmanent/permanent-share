@@ -1891,11 +1891,8 @@ struct OverlayDeviceMenu {
 /// `menuModes` (`target-select-overlay.tsx:2064-2090`): three check items, in
 /// this order, checked on the current mode. Picking one switches the mode and
 /// never starts a recording.
-const MODE_MENU: [(fn() -> &'static str, Mode); 3] = [
-    (tr::main::mode::header::studio, Mode::Studio),
-    (tr::main::mode::header::instant, Mode::Instant),
-    (tr::main::mode::header::screenshot, Mode::Screenshot),
-];
+const MODE_MENU: [(fn() -> &'static str, Mode); 1] =
+    [(tr::main::mode::header::instant, Mode::Instant)];
 
 fn mode_menu_items(current: Mode) -> Vec<crate::ui::MenuItem> {
     MODE_MENU
@@ -6330,7 +6327,7 @@ impl OverlayWindow {
 
     fn render_start_button(
         &self,
-        target: Option<ScreenCaptureTarget>,
+        _target: Option<ScreenCaptureTarget>,
         disabled: bool,
         mode: Mode,
         beside_cog: bool,
@@ -6338,9 +6335,7 @@ impl OverlayWindow {
     ) -> impl IntoElement {
         let theme = self.theme;
         let needs_sign_in = self.needs_sign_in(mode, cx);
-        let fixed_mode = target
-            .as_ref()
-            .is_some_and(ScreenCaptureTarget::is_audio_only);
+        let fixed_mode = true;
         let label = match mode {
             Mode::Screenshot => tr::overlay::start::take_screenshot(),
             _ if needs_sign_in => tr::overlay::start::sign_in(),
@@ -6353,7 +6348,7 @@ impl OverlayWindow {
         };
         let mode_label = match mode {
             Mode::Instant if needs_sign_in => Some(tr::overlay::start::instant_sign_in()),
-            Mode::Instant => Some(tr::overlay::start::instant()),
+            Mode::Instant => None,
             Mode::Studio => Some(tr::overlay::start::studio()),
             Mode::Screenshot => None,
         };

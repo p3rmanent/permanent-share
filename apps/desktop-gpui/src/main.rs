@@ -2,6 +2,8 @@
 //!
 
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+// Much of Cap is hidden here but kept, so its updates still merge.
+#![allow(dead_code)]
 
 mod all_in_one;
 mod app_sounds;
@@ -167,6 +169,7 @@ mod settings_capture_output;
 mod settings_pages;
 mod settings_window;
 mod sign_in;
+mod simple;
 mod single_instance;
 #[cfg(debug_assertions)]
 mod snapshot;
@@ -213,9 +216,9 @@ const MAIN_WINDOW_WIDTH: f32 = 360.;
 /// Windows draws a divider under its caption row, so the logo row gets 8px
 /// more room below it there (`main_window::LOGO_ROW_TOP`).
 const MAIN_WINDOW_HEIGHT: f32 = if cfg!(not(target_os = "macos")) {
-    443.
+    363.
 } else {
-    435.
+    355.
 };
 
 /// The corner radius the native material is clipped to. `radius = 16` for
@@ -621,7 +624,6 @@ fn main() {
         crate::sign_in::SignIn::init(cx);
         crate::feeds::Feeds::init(cx);
         crate::media_access::MediaAccess::init(cx);
-        crate::meetings::Meetings::init(cx);
         crate::meetings_ui::init(cx);
         crate::target_overlay::TargetSelect::init(cx);
 
@@ -660,13 +662,13 @@ fn main() {
                     titlebar: None,
                     #[cfg(target_os = "windows")]
                     titlebar: Some(gpui::TitlebarOptions {
-                        title: Some("Cap".into()),
+                        title: Some(crate::menus::APP_NAME.into()),
                         appears_transparent: true,
                         ..Default::default()
                     }),
                     #[cfg(target_os = "linux")]
                     titlebar: Some(gpui::TitlebarOptions {
-                        title: Some("Cap".into()),
+                        title: Some(crate::menus::APP_NAME.into()),
                         ..Default::default()
                     }),
                     #[cfg(target_os = "linux")]

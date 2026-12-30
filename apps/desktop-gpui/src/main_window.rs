@@ -286,19 +286,13 @@ impl Mode {
     /// `get_current_mode` (`src-tauri/src/tray.rs:355-361`): the stored mode,
     /// falling back to `RecordingMode::default()`, which is Instant.
     pub fn from_store() -> Self {
-        crate::store::recording_mode_slug()
-            .as_deref()
-            .and_then(Self::from_slug)
-            .unwrap_or(Self::Instant)
+        Self::Instant
     }
 
     /// The mode a "Record …" shortcut or tray item records in: this one, or
     /// Studio when this is Screenshot, so a Record command always records.
     pub fn for_recording(self) -> Self {
-        match self {
-            Self::Screenshot => Self::Studio,
-            mode => mode,
-        }
+        Self::Instant
     }
 
     pub fn icon(self) -> &'static str {
@@ -2741,7 +2735,7 @@ impl MainWindow {
         // it is open aborts the app with "RefCell already borrowed".
         cx.spawn_in(window, async move |this, cx| {
             if !crate::platform::confirm_dialog(
-                "Cap",
+                "Permanent Share",
                 tr::main::delete_recording_confirm(),
                 tr::common::yes(),
                 tr::common::no(),
@@ -2943,6 +2937,9 @@ impl MainWindow {
         self.recording_options = None;
         self.clear_mode_hover();
         cx.notify();
+        if mode != Mode::Instant {
+            return;
+        }
         if self.is_preparing_recording()
             || self.session.read(cx).editor_recording_target().is_some()
         {
@@ -5655,18 +5652,6 @@ impl MainWindow {
                 .gap(px(HEADER_BUTTON_GAP))
                 .mx(px(8.))
                 .min_w_0()
-                .child(self.header_button(0, false, cx).on_click(cx.listener(
-                    |_, _, _, cx| cx.defer(crate::audio_project::open_blank_in_editor),
-                )))
-                .child(self.header_button(1, false, cx).on_click(cx.listener(
-                    |_, _, _window, cx| {
-                        cx.defer(app_windows::open_onboarding);
-                    },
-                )))
-                .when(
-                    self.session.read(cx).editor_recording_target().is_none(),
-                    |this| this.child(self.render_plan_badge()),
-                )
                 // Keep drag handlers off the header root: starting native dragging
                 // on a button's mouse-down consumes its later click.
                 .child(div().id("drag-region").flex_1().min_w_0().h_full().when(
@@ -5684,9 +5669,6 @@ impl MainWindow {
                         .items_center()
                         .gap(px(HEADER_BUTTON_GAP))
                         .flex_shrink_0()
-                        .child(self.header_button(2, false, cx).on_click(cx.listener(
-                            |_, _, _, cx| Self::open_notes(cx),
-                        )))
                         .child(
                             self.header_button(3, library_open, cx)
                                 .on_click(cx.listener(|this, _, window, cx| {
@@ -6195,7 +6177,7 @@ impl MainWindow {
             .mb(px(12.))
             .rounded_full()
             .bg(glass_tint(theme, 0.06, 0.09))
-            .children(LibraryKind::ALL.map(tab))
+            .children([LibraryKind::Recordings].map(tab))
     }
 
     fn render_notes_list(&self, notes: &[NoteRow], cx: &mut Context<Self>) -> gpui::Div {
@@ -6894,8 +6876,7 @@ impl MainWindow {
         ))
     }
 
-    fn render_library_header(&self, kind: LibraryKind, cx: &mut Context<Self>) -> gpui::Div {
-        let theme = self.theme;
+    fn render_library_header(&self, _kind: LibraryKind, cx: &mut Context<Self>) -> gpui::Div {
         div()
             .flex()
             .flex_1()
@@ -6903,48 +6884,6 @@ impl MainWindow {
             .gap(px(8.))
             .items_center()
             .child(self.render_search_field(cx))
-            // A blank project: no recording, a background to build on.
-            .when(kind == LibraryKind::Recordings, |this| {
-                this.child(
-                    ui::Button::plain(
-                        &theme,
-                        "library-new-project",
-                        ui::ButtonVariant::Gray,
-                        ui::ButtonSize::Sm,
-                    )
-                    .label(tr::main::library::new_project())
-                    .icon("icons/plus.svg")
-                    .height(px(36.))
-                    .on_click(cx.listener(|_, _, _window, cx| {
-                        cx.defer(crate::audio_project::open_blank_in_editor);
-                    })),
-                )
-            })
-            .child(
-                ui::Button::plain(
-                    &theme,
-                    "library-import",
-                    ui::ButtonVariant::Gray,
-                    ui::ButtonSize::Sm,
-                )
-                .label(kind.import_label())
-                .icon("icons/import.svg")
-                .height(px(36.))
-                .when(kind == LibraryKind::Notes, |button| {
-                    button.icon("icons/notebook.svg")
-                })
-                .on_click(cx.listener(move |_, _, _window, cx| {
-                    // `importVideoFromPicker` / `importImageFromPicker`
-                    // (`utils/importMedia.ts:58-86`). Deferred out of the
-                    // listener because the picker task must start with a
-                    // clean App borrow, like every other panel opener.
-                    cx.defer(move |cx| match kind {
-                        LibraryKind::Recordings => crate::import::pick_and_import_video(cx),
-                        LibraryKind::Screenshots => crate::import::pick_and_import_image(cx),
-                        LibraryKind::Notes => crate::meetings_ui::documents::open(None, cx),
-                    });
-                })),
-            )
     }
 
     /// Re-scan whichever library panel is open -- the import pipeline's
@@ -7774,7 +7713,7 @@ impl MainWindow {
     ) {
         cx.spawn_in(window, async move |_, cx| {
             if !crate::platform::confirm_dialog(
-                "Cap",
+                "Permanent Share",
                 tr::main::delete_recording_confirm(),
                 tr::common::yes(),
                 tr::common::no(),
@@ -7815,7 +7754,7 @@ impl MainWindow {
         let key = app_windows::screenshot_editor_key(&bundle);
         cx.spawn_in(window, async move |_this, cx| {
             if !crate::platform::confirm_dialog(
-                "Cap",
+                "Permanent Share",
                 tr::main::delete_screenshot_confirm(),
                 tr::common::yes(),
                 tr::common::no(),
@@ -9270,26 +9209,6 @@ impl MainWindow {
                         )
                     }),
             )
-            .child(
-                div()
-                    .flex()
-                    .flex_col()
-                    .items_center()
-                    .gap(px(4.))
-                    .child(self.render_mode_pill(cx))
-                    .child(
-                        div()
-                            .text_size(px(9.))
-                            .line_height(px(11.))
-                            .text_color(self.theme.gray_11)
-                            .child(match self.mode_hover.target() {
-                                Some(mode) if self.mode_caption_follows_hover(cx) => {
-                                    mode.header_title()
-                                }
-                                _ => self.effective_mode(cx).header_title(),
-                            }),
-                    ),
-            )
     }
 
     /// The plan badge: Personal is `text-[0.6rem] ml-2 rounded-lg border
@@ -9351,14 +9270,12 @@ impl MainWindow {
     /// The app ships two files rather than recolouring one, so this picks the
     /// same way it does.
     fn render_logo(&self) -> impl IntoElement {
-        img(if self.theme.is_dark() {
-            "icons/logo-full-dark.svg"
-        } else {
-            "icons/logo-full.svg"
-        })
-        .w(px(84.))
-        .h(px(84. * 40. / 103.))
-        .flex_shrink_0()
+        div()
+            .px(px(4.))
+            .text_size(px(15.))
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_color(self.theme.gray_12)
+            .child(crate::menus::APP_NAME)
     }
 
     #[cfg(debug_assertions)]
@@ -9579,10 +9496,6 @@ impl MainWindow {
     }
 
     fn render_targets(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        // Screenshot mode folds the second row away, unless the screenshot
-        // features fill it: then the row stays and its tiles cross-fade.
-        let morph = self.tile_morph_level;
-        let full = screenshot_mode_hooks(cx).is_some();
         div()
             .flex()
             .flex_col()
@@ -9601,22 +9514,6 @@ impl MainWindow {
                 [SourceTile::Display, SourceTile::Window, SourceTile::Area],
                 cx,
             ))
-            .when(full, |this| this.child(self.render_second_row(morph, cx)))
-            .when(!full && morph < 1., |this| {
-                this.child(
-                    div()
-                        .mt(px(8. * (1. - morph)))
-                        .when(morph > 0., |this| {
-                            this.h(px(TILE_ROW_HEIGHT * (1. - morph)))
-                                .overflow_hidden()
-                                .opacity(1. - morph)
-                        })
-                        .child(self.render_source_row(
-                            [SourceTile::Camera, SourceTile::Audio, SourceTile::Notes],
-                            cx,
-                        )),
-                )
-            })
     }
 
     fn render_second_row(&self, morph: f32, cx: &mut Context<Self>) -> gpui::Div {
@@ -10433,24 +10330,6 @@ impl MainWindow {
                             .line_height(px(14.))
                             .text_color(self.theme.gray_11)
                             .child(tr::main::device::heading()),
-                    )
-                    .child(
-                        div()
-                            .id("open-teleprompter")
-                            .role(gpui::Role::Button)
-                            .rounded(px(4.))
-                            .flex_shrink_0()
-                            .whitespace_nowrap()
-                            .cursor_pointer()
-                            .text_size(px(10.))
-                            .line_height(px(14.))
-                            .text_color(self.theme.blue_11)
-                            .hover(|style| style.opacity(0.8))
-                            .when(self.keyboard_nav, ui::keyboard_nav::stop)
-                            .child(tr::main::device::open_teleprompter())
-                            .on_click(cx.listener(|_, _, _, cx| {
-                                cx.defer(app_windows::open_teleprompter);
-                            })),
                     ),
             )
             .child(
@@ -10658,7 +10537,7 @@ impl MainWindow {
             .gap(px(8.))
             .w_full()
             .child(row)
-            .child(cog)
+            .when(false, |this| this.child(cog))
     }
 
     fn render_recording_options(&self, cx: &mut Context<Self>) -> Vec<gpui::AnyElement> {

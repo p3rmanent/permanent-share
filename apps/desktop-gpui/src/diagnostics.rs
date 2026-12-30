@@ -64,7 +64,7 @@ const SELFTEST_BIN_ENV: &str = "CAP_GPUI_SELFTEST_BIN";
 /// The shipping app. The gpui binary is unbundled in dev and carries no
 /// sidecar of its own, so it borrows the installed app's -- the same fallback
 /// the editor's wallpaper lookup makes.
-const INSTALLED_APP: &str = "/Applications/Cap.app";
+const INSTALLED_APP: &str = "/Applications/Permanent Share.app";
 
 // ---------------------------------------------------------------------------
 // Log file
@@ -922,6 +922,10 @@ pub async fn upload_report(
         "environmentCollectedAt": "upload_time",
         "mediaIncluded": false,
     });
+    // Our site takes no logs, so nothing leaves this Mac.
+    if !cfg!(test) {
+        return Err("Permanent Share does not send logs".into());
+    }
     // Everything leaving the machine goes through the redactor. Logs record
     // whole URLs on failure (reqwest's Display and Debug both append the URL),
     // and an upload failure logs a presigned S3 PUT, whose query string is a

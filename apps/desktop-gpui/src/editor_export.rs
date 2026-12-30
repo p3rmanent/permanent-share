@@ -923,7 +923,7 @@ fn export_name_stem(pretty_name: &str, reserved: usize) -> String {
         let _ = name.pop();
     }
     if name.trim().is_empty() {
-        name = "Cap Recording".into();
+        name = "Permanent Share Recording".into();
     }
     name
 }
@@ -1387,7 +1387,7 @@ impl EditorWindow {
             .summary()
             .map(|summary| summary.pretty_name.clone())
             .filter(|name| !name.trim().is_empty())
-            .unwrap_or_else(|| "Cap Recording".into());
+            .unwrap_or_else(|| "Permanent Share Recording".into());
         let Some(ui) = self.export.as_mut() else {
             return;
         };
@@ -2082,7 +2082,7 @@ impl EditorWindow {
             shown
                 .as_deref()
                 .filter(|name| !name.trim().is_empty())
-                .unwrap_or("Cap Recording"),
+                .unwrap_or("Permanent Share Recording"),
             ui.audio_format.extension(),
         );
         let size = ui.audio_format.estimated_bytes(duration) as f64 / (1024.0 * 1024.0);
@@ -2820,7 +2820,7 @@ impl EditorWindow {
             shown
                 .as_deref()
                 .filter(|name| !name.trim().is_empty())
-                .unwrap_or("Cap Recording"),
+                .unwrap_or("Permanent Share Recording"),
             0,
         );
         let clips = self
@@ -5764,11 +5764,11 @@ mod tests {
             for (title, expected) in [
                 ("Sprint 1/2", "Sprint 12"),
                 (r#"a/b\c:d*e?f"g<h>i|j"#, "abcdefghij"),
-                ("\0\n", "Cap Recording"),
-                ("/\\:*?\"<>|", "Cap Recording"),
-                ("...", "Cap Recording"),
-                ("   ", "Cap Recording"),
-                ("CON", "Cap Recording"),
+                ("\0\n", "Permanent Share Recording"),
+                ("/\\:*?\"<>|", "Permanent Share Recording"),
+                ("...", "Permanent Share Recording"),
+                ("   ", "Permanent Share Recording"),
+                ("CON", "Permanent Share Recording"),
                 ("Clip final. ", "Clip final"),
                 ("My Clip 2026", "My Clip 2026"),
                 ("你好 🎬", "你好 🎬"),
@@ -6012,7 +6012,7 @@ mod tests {
     #[test]
     fn tracks_folder_names_are_safe_and_whole() {
         assert_eq!(export_name_stem("Sprint 1/2", 0), "Sprint 12");
-        assert_eq!(export_name_stem("   ", 0), "Cap Recording");
+        assert_eq!(export_name_stem("   ", 0), "Permanent Share Recording");
         assert_eq!(export_name_stem(&"a".repeat(300), 0).len(), 255);
     }
 

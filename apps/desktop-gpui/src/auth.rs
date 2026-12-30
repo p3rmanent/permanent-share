@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 
 use crate::store::{self, DEFAULT_SERVER_URL};
 
-pub const PRICING_URL: &str = "https://cap.so/pricing?ref=desktop";
+pub const PRICING_URL: &str = DEFAULT_SERVER_URL;
 
 /// A screenshot's Get link on a plan without links: Cap's own dialog, and
 /// the plans page only when the person picks Upgrade.
@@ -420,6 +420,17 @@ impl UploadRequestContext {
     }
 }
 
+/// The server and session for the recording being uploaded, or the signed-in
+/// account outside an upload. The session is read again for every request.
+pub(crate) fn share_credentials() -> (String, impl Fn() -> Option<String> + Send + Sync + 'static) {
+    let context = UPLOAD_REQUEST.try_with(Clone::clone).ok();
+    let server = upload_identity().0;
+    (server, move || match &context {
+        Some(context) => context.credentials().ok(),
+        None => store::auth_snapshot().token,
+    })
+}
+
 /// Idle API connections are dropped after 4 s, before the 5 s keep-alive
 /// timeout of a self-hosted Node server, so a request is never sent on a
 /// connection the server is closing.
@@ -539,7 +550,8 @@ pub fn process_auth_data(params: AuthParams) -> Result<(), String> {
     if !store::set_auth(Some(json!({
         "secret": secret,
         "user_id": user_id,
-        "plan": null,
+        // Our site has no plans. A manual plan is never looked up or replaced.
+        "plan": { "upgraded": true, "manual": true },
     }))) {
         return Err("Failed to persist auth session".into());
     }
@@ -559,21 +571,6 @@ pub async fn update_auth_plan() -> Result<(), AuthApiError> {
         fetch_plan(None).await
     };
 
-    let mut organizations = None;
-    let mut organizations_failed = false;
-    match authed_request(reqwest::Method::GET, "/api/desktop/organizations", None).await {
-        Ok(response) if response.status().is_success() => {
-            if let Ok(orgs) = response.json::<Value>().await {
-                organizations = Some(orgs);
-            }
-        }
-        Ok(response) => tracing::warn!("Organizations fetch returned {}", response.status()),
-        Err(error) => {
-            tracing::warn!("Failed to fetch organizations: {error}");
-            organizations_failed = true;
-        }
-    }
-
     // Merged into the auth section as it is on disk now, and only if it still
     // belongs to the account these responses are for: a sign-out or account
     // switch during the requests must not be overwritten by the old session.
@@ -585,18 +582,6 @@ pub async fn update_auth_plan() -> Result<(), AuthApiError> {
         }
         if let Some(plan) = plan {
             save_plan(auth, plan);
-        }
-        let now = json!(chrono::Utc::now().timestamp() as i32);
-        if let Some(orgs) = organizations {
-            auth.insert("organizations".into(), orgs);
-            auth.insert("organizations_updated_at".into(), now);
-        } else if organizations_failed
-            && auth
-                .get("organizations")
-                .and_then(Value::as_array)
-                .is_none_or(Vec::is_empty)
-        {
-            auth.insert("organizations_updated_at".into(), now);
         }
         true
     });
@@ -1306,7 +1291,11 @@ mod tests {
             user_id: "u".into(),
         });
         assert_eq!(
-            parse_auth_callback("permanent-share://signin?api_key=k&user_id=u", "abc123", true),
+            parse_auth_callback(
+                "permanent-share://signin?api_key=k&user_id=u",
+                "abc123",
+                true
+            ),
             expected
         );
         assert_eq!(

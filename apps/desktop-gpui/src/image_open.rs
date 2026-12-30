@@ -67,7 +67,7 @@ impl std::fmt::Display for OpenError {
                 "Images must be at most {MAX_SIDE} pixels on a side and {} megapixels",
                 MAX_PIXELS / 1_000_000
             ),
-            Self::NotAnImage => write!(f, "The file is not an image Cap can open"),
+            Self::NotAnImage => write!(f, "The file is not an image Permanent Share can open"),
             Self::Unreadable(error) => write!(f, "Could not read the file: {error}"),
             Self::Undecodable(error) => write!(f, "Could not decode the image: {error}"),
         }

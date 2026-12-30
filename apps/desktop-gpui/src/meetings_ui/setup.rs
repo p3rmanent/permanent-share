@@ -5,7 +5,7 @@ mod permissions;
 mod tests;
 mod view;
 
-pub const TITLE: &str = "Cap Meeting Setup";
+pub const TITLE: &str = "Permanent Share Meeting Setup";
 
 use cap_meetings::settings::{Engine, MeetingSettings};
 use std::time::Instant;

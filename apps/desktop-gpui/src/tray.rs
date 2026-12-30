@@ -25,6 +25,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use global_hotkey::hotkey::{Code, HotKey, Modifiers};
 use gpui::{App, Global};
 
+use crate::menus::APP_NAME;
 use crate::{
     app_windows,
     hotkeys::{self, HotkeyAction},
@@ -68,12 +69,12 @@ fn icon_png(state: IconState) -> &'static [u8] {
 }
 
 #[cfg_attr(not(any(target_os = "macos", target_os = "windows")), allow(dead_code))]
-pub(crate) fn tooltip(mode: Mode, state: IconState, meeting: Option<&str>) -> String {
+pub(crate) fn tooltip(_mode: Mode, state: IconState, meeting: Option<&str>) -> String {
     match (state, meeting) {
-        (IconState::Recording, _) => format!("Cap · {}", tr::tray::status_recording()),
-        (IconState::Paused, _) => format!("Cap · {}", tr::tray::status_paused()),
-        (IconState::Idle, Some(title)) => format!("Cap · {title}"),
-        (IconState::Idle, None) => format!("Cap · {}", mode_name(mode)),
+        (IconState::Recording, _) => format!("{APP_NAME} · {}", tr::tray::status_recording()),
+        (IconState::Paused, _) => format!("{APP_NAME} · {}", tr::tray::status_paused()),
+        (IconState::Idle, Some(title)) => format!("{APP_NAME} · {title}"),
+        (IconState::Idle, None) => APP_NAME.into(),
     }
 }
 
@@ -631,26 +632,9 @@ pub fn build_menu(mode: Mode, version: &str) -> Vec<Entry> {
 
     entries.push(Entry::item(tr::tray::open_main_window(), TrayItem::OpenCap));
     entries.push(Entry::Separator);
-    if cfg!(target_os = "macos") {
-        entries.push(Entry::ModePicker { mode });
-        entries.push(Entry::Separator);
-    } else {
-        entries.push(mode_submenu(mode));
-        entries.push(Entry::Separator);
-    }
-
     for target in [TargetType::Display, TargetType::Window, TargetType::Area] {
         entries.push(capture_entry(target, mode));
     }
-    if mode != Mode::Screenshot {
-        entries.push(Entry::icon_item(
-            tr::tray::take_screenshot(),
-            TrayItem::TakeScreenshot,
-            "screenshot",
-        ));
-    }
-    // The screenshot block lands right above this row, which closes its
-    // Recent section.
     entries.push(Entry::icon_item(
         tr::tray::library(),
         if mode == Mode::Screenshot {
@@ -662,17 +646,7 @@ pub fn build_menu(mode: Mode, version: &str) -> Vec<Entry> {
     ));
 
     entries.push(Entry::Separator);
-    entries.push(Entry::icon_item(
-        tr::tray::import_media(),
-        TrayItem::ImportMedia,
-        "import",
-    ));
     entries.push(Entry::item(tr::tray::settings(), TrayItem::OpenSettings));
-    entries.push(Entry::item(
-        tr::tray::streaming_mode(),
-        TrayItem::StreamingMode,
-    ));
-    entries.push(Entry::item(tr::tray::upload_logs(), TrayItem::UploadLogs));
     entries.push(Entry::Separator);
 
     if cfg!(target_os = "macos") {
@@ -749,14 +723,6 @@ fn current_menu_entries(cx: &App, mode: Mode) -> Vec<Entry> {
     if LOGS_UPLOADING.load(Ordering::Acquire) {
         mark_logs_uploading(&mut entries);
     }
-    screenshots::insert(
-        &mut entries,
-        screenshots::entries(&screenshots::state(cx), &screenshots::recent(cx)),
-    );
-    let meeting = meetings::state(cx);
-    meetings::remember_started(&meeting);
-    meetings::insert(&mut entries, meetings::entries(&meeting));
-    pins::insert(&mut entries, pins::entries(&pins::state(cx)));
     if capture_running(cx) {
         recording_menu(&mut entries);
     }
@@ -2709,7 +2675,7 @@ mod tests {
         let menu = build_onboarding_menu("0.1.0");
         assert_eq!(
             titles(&menu),
-            vec!["Request permissions", "-", "Cap v0.1.0", "Quit Cap",]
+            vec!["Request permissions", "-", "Permanent Share v0.1.0", "Quit Permanent Share",]
         );
     }
 
@@ -2740,9 +2706,9 @@ mod tests {
         // The version row is a section header below Quit on macOS and a
         // disabled row above it everywhere else.
         if cfg!(target_os = "macos") {
-            expected.extend(["Quit Cap", "Cap v0.1.0"]);
+            expected.extend(["Quit Permanent Share", "Permanent Share v0.1.0"]);
         } else {
-            expected.extend(["Cap v0.1.0", "Quit Cap"]);
+            expected.extend(["Permanent Share v0.1.0", "Quit Permanent Share"]);
         }
         assert_eq!(titles(&menu), expected);
     }
@@ -2839,7 +2805,7 @@ mod tests {
             if cfg!(target_os = "macos") {
                 Vec::<String>::new()
             } else {
-                vec!["Cap v0.1.0".to_string()]
+                vec!["Permanent Share v0.1.0".to_string()]
             }
         );
         assert!(menu.iter().any(|entry| matches!(
@@ -3224,19 +3190,19 @@ mod tests {
         for mode in MODES {
             assert_eq!(
                 tooltip(mode, IconState::Idle, None),
-                format!("Cap · {}", mode_name(mode))
+                format!("Permanent Share · {}", mode_name(mode))
             );
             assert_eq!(
                 tooltip(mode, IconState::Recording, Some("Standup in 5 min")),
-                format!("Cap · {}", tr::tray::status_recording())
+                format!("Permanent Share · {}", tr::tray::status_recording())
             );
             assert_eq!(
                 tooltip(mode, IconState::Paused, None),
-                format!("Cap · {}", tr::tray::status_paused())
+                format!("Permanent Share · {}", tr::tray::status_paused())
             );
             assert_eq!(
                 tooltip(mode, IconState::Idle, Some("Standup in 5 min")),
-                "Cap · Standup in 5 min"
+                "Permanent Share · Standup in 5 min"
             );
         }
     }

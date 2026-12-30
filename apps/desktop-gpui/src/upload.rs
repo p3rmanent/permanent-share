@@ -1,3 +1,5 @@
+#![allow(dead_code)]
+
 use std::collections::{HashMap, VecDeque};
 use std::io::{Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
@@ -22,6 +24,7 @@ mod multipart_tests;
 pub(crate) mod queue;
 #[cfg(test)]
 mod real_app_tests;
+mod share;
 #[cfg(test)]
 mod verify_tests;
 
@@ -327,48 +330,19 @@ pub struct PreparedInstantUpload {
     pub recording_limit: Option<std::time::Duration>,
 }
 
-pub async fn prepare_instant_upload(
-    camera_only: bool,
-    project_name: String,
-    organization_id: Option<String>,
-) -> Result<PreparedInstantUpload, String> {
+pub async fn prepare_instant_upload(project_name: String) -> Result<PreparedInstantUpload, String> {
     if store_auth_missing() {
         return Err("Please sign in to use instant recording".to_string());
     }
 
-    let recording_mode = if camera_only {
-        "desktopMP4"
-    } else {
-        "desktopSegments"
-    };
-    let created = create_or_get_video_with_mode(
-        false,
-        None,
-        Some(project_name),
-        None,
-        organization_id,
-        recording_mode,
-        false,
-    )
-    .await
-    .map_err(|error| match error {
-        AuthApiError::InvalidAuthentication => {
-            "Your session has expired. Please sign in again to use instant recording.".to_string()
-        }
-        AuthApiError::UpgradeRequired => "Instant recording requires an upgraded plan.".to_string(),
-        error => format!("Could not create the shareable link: {error}"),
-    })?;
-
-    let link = created.link();
-    let recording_limit = created.recording_limit;
-    let config = created.config;
+    let (id, link) = share::create(&project_name).await?;
     Ok(PreparedInstantUpload {
         video: VideoUploadInfo {
-            id: config.id.clone(),
+            id: id.clone(),
             link,
-            config,
+            config: S3UploadMeta { id },
         },
-        recording_limit,
+        recording_limit: None,
     })
 }
 
@@ -430,6 +404,9 @@ fn start_instant_upload_with_ownership(
 ) -> Result<InstantUpload, String> {
     let content = project_path.join("content");
     crate::instant_integrity::require_uploadable(&content)?;
+    let has_audio = queue::read_state(&project_path)?
+        .and_then(|state| state.requested_audio())
+        .unwrap_or(false);
     let request_context = match start {
         UploadStart::Recording(context) => context,
         UploadStart::Resume(context) => Some(context),
@@ -497,10 +474,10 @@ fn start_instant_upload_with_ownership(
                     upload_video,
                     project_path,
                     events_rx,
+                    has_audio,
                     upload_cancel,
                     upload_metadata_lock,
                     required,
-                    monitor,
                 )
                 .await
             },
@@ -628,39 +605,15 @@ impl InstantUpload {
         }
     }
 
-    async fn finish_with_screenshot(
+    async fn finish_with_manifest(
         &mut self,
-        project_path: &Path,
         manifest: SegmentUploadManifest,
     ) -> Result<(), String> {
-        let screenshot = self.screenshot_upload(project_path);
         if let Err(error) = self.authorize_manifest(manifest) {
             self.finish_segments().await?;
             return Err(error);
         }
-        let (screenshot, segments) = tokio::join!(screenshot, self.finish_segments());
-        let screenshot = screenshot?;
-        segments?;
-        if let ThumbnailUpload::Deferred {
-            bytes,
-            deadline,
-            reserve,
-        } = screenshot
-        {
-            // A long wait for media can outlast the deadline. Only unspent request time is reserved.
-            thumbnail_step(
-                deadline.max(tokio::time::Instant::now() + reserve),
-                presigned_put_bytes_inner(
-                    &self.video.id,
-                    SCREENSHOT_SUBPATH,
-                    bytes,
-                    Some(&self.cancel),
-                ),
-            )
-            .await
-            .map_err(|error| format!("Instant recording thumbnail upload failed: {error}"))?;
-        }
-        Ok(())
+        self.finish_segments().await
     }
 
     pub async fn cancel(
@@ -705,46 +658,26 @@ impl InstantUpload {
 
 pub(crate) async fn delete_instant_video_with_query(
     video_id: &str,
-    query: Option<&str>,
+    _query: Option<&str>,
 ) -> Result<(), String> {
-    let mut path = format!(
-        "/api/desktop/video/delete?videoId={}",
-        urlencoding(video_id)
-    );
-    if let Some(query) = query {
-        path.push('&');
-        path.push_str(query);
-    }
-    let response = auth::authed_request(reqwest::Method::DELETE, &path, None)
-        .await
-        .map_err(|error| format!("Failed to delete instant recording: {error}"))?;
-    let status = response.status();
-    if status.is_success() || status == StatusCode::NOT_FOUND {
-        return Ok(());
-    }
-    Err(format!(
-        "Failed to delete instant recording {video_id}: {status}"
-    ))
+    share::delete(video_id).await
 }
 
 async fn run_segment_upload(
     video: VideoUploadInfo,
     project_path: PathBuf,
     events: flume::Receiver<SegmentCompletedEvent>,
+    has_audio: bool,
     cancel: Arc<AtomicBool>,
     metadata_lock: Arc<Mutex<()>>,
     authorization: Option<CompletionRequirement>,
-    monitor: Option<Arc<bandwidth::Monitor>>,
 ) -> Result<(), String> {
-    let result = upload_segments(
-        &LiveSegmentTransport {
-            content: Some(project_path.join("content")),
-            monitor,
-            ..Default::default()
-        },
+    let result = share::send_segments(
+        &project_path,
         &video.id,
         events,
-        cancel.clone(),
+        has_audio,
+        &cancel,
         authorization,
     )
     .await;
@@ -2093,7 +2026,7 @@ impl CreatedVideo {
     fn link(&self) -> String {
         self.share_url
             .clone()
-            .unwrap_or_else(|| format!("{}/s/{}", auth::upload_identity().0, self.config.id))
+            .unwrap_or_else(|| format!("{}/{}", auth::upload_identity().0, self.config.id))
     }
 }
 
@@ -2131,7 +2064,7 @@ fn is_share_url_for(share_url: &str, video_id: &str) -> bool {
             && url.username().is_empty()
             && url.password().is_none()
             && url.port().is_none()
-            && url.path() == format!("/s/{video_id}")
+            && url.path() == format!("/{video_id}")
             && url.query().is_none()
             && url.fragment().is_none()
     })
@@ -2381,7 +2314,7 @@ async fn upload_video(
                 completed_identity
             };
             Ok(ReplacementUploadAttempt::Completed((
-                format!("{}/s/{video_id}", auth::server_url()),
+                format!("{}/{video_id}", auth::server_url()),
                 object_identity,
             )))
         },
@@ -3276,9 +3209,16 @@ pub async fn upload_rendered_screenshot(
     video_id: Option<String>,
     organization_id: Option<String>,
 ) -> Result<ScreenshotShareOutcome, String> {
-    rendered_screenshot(image_bytes, content_type, video_id, organization_id, None, false)
-        .await?
-        .ok_or_else(|| "The screenshot's record no longer exists.".to_string())
+    rendered_screenshot(
+        image_bytes,
+        content_type,
+        video_id,
+        organization_id,
+        None,
+        false,
+    )
+    .await?
+    .ok_or_else(|| "The screenshot's record no longer exists.".to_string())
 }
 
 /// Tells the server the existing screenshot record `video_id` now holds a
@@ -3722,11 +3662,31 @@ mod tests {
     async fn signed_uploads_send_one_content_type_on_the_wire() {
         let (url, requests) = strict_put_server().await;
         for (subpath, signed_type, sent_type) in [
-            ("segments/manifest.json", Some("application/json"), "application/json"),
-            ("segments/recording.json", Some("application/json"), "application/json"),
-            ("screenshot/screen-capture.jpg", Some("image/jpeg"), "image/jpeg"),
-            ("screenshot/screen-capture.png", Some("image/png"), "image/png"),
-            ("segments/video/segment_001.m4s", Some("video/mp4"), "video/mp4"),
+            (
+                "segments/manifest.json",
+                Some("application/json"),
+                "application/json",
+            ),
+            (
+                "segments/recording.json",
+                Some("application/json"),
+                "application/json",
+            ),
+            (
+                "screenshot/screen-capture.jpg",
+                Some("image/jpeg"),
+                "image/jpeg",
+            ),
+            (
+                "screenshot/screen-capture.png",
+                Some("image/png"),
+                "image/png",
+            ),
+            (
+                "segments/video/segment_001.m4s",
+                Some("video/mp4"),
+                "video/mp4",
+            ),
             ("segments/video/segment_001.m4s", None, "video/mp4"),
             ("segments/manifest.json", None, "application/json"),
         ] {

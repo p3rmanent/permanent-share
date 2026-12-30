@@ -42,7 +42,7 @@ use crate::{
 
 /// `productName` in `tauri.conf.json`, which is what macOS renames the first
 /// submenu to.
-pub const APP_NAME: &str = "Cap";
+pub const APP_NAME: &str = "Permanent Share";
 
 struct MenuRegistration(UpdateRow);
 
@@ -250,14 +250,8 @@ pub fn init(cx: &mut App) {
         app_windows::open_settings(crate::settings_window::Page::Changelog, cx)
     });
     cx.on_action(|_: &HelpDashboard, cx: &mut App| {
-        cx.open_url(&format!("{}/dashboard", crate::auth::server_url()));
+        cx.open_url(&crate::auth::server_url());
     });
-    cx.on_action(|_: &HelpDocs, cx: &mut App| cx.open_url("https://cap.so/docs"));
-    cx.on_action(|_: &HelpFaq, cx: &mut App| cx.open_url("https://cap.so/faq"));
-    cx.on_action(|_: &HelpSelfHosting, cx: &mut App| cx.open_url("https://cap.so/self-hosting"));
-    cx.on_action(|_: &HelpCenter, cx: &mut App| cx.open_url("https://help.cap.so/"));
-    cx.on_action(|_: &HelpStatus, cx: &mut App| cx.open_url("https://cap.openstatus.dev/"));
-    cx.on_action(|_: &HelpDiscord, cx: &mut App| cx.open_url("https://cap.link/discord"));
     cx.on_action(|_: &HelpFeedback, cx: &mut App| {
         app_windows::open_settings(crate::settings_window::Page::Feedback, cx)
     });
@@ -420,13 +414,10 @@ pub fn build_menus(update_status: &updates::UpdateStatus, settings_enabled: bool
         Menu {
             name: tr::menu::file::title().into(),
             disabled: false,
-            items: vec![
-                MenuItem::action(tr::menu::file::new_blank_project(), NewBlankProject),
-                MenuItem::action(tr::menu::file::open_file(), OpenFile),
-                MenuItem::action(tr::menu::file::import_media(), ImportMedia),
-                MenuItem::separator(),
-                MenuItem::action(tr::menu::file::close_window(), CloseWindow),
-            ],
+            items: vec![MenuItem::action(
+                tr::menu::file::close_window(),
+                CloseWindow,
+            )],
         },
         Menu {
             name: tr::menu::edit::title().into(),
@@ -448,28 +439,6 @@ pub fn build_menus(update_status: &updates::UpdateStatus, settings_enabled: bool
                     text_input::SelectAll,
                     OsAction::SelectAll,
                 ),
-            ],
-        },
-        Menu {
-            name: tr::menu::timeline::title().into(),
-            disabled: false,
-            items: vec![
-                MenuItem::action(tr::menu::timeline::split(), timeline::SplitAtPlayhead),
-                MenuItem::action(
-                    tr::menu::timeline::trim_start(),
-                    timeline::TrimStartToPlayhead,
-                ),
-                MenuItem::action(tr::menu::timeline::trim_end(), timeline::TrimEndToPlayhead),
-                MenuItem::separator(),
-                MenuItem::action(tr::menu::timeline::mark_in(), timeline::MarkIn),
-                MenuItem::action(tr::menu::timeline::mark_out(), timeline::MarkOut),
-                MenuItem::action(tr::menu::timeline::clear_range(), timeline::ClearInAndOut),
-                MenuItem::action(tr::menu::timeline::delete_range(), timeline::DeleteRange),
-                MenuItem::action(tr::menu::timeline::select_tool(), timeline::SelectRangeTool),
-                MenuItem::separator(),
-                MenuItem::action(tr::menu::timeline::zoom_in(), timeline::ZoomIn),
-                MenuItem::action(tr::menu::timeline::zoom_out(), timeline::ZoomOut),
-                MenuItem::action(tr::menu::timeline::zoom_to_fit(), timeline::ZoomToFit),
             ],
         },
         Menu {
@@ -502,19 +471,7 @@ pub fn build_menus(update_status: &updates::UpdateStatus, settings_enabled: bool
         Menu {
             name: tr::menu::help::title().into(),
             disabled: false,
-            items: vec![
-                MenuItem::action(tr::menu::help::feedback(), HelpFeedback),
-                MenuItem::separator(),
-                MenuItem::action(tr::menu::help::changelog(), Changelog),
-                MenuItem::separator(),
-                MenuItem::action(tr::menu::help::dashboard(), HelpDashboard),
-                MenuItem::action(tr::menu::help::documentation(), HelpDocs),
-                MenuItem::action(tr::menu::help::faq(), HelpFaq),
-                MenuItem::action(tr::menu::help::self_hosting(), HelpSelfHosting),
-                MenuItem::action(tr::menu::help::help_center(), HelpCenter),
-                MenuItem::action(tr::menu::help::system_status(), HelpStatus),
-                MenuItem::action(tr::menu::help::discord(), HelpDiscord),
-            ],
+            items: vec![MenuItem::action(tr::menu::help::dashboard(), HelpDashboard)],
         },
     ]
 }
@@ -1744,19 +1701,19 @@ mod tests {
             menus,
             vec![
                 (
-                    "Cap".to_string(),
+                    "Permanent Share".to_string(),
                     vec![
-                        "About Cap".to_string(),
+                        "About Permanent Share".to_string(),
                         "Check for Update".into(),
                         "-".into(),
                         tr::menu::app::settings().into(),
                         "-".into(),
                         "Services".into(),
                         "-".into(),
-                        "Hide Cap".into(),
+                        "Hide Permanent Share".into(),
                         "Hide Others".into(),
                         "-".into(),
-                        "Quit Cap".into(),
+                        "Quit Permanent Share".into(),
                     ]
                 ),
                 ("File".into(), expected_file_items,),

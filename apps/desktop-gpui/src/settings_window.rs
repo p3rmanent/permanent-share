@@ -845,7 +845,7 @@ fn account_name(signed_in: bool, profile: Option<&UserProfile>) -> String {
 
 async fn fetch_user_profile() -> Result<UserProfile, crate::auth::AuthApiError> {
     let response =
-        crate::auth::authed_request(reqwest::Method::GET, "/api/desktop/user/profile", None)
+        crate::auth::authed_request(reqwest::Method::GET, "/api/app/me", None)
             .await?;
     if !response.status().is_success() {
         return Err(crate::auth::AuthApiError::Other(format!(
@@ -993,6 +993,7 @@ impl SettingsWindow {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
+        let page = crate::simple::page(page);
         let settings = GeneralSettings::load();
         let user_profile = signed_in_profile_session().and_then(|(user_id, _, _)| {
             cached_user_profile(user_id.as_deref(), &store::store_section("user_profile"))
@@ -1201,6 +1202,7 @@ impl SettingsWindow {
     /// Re-target an already-open window, the way `showWindow({ Settings: {
     /// page } })` navigates a live one.
     pub fn set_page(&mut self, page: Page, window: &mut Window, cx: &mut Context<Self>) {
+        let page = crate::simple::page(page);
         if self.page != page {
             self.page_scroll = ScrollHandle::new();
             self.instant_quality_anchor = ScrollAnchor::for_handle(self.page_scroll.clone());
@@ -1511,7 +1513,7 @@ impl SettingsWindow {
     fn delete_recording(&mut self, path: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         cx.spawn_in(window, async move |_, cx| {
             let confirmed = crate::platform::confirm_dialog(
-                "Cap",
+                "Permanent Share",
                 tr::main::delete_recording_confirm(),
                 tr::common::yes(),
                 tr::common::no(),
@@ -1651,7 +1653,7 @@ impl SettingsWindow {
         let key = crate::app_windows::screenshot_editor_key(&path);
         cx.spawn_in(window, async move |_this, cx| {
             let confirmed = crate::platform::confirm_dialog(
-                "Cap",
+                "Permanent Share",
                 tr::main::delete_screenshot_confirm(),
                 tr::common::yes(),
                 tr::common::no(),
@@ -2426,7 +2428,7 @@ impl SettingsWindow {
             .flex_1()
             .min_h_0()
             .overflow_y_scroll()
-            .children(Page::ALL.iter().copied().map(|page| {
+            .children(crate::simple::PAGES.iter().copied().map(|page| {
                 let selected = page == self.page;
                 div()
                     .id(SharedString::from(page.slug()))
@@ -2524,15 +2526,6 @@ impl SettingsWindow {
                     .py(px(2.))
                     .rounded(px(4.))
                     .child(format!("v{}", env!("CARGO_PKG_VERSION"))),
-            )
-            .child(
-                div()
-                    .id("settings-previous-versions")
-                    .role(gpui::Role::Link)
-                    .aria_label(tr::settings::sidebar::previous_versions())
-                    .child(tr::settings::sidebar::previous_versions())
-                    .hover(|style| style.text_color(theme.settings_text()))
-                    .on_click(|_, _, cx| cx.open_url("https://cap.so/download/versions")),
             )
             .child(
                 div()
@@ -3805,11 +3798,6 @@ impl SettingsWindow {
         }));
         sections.extend([
             self.render_updates(cx).into_any_element(),
-            self.render_self_host(window, cx).into_any_element(),
-            self.render_privacy(cx).into_any_element(),
-            self.render_url_api(cx),
-            self.render_other(cx).into_any_element(),
-            self.render_screenshots_settings(cx),
         ]);
         sections
     }
@@ -4120,12 +4108,6 @@ impl SettingsWindow {
         let Some((resolution, _, _)) = INSTANT_RESOLUTION_TIERS.get(index).copied() else {
             return;
         };
-        self.has_cap_pro = store::auth_snapshot().is_upgraded();
-        if self.instant_resolution_locked(resolution) {
-            cx.open_url(crate::auth::PRICING_URL);
-            cx.notify();
-            return;
-        }
         if store::set_store_setting(
             GENERAL_SETTINGS,
             "instantModeMaxResolution",
@@ -4141,7 +4123,6 @@ impl SettingsWindow {
 
     fn render_recording_quality(&self, cx: &mut Context<Self>) -> Vec<gpui::AnyElement> {
         vec![
-            self.render_studio_quality(cx).into_any_element(),
             self.render_instant_quality(cx).into_any_element(),
             self.section(
                 tr::settings::quality::sharing::title(),
@@ -4177,33 +4158,19 @@ impl SettingsWindow {
         ]
     }
 
-    fn instant_resolution_locked(&self, resolution: u32) -> bool {
-        !self.has_cap_pro && resolution > cap_recording::FREE_INSTANT_MODE_MAX_RESOLUTION
-    }
-
     fn render_instant_quality(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = self.theme;
-        let effective = self.settings.instant_resolution_limit(self.has_cap_pro);
+        let effective = self.settings.instant_mode_max_resolution;
         let summary = INSTANT_RESOLUTION_TIERS
             .iter()
             .find(|(value, _, _)| *value == effective)
             .map(|(_, _, summary)| summary())
             .unwrap_or_default();
-        let description =
-            if self.has_cap_pro || effective < cap_recording::FREE_INSTANT_MODE_MAX_RESOLUTION {
-                summary
-            } else {
-                tr::settings::quality::instant::free_plan()
-            };
 
         let options = INSTANT_RESOLUTION_TIERS
             .iter()
             .map(|(value, label, _)| {
-                let mut option = ui::SegmentOption::new(*label, *value == effective);
-                if self.instant_resolution_locked(*value) {
-                    option.icon = Some("icons/lock.svg".into());
-                }
-                option
+                ui::SegmentOption::new(*label, *value == effective)
             })
             .collect();
 
@@ -4221,7 +4188,7 @@ impl SettingsWindow {
                     .item_padding(px(6.), px(0.))
                     .into_any_element(),
                 )
-                .description(description),
+                .description(summary),
             );
 
         let auto_label = tr::settings::quality::instant::auto_resolution();
@@ -4692,7 +4659,6 @@ impl SettingsWindow {
     }
 
     fn render_recording(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        let theme = self.theme;
         let settings = &self.settings;
 
         let countdown_label = COUNTDOWN_OPTIONS
@@ -4700,7 +4666,6 @@ impl SettingsWindow {
             .find(|(value, _)| *value == settings.recording_countdown.unwrap_or(0))
             .map(|(_, label)| label().to_string())
             .unwrap_or_else(|| settings.recording_countdown.unwrap_or(0).to_string());
-        let zoom = settings.new_zoom_amount();
         let keep_drawings = crate::live_draw::SUPPORTED.then(|| {
             self.setting_row(
                 tr::settings::general::recording::keep_drawings::label(),
@@ -4752,24 +4717,6 @@ impl SettingsWindow {
                                         "confirmBeforeRecordingWithoutMicrophone",
                                         Value::Bool(value),
                                     );
-                                    cx.notify();
-                                },
-                            )
-                            .into_any_element(),
-                        ),
-                        self.setting_row(
-                            tr::settings::general::recording::studio_sound::label(),
-                            Some(tr::settings::general::recording::studio_sound::description()),
-                            self.toggle(
-                                "studio-sound-default",
-                                tr::settings::general::recording::studio_sound::label(),
-                                settings.studio_sound_by_default,
-                                cx,
-                                |this, cx| {
-                                    let value = !this.settings.studio_sound_by_default;
-                                    if store::set_studio_sound_by_default(value) {
-                                        this.settings.studio_sound_by_default = value;
-                                    }
                                     cx.notify();
                                 },
                             )
@@ -4880,112 +4827,6 @@ impl SettingsWindow {
                                         !this.settings.delete_instant_recordings_after_upload;
                                     let value = this.settings.delete_instant_recordings_after_upload;
                                     this.write_bool("deleteInstantRecordingsAfterUpload", value, cx);
-                                },
-                            )
-                            .into_any_element(),
-                        ),
-                        self.setting_row(
-                            tr::settings::general::recording::crash_recovery::label(),
-                            Some(tr::settings::general::recording::crash_recovery::description()),
-                            self.toggle(
-                                "crash-recovery",
-                                tr::settings::general::recording::crash_recovery::label(),
-                                settings.crash_recovery_recording,
-                                cx,
-                                |this, cx| {
-                                    this.settings.crash_recovery_recording =
-                                        !this.settings.crash_recovery_recording;
-                                    let value = this.settings.crash_recovery_recording;
-                                    this.write_bool("crashRecoveryRecording", value, cx);
-                                },
-                            )
-                            .into_any_element(),
-                        ),
-                        self.setting_row(
-                            tr::settings::general::recording::custom_cursor::label(),
-                            Some(tr::settings::general::recording::custom_cursor::description()),
-                            self.toggle(
-                                "custom-cursor",
-                                tr::settings::general::recording::custom_cursor::label(),
-                                settings.custom_cursor_capture,
-                                cx,
-                                |this, cx| {
-                                    this.settings.custom_cursor_capture =
-                                        !this.settings.custom_cursor_capture;
-                                    let value = this.settings.custom_cursor_capture;
-                                    this.write_bool("custom_cursor_capture2", value, cx);
-                                },
-                            )
-                            .into_any_element(),
-                        ),
-                        self.setting_row(
-                            tr::settings::general::recording::auto_zoom::label(),
-                            Some(tr::settings::general::recording::auto_zoom::description()),
-                            self.toggle(
-                                "auto-zoom",
-                                tr::settings::general::recording::auto_zoom::label(),
-                                settings.auto_zoom_on_clicks,
-                                cx,
-                                |this, cx| {
-                                    this.settings.auto_zoom_on_clicks =
-                                        !this.settings.auto_zoom_on_clicks;
-                                    let value = this.settings.auto_zoom_on_clicks;
-                                    this.write_bool("autoZoomOnClicks", value, cx);
-                                },
-                            )
-                            .into_any_element(),
-                        ),
-                        self.setting_row(
-                            tr::settings::general::recording::default_zoom::label(),
-                            Some(tr::settings::general::recording::default_zoom::description()),
-                            div()
-                                // `flex gap-2 items-center w-52`
-                                .flex()
-                                .flex_row()
-                                .items_center()
-                                .gap(px(8.))
-                                .w(px(208.))
-                                .child(self.render_zoom_slider(zoom, cx))
-                                .child(
-                                    // `w-9 text-xs text-right text-gray-11 tabular-nums`
-                                    div()
-                                        .w(px(36.))
-                                        .text_size(px(12.))
-                                        .text_color(theme.settings_muted())
-                                        .child(format!("{zoom:.1}x")),
-                                )
-                                .into_any_element(),
-                        ),
-                        self.setting_row(
-                            tr::settings::general::recording::capture_keyboard::label(),
-                            Some(tr::settings::general::recording::capture_keyboard::description()),
-                            self.toggle(
-                                "capture-keyboard",
-                                tr::settings::general::recording::capture_keyboard::label(),
-                                settings.capture_keyboard_events,
-                                cx,
-                                |this, cx| {
-                                    this.settings.capture_keyboard_events =
-                                        !this.settings.capture_keyboard_events;
-                                    let value = this.settings.capture_keyboard_events;
-                                    this.write_bool("captureKeyboardEvents", value, cx);
-                                },
-                            )
-                            .into_any_element(),
-                        ),
-                        self.setting_row(
-                            tr::settings::general::recording::marker_sound::label(),
-                            Some(tr::settings::general::recording::marker_sound::description()),
-                            self.toggle(
-                                "marker-sound",
-                                tr::settings::general::recording::marker_sound::label(),
-                                settings.recording_marker_sound,
-                                cx,
-                                |this, cx| {
-                                    this.settings.recording_marker_sound =
-                                        !this.settings.recording_marker_sound;
-                                    let value = this.settings.recording_marker_sound;
-                                    this.write_bool(store::RECORDING_MARKER_SOUND_KEY, value, cx);
                                 },
                             )
                             .into_any_element(),
@@ -6639,21 +6480,21 @@ mod tests {
     #[test]
     fn default_exclusions_are_covered_by_title() {
         let default = WindowExclusion {
-            window_title: Some("Cap Camera".into()),
+            window_title: Some("Permanent Share Camera".into()),
             ..Default::default()
         };
         assert!(covers_default_exclusion(&default, &default));
         assert!(covers_default_exclusion(
             &WindowExclusion {
-                owner_name: Some("Cap".into()),
-                window_title: Some("Cap Camera".into()),
+                owner_name: Some("Permanent Share".into()),
+                window_title: Some("Permanent Share Camera".into()),
                 ..Default::default()
             },
             &default
         ));
         assert!(!covers_default_exclusion(
             &WindowExclusion {
-                window_title: Some("Cap Settings".into()),
+                window_title: Some("Permanent Share Settings".into()),
                 ..Default::default()
             },
             &default

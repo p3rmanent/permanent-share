@@ -199,7 +199,7 @@ fn open(need: Need, reveal_main_on_close: bool, cx: &mut App) {
             ..Default::default()
         },
         move |window, cx| {
-            window.set_window_title("Cap");
+            window.set_window_title("Permanent Share");
             cx.new(|cx| PermissionHelp::new(need, settings_only, window, cx))
         },
     );
@@ -682,7 +682,7 @@ mod tests {
             vec![
                 "Click Open System Settings below.",
                 "Click + under Input Monitoring.",
-                "Choose Cap and enter your Mac password.",
+                "Choose Permanent Share and enter your Mac password.",
             ]
         );
         let before = steps(&Need::Keystrokes, false, false);
@@ -690,7 +690,7 @@ mod tests {
             before,
             vec![
                 "Click Open System Settings below.",
-                "Find Cap under Accessibility and switch it on.",
+                "Find Permanent Share under Accessibility and switch it on.",
             ]
         );
     }
@@ -734,7 +734,7 @@ mod tests {
             held,
             vec![
                 "Click Open System Settings below.",
-                "Click ⓘ next to Cap.",
+                "Click ⓘ next to Permanent Share.",
                 "Click + and add Calculator.",
                 "Set it to At Any Time so macOS doesn't ask again every day.",
             ]
