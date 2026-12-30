@@ -117,6 +117,7 @@
 	},
 	"workspaces": [
 		"apps/*",
+		"!apps/share",
 		"packages/*",
 		"infra"
 	],
