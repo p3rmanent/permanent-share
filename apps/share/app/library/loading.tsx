@@ -8,7 +8,7 @@ export default function Loading() {
 			<p className={styles.loading} aria-live="polite">
 				Loading the library…
 			</p>
-			<div className={styles.grid} aria-hidden="true">
+			<div className={styles.loadingRows} aria-hidden="true">
 				{PLACES.map((place) => (
 					<div key={place} className={styles.placeholder} />
 				))}

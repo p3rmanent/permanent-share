@@ -9,7 +9,7 @@ import { pageUser } from "@/lib/page-user";
 import { syncAsset } from "@/lib/videos";
 import { FolderActions, NewFolder } from "./folders";
 import styles from "./library.module.css";
-import { VideoCard } from "./video-card";
+import { VideoRow } from "./video-row";
 
 export const metadata = { title: "Library" };
 
@@ -90,7 +90,7 @@ export default async function Library({
 		1000,
 		Math.max(1, Math.trunc(Number(search.page)) || 1),
 	);
-	await pageUser(address(query, folderId, page));
+	const user = await pageUser(address(query, folderId, page));
 	const [folders, { videos, more }] = await Promise.all([
 		listFolders(),
 		listVideos({ query, folderId: folderId || null, page }),
@@ -106,9 +106,30 @@ export default async function Library({
 		<>
 			<SiteHeader current="library" />
 			<main className={styles.main}>
-				<div className={styles.top}>
-					<h1>{folder?.name ?? "Library"}</h1>
-					{folder && <FolderActions folder={folder} />}
+				<h1 className={ui.hidden}>{folder?.name ?? "Library"}</h1>
+				<div className={styles.bar}>
+					<nav aria-label="Folders" className={styles.folders}>
+						<Link
+							href={address(query, "")}
+							aria-current={folderId ? undefined : "page"}
+							className={ui.chip}
+						>
+							All
+						</Link>
+						{folders.map(({ id, name, videos: count }) => (
+							<Link
+								key={id}
+								href={address(query, id)}
+								aria-current={id === folderId ? "page" : undefined}
+								className={ui.chip}
+							>
+								{name} {id !== folderId && <span>{count}</span>}
+							</Link>
+						))}
+						<span className={styles.divider} aria-hidden="true" />
+						<NewFolder />
+						{folder && <FolderActions folder={folder} />}
+					</nav>
 					<search className={styles.search}>
 						<form action="/library">
 							{folder && (
@@ -131,32 +152,34 @@ export default async function Library({
 						</form>
 					</search>
 				</div>
-				<nav aria-label="Folders" className={styles.folders}>
-					<Link
-						href={address(query, "")}
-						aria-current={folderId ? undefined : "page"}
-					>
-						All videos
-					</Link>
-					{folders.map(({ id, name, videos: count }) => (
-						<Link
-							key={id}
-							href={address(query, id)}
-							aria-current={id === folderId ? "page" : undefined}
-						>
-							{name} <span>{count}</span>
-						</Link>
-					))}
-					<NewFolder />
-				</nav>
 				{videos.length === 0 ? (
 					<Empty query={query} folder={folder?.name} />
 				) : (
-					<ul className={styles.grid}>
-						{videos.map((video) => (
-							<VideoCard key={video.id} video={video} folders={folders} />
-						))}
-					</ul>
+					<table className={styles.table}>
+						<thead>
+							<tr>
+								<th>Video</th>
+								<th className={styles.statusCell}>Status</th>
+								<th className={styles.wide}>Folder</th>
+								<th className={styles.wide}>Recorded by</th>
+								<th className={styles.number}>Length</th>
+								<th className={`${styles.number} ${styles.wide}`}>Date</th>
+								<th className={styles.last}>
+									<span className={ui.hidden}>Actions</span>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							{videos.map((video) => (
+								<VideoRow
+									key={video.id}
+									video={video}
+									folders={folders}
+									userId={user.id}
+								/>
+							))}
+						</tbody>
+					</table>
 				)}
 				{(page > 1 || more) && (
 					<nav aria-label="Pages" className={styles.pages}>

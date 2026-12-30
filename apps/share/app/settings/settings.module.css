@@ -1,34 +1,27 @@
 .main {
-	max-width: 720px;
-	padding: 16px 20px 80px;
+	max-width: calc(560px + 2 * var(--edge));
+	padding: 0 var(--edge) 80px;
 }
 
 .main h1 {
 	margin: 0 0 4px;
-	font-size: 28px;
-	font-weight: 500;
-	letter-spacing: -0.02em;
 }
 
 .main h2 {
 	margin: 0;
-	font-size: 18px;
-	font-weight: 500;
 }
 
 .main section {
 	display: grid;
-	gap: 14px;
-	margin-top: 48px;
+	gap: 12px;
+	margin-top: 36px;
+	padding-top: 24px;
+	border-top: 1px solid var(--divider);
 }
 
 .row {
 	display: flex;
 	gap: 8px;
-}
-
-.row > button {
-	min-height: 44px;
 }
 
 .words {
@@ -44,20 +37,24 @@
 	display: inline-flex;
 	align-items: center;
 	min-width: 0;
-	padding-left: 14px;
-	border: 1px solid var(--line);
+	height: 32px;
+	padding: 0 4px 0 12px;
 	border-radius: 999px;
+	background: var(--chip);
+	box-shadow: var(--shadow-chip);
+	font-weight: 510;
 	overflow-wrap: anywhere;
 }
 
 .words button {
-	width: 40px;
-	height: 40px;
+	width: 24px;
+	height: 24px;
+	padding: 0;
 	border: 0;
 	border-radius: 999px;
 	background: transparent;
 	color: var(--muted);
-	font-size: 18px;
+	font-size: 16px;
 	cursor: pointer;
 }
 
@@ -68,9 +65,10 @@
 .token {
 	display: grid;
 	gap: 12px;
-	padding: 16px;
-	border: 1px solid var(--accent);
-	border-radius: var(--radius);
+	padding: 12px;
+	border-radius: 6px;
+	background: var(--overlay);
+	box-shadow: var(--shadow-popup);
 }
 
 .token p {
@@ -97,11 +95,7 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
-	padding: 14px 0;
-	border-top: 1px solid var(--line);
+	padding: 8px 0;
+	border-bottom: 1px solid var(--divider);
 	overflow-wrap: anywhere;
-}
-
-.keys strong {
-	font-weight: 500;
 }

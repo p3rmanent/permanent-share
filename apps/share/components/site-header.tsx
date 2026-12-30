@@ -1,17 +1,11 @@
 import Link from "next/link";
 import { signOut } from "@/app/settings/actions";
-import { LogoMark } from "@/components/logo";
-import ui from "@/components/ui/ui.module.css";
-import { brand } from "@/lib/brand";
+import { ThemeSwitch } from "@/components/theme-switch";
 import styles from "./site-header.module.css";
 
 export function SiteHeader({ current }: { current: "library" | "settings" }) {
 	return (
 		<header className={styles.header}>
-			<Link href="/library" className={styles.brand}>
-				<LogoMark />
-				{brand.name}
-			</Link>
 			<nav aria-label="Main" className={styles.nav}>
 				<Link
 					href="/library"
@@ -25,12 +19,12 @@ export function SiteHeader({ current }: { current: "library" | "settings" }) {
 				>
 					Settings
 				</Link>
+				<Link href="/download">Mac app</Link>
 				<form action={signOut}>
-					<button type="submit" className={ui.plain}>
-						Sign out
-					</button>
+					<button type="submit">Sign out</button>
 				</form>
 			</nav>
+			<ThemeSwitch />
 		</header>
 	);
 }

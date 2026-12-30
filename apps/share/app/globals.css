@@ -1,15 +1,76 @@
+/* The look follows permOS, Permanent's internal tool. */
 :root {
+	color-scheme: light;
+	--bg: #ffffff;
+	--surface: #f4f4f2;
+	--overlay: #ffffff;
+	--text: rgb(0 0 0 / 0.8);
+	--dim: rgb(0 0 0 / 0.6);
+	--muted: rgb(0 0 0 / 0.55);
+	--faint: rgb(0 0 0 / 0.3);
+	--line: #ebebea;
+	--divider: rgb(0 0 0 / 0.04);
+	--hover: rgb(0 0 0 / 0.04);
+	--hover-soft: rgb(0 0 0 / 0.02);
+	--accent: #111110;
+	--accent-hover: #2a2a28;
+	--accent-text: #ffffff;
+	--action: #0673e0;
+	--action-hover: rgb(6 115 224 / 0.08);
+	--danger: #d42a2a;
+	--field: rgb(0 0 0 / 0.04);
+	--field-focus: #ffffff;
+	--focus-ring: 0 0 0 0.5px #0697e0, 0 0 0 2px rgb(153 221 255 / 0.6);
+	--chip: #ffffff;
+	--shadow-chip: 0 0 2px rgb(0 0 0 / 0.1), 0 0 1px rgb(0 0 0 / 0.1);
+	--shadow-chip-active:
+		0 0 0 2px rgb(0 0 0 / 0.1), 0 0 2px rgb(0 0 0 / 0.1), 0 0 1px
+		rgb(0 0 0 / 0.1);
+	--shadow-popup: 0 0 10px rgb(0 0 0 / 0.15), 0 0 2px rgb(0 0 0 / 0.1);
+	--avatar: linear-gradient(180deg, #e5e5e5, #cccccc);
+	--avatar-text: rgb(0 0 0 / 0.6);
+	--avatar-you: linear-gradient(180deg, #666666, #333333);
+	--avatar-you-text: rgb(255 255 255 / 0.9);
+	--track: #dcdcda;
+	--track-loaded: #bdbdba;
+	--radius: 10px;
+	--row: 36px;
+	--edge: 36px;
+	--font: var(--font-inter), system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
 	color-scheme: dark;
-	--bg: #141414;
-	--surface: #202020;
-	--text: #ffffff;
-	--muted: #a1a1a1;
-	--line: #2f2f2f;
-	--accent: #ffffff;
-	--accent-text: #141414;
-	--danger: #ff9285;
-	--radius: 12px;
-	--font: "ABC Camera Plain", var(--font-fallback), system-ui, sans-serif;
+	--bg: #1a1a18;
+	--surface: #0d0d0c;
+	--overlay: #242422;
+	--text: rgb(255 255 255 / 0.85);
+	--dim: rgb(255 255 255 / 0.62);
+	--muted: rgb(255 255 255 / 0.55);
+	--faint: rgb(255 255 255 / 0.3);
+	--line: rgb(255 255 255 / 0.08);
+	--divider: rgb(255 255 255 / 0.06);
+	--hover: rgb(255 255 255 / 0.06);
+	--hover-soft: rgb(255 255 255 / 0.03);
+	--accent: #f4f4f2;
+	--accent-hover: #ffffff;
+	--accent-text: #111110;
+	--action: #6cb6ff;
+	--action-hover: rgb(108 182 255 / 0.12);
+	--danger: #f87171;
+	--field: rgb(255 255 255 / 0.06);
+	--field-focus: #242422;
+	--chip: rgb(255 255 255 / 0.04);
+	--shadow-chip: 0 0 0 1px rgb(255 255 255 / 0.08);
+	--shadow-chip-active: 0 0 0 2px rgb(255 255 255 / 0.14);
+	--shadow-popup:
+		0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.5);
+	--avatar: linear-gradient(180deg, #555555, #333333);
+	--avatar-text: rgb(255 255 255 / 0.9);
+	--avatar-you: linear-gradient(180deg, #e5e5e5, #cccccc);
+	--avatar-you-text: rgb(0 0 0 / 0.7);
+	--track: #3e3e3c;
+	--track-loaded: #5c5c59;
 }
 
 * {
@@ -18,7 +79,10 @@
 
 html {
 	background: var(--bg);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 	-webkit-text-size-adjust: 100%;
+	text-rendering: optimizeLegibility;
 }
 
 body {
@@ -26,10 +90,11 @@ body {
 	background: var(--bg);
 	color: var(--text);
 	font-family: var(--font);
-	font-size: 15px;
-	line-height: 1.45;
-	letter-spacing: -0.0025em;
-	-webkit-font-smoothing: antialiased;
+	font-size: 14px;
+	font-weight: 480;
+	font-optical-sizing: auto;
+	line-height: 20px;
+	letter-spacing: -0.14px;
 }
 
 button,
@@ -40,17 +105,34 @@ textarea {
 	letter-spacing: inherit;
 }
 
+h1,
+h2,
+strong {
+	font-weight: 510;
+}
+
+h1 {
+	font-size: 20px;
+	line-height: 24px;
+	letter-spacing: -0.3px;
+}
+
+h2 {
+	font-size: 14px;
+	line-height: 20px;
+}
+
 a {
 	color: inherit;
 }
 
 :focus-visible {
-	outline: 2px solid var(--text);
-	outline-offset: 2px;
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
 }
 
-main {
-	max-width: 960px;
-	margin: 0 auto;
-	padding: 32px 20px;
+@media (max-width: 640px) {
+	:root {
+		--edge: 16px;
+	}
 }

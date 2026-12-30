@@ -24,7 +24,6 @@ export function FormDialog({
 	return (
 		<Dialog title={title} onClose={onClose}>
 			<form
-				className={ui.form}
 				onSubmit={(event) => {
 					event.preventDefault();
 					const data = new FormData(event.currentTarget);
@@ -37,19 +36,21 @@ export function FormDialog({
 					});
 				}}
 			>
-				{children}
-				{error && (
-					<p role="alert" className={ui.error}>
-						{error}
-					</p>
-				)}
-				<div className={ui.buttons}>
-					<button type="button" className={ui.plain} onClick={onClose}>
+				<div className={ui.fields}>
+					{children}
+					{error && (
+						<p role="alert" className={ui.error}>
+							{error}
+						</p>
+					)}
+				</div>
+				<div className={ui.answers}>
+					<button type="button" onClick={onClose}>
 						Cancel
 					</button>
 					<button
 						type="submit"
-						className={danger ? ui.danger : ui.primary}
+						data-danger={danger ? "" : undefined}
 						disabled={pending}
 					>
 						{pending ? "One moment…" : submit}

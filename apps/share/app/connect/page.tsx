@@ -19,7 +19,7 @@ export default async function Connect({
 	if (!desktop) {
 		return (
 			<main className={ui.panel}>
-				<LogoMark size={40} />
+				<LogoMark size={32} />
 				<h1>This link is not complete</h1>
 				<p className={ui.muted}>Click Sign in again in the Mac app.</p>
 			</main>
@@ -37,7 +37,7 @@ export default async function Connect({
 
 	return (
 		<main className={ui.panel}>
-			<LogoMark size={40} />
+			<LogoMark size={32} />
 			<h1>Connect the Mac app</h1>
 			<p className={ui.muted}>
 				The Permanent Share app on this Mac will record and share videos as{" "}

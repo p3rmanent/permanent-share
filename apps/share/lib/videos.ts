@@ -11,6 +11,7 @@ import { sql } from "@/lib/db";
 import { queueCapDeletion, runCapDeletions } from "@/lib/deletions";
 import { newId, newVideoId } from "@/lib/ids";
 import { onAssetReady } from "@/lib/on-ready";
+import { refreshWatchPage } from "@/lib/watch-cache";
 
 export type VideoState =
 	| "waiting"
@@ -275,6 +276,7 @@ export async function syncAsset(assetId: string, force = false) {
 			duration_seconds AS "durationSeconds", width, height
 		FROM done`;
 	if (!ready) return;
+	refreshWatchPage(ready.videoId);
 	if (ready.kind === "trim") await runCapDeletions();
 	await onAssetReady(ready);
 }
@@ -316,11 +318,13 @@ export async function deleteVideo(id: string) {
 		INSERT INTO cap_deletions (cap_id)
 		SELECT cap_id FROM gone WHERE cap_id IS NOT NULL
 		ON CONFLICT DO NOTHING`;
+	refreshWatchPage(id);
 	after(() => runCapDeletions());
 }
 
 export async function renameVideo(id: string, title: string) {
 	await sql`UPDATE videos SET title = ${title} WHERE id = ${id}`;
+	refreshWatchPage(id);
 }
 
 export const cleanTitle = (value: unknown) =>

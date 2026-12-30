@@ -8,7 +8,7 @@ export function Shell({ children }: { children: ReactNode }) {
 		<div className={styles.shell}>
 			<header className={styles.header}>
 				<a href={brand.home} className={styles.brand}>
-					<LogoMark size={28} />
+					<LogoMark size={24} />
 					{brand.company.toUpperCase()}
 				</a>
 			</header>

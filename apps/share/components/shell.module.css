@@ -5,24 +5,21 @@
 }
 
 .header {
-	padding: 20px 24px;
+	padding: 24px var(--edge);
 }
 
 .brand {
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
-	font-size: 16px;
-	font-weight: 520;
-	letter-spacing: -0.01em;
+	font-weight: 550;
 	text-decoration: none;
 }
 
 .footer {
 	margin-top: auto;
-	padding: 48px 24px 24px;
+	padding: 48px var(--edge) 24px;
 	color: var(--muted);
-	font-size: 13px;
 }
 
 .footer a {
@@ -41,49 +38,40 @@
 	flex-direction: column;
 	align-items: flex-start;
 	justify-content: center;
-	width: min(100%, 560px);
+	width: min(100%, 440px);
 	max-width: none;
 	margin: 0 auto;
 	padding: 24px;
 }
 
 .notice h1 {
-	margin: 0 0 12px;
-	font-size: clamp(28px, 5vw, 40px);
-	font-weight: 400;
-	line-height: 1.1;
-	letter-spacing: -0.02em;
+	margin: 0 0 6px;
 	text-wrap: balance;
 }
 
 .notice p {
 	max-width: 46ch;
-	margin: 0 0 24px;
+	margin: 0 0 20px;
 	color: var(--muted);
-	font-size: 16px;
 	text-wrap: pretty;
 }
 
 .action {
 	display: inline-flex;
 	align-items: center;
-	min-height: 36px;
-	padding: 6px 16px;
+	height: 32px;
+	padding: 0 12px;
 	border: 0;
 	border-radius: 999px;
 	background: var(--accent);
 	color: var(--accent-text);
-	font-weight: 460;
+	font-weight: 510;
 	text-decoration: none;
 	cursor: pointer;
 }
 
 @media (max-width: 640px) {
 	.header {
-		padding: 16px;
-	}
-
-	.footer {
-		padding: 40px 16px 20px;
+		padding-block: 16px;
 	}
 }

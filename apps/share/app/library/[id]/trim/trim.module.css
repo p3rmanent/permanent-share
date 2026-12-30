@@ -1,13 +1,10 @@
 .main {
-	max-width: 960px;
-	padding: 16px 20px 80px;
+	max-width: calc(880px + 2 * var(--edge));
+	padding: 0 var(--edge) 80px;
 }
 
 .main h1 {
-	margin: 0 0 20px;
-	font-size: 24px;
-	font-weight: 500;
-	letter-spacing: -0.02em;
+	margin: 0 0 16px;
 	overflow-wrap: anywhere;
 }
 
@@ -35,9 +32,9 @@
 
 .track {
 	position: relative;
-	height: 56px;
+	height: 44px;
 	margin: 0 14px;
-	border-radius: 8px;
+	border-radius: 6px;
 	background: var(--surface);
 }
 
@@ -76,18 +73,18 @@
 
 .start {
 	margin-left: -28px;
-	border-radius: 8px 0 0 8px;
+	border-radius: 6px 0 0 8px;
 }
 
 .end {
-	border-radius: 0 8px 8px 0;
+	border-radius: 0 6px 6px 0;
 }
 
 .start::after,
 .end::after {
 	content: "";
 	position: absolute;
-	inset: 18px 13px;
+	inset: 14px 13px;
 	background: var(--accent-text);
 }
 
@@ -121,14 +118,11 @@
 
 .done h2 {
 	margin: 0;
-	font-size: 20px;
-	font-weight: 500;
 }
 
 .help {
 	margin: 0;
 	color: var(--muted);
-	font-size: 14px;
 }
 
 @media (hover: none) {

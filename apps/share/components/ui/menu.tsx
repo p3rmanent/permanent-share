@@ -37,14 +37,21 @@ export function Menu({
 			<button
 				ref={button}
 				type="button"
-				className={ui.button}
+				className={ui.icon}
 				aria-haspopup="menu"
 				aria-expanded={open}
 				aria-controls={open ? id : undefined}
 				aria-label={label}
 				onClick={() => setOpen(!open)}
 			>
-				•••
+				<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+					<path
+						d="M3 8h.01M8 8h.01M13 8h.01"
+						stroke="currentColor"
+						strokeWidth="2"
+						strokeLinecap="round"
+					/>
+				</svg>
 			</button>
 			{open && (
 				<div

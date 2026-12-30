@@ -12,6 +12,7 @@ export type LibraryVideo = {
 	id: string;
 	url: string;
 	title: string;
+	ownerId: string;
 	ownerName: string;
 	folderId: string | null;
 	folderName: string | null;
@@ -55,7 +56,7 @@ export async function listVideos(filter: {
 }) {
 	const pattern = filter.query ? likePattern(filter.query) : null;
 	const rows = await sql<Row>`
-		SELECT v.id, v.title, u.name AS "ownerName", v.folder_id AS "folderId",
+		SELECT v.id, v.title, u.id AS "ownerId", u.name AS "ownerName", v.folder_id AS "folderId",
 			f.name AS "folderName", v.created_at AS "createdAt",
 			a.status, a.error, a.id AS "assetId", a.poster_url AS "posterUrl",
 			a.duration_seconds AS "durationSeconds",

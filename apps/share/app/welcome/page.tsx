@@ -25,7 +25,7 @@ export default function Welcome() {
 	return (
 		<main className={ui.panel}>
 			<title>Sign in · Permanent Share</title>
-			<LogoMark size={40} />
+			<LogoMark size={32} />
 			<h1>Welcome to Permanent Share</h1>
 			<p className={ui.muted}>
 				This link works once and signs you in on this browser.

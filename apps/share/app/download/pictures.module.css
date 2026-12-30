@@ -6,6 +6,9 @@
 	font-family: system-ui, sans-serif;
 	font-size: 13px;
 	line-height: 1.35;
+	box-shadow:
+		0 0 10px rgb(0 0 0 / 0.15),
+		0 0 2px rgb(0 0 0 / 0.1);
 	user-select: none;
 }
 

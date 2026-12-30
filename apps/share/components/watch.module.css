@@ -1,5 +1,10 @@
 .page {
-	width: min(100% - 48px, max(560px, (100dvh - 236px) * var(--ratio)));
+	width: min(
+		100% -
+		2 *
+		var(--edge),
+		max(560px, (100dvh - 236px) * var(--ratio))
+	);
 	max-width: none;
 	margin: 0 auto;
 	padding: 0;
@@ -24,15 +29,15 @@
 
 .pulse {
 	display: flex;
-	gap: 6px;
-	margin-bottom: 20px;
+	gap: 4px;
+	margin-bottom: 14px;
 }
 
 .pulse i {
-	width: 10px;
-	height: 10px;
+	width: 6px;
+	height: 6px;
 	border-radius: 50%;
-	background: var(--text);
+	background: #0697e0;
 	animation: pulse 1.5s ease-in-out infinite;
 }
 
@@ -45,9 +50,8 @@
 }
 
 .waitingTitle {
-	margin: 0 0 6px;
-	font-size: 22px;
-	letter-spacing: -0.01em;
+	margin: 0 0 2px;
+	font-weight: 510;
 }
 
 .waitingText {
@@ -66,28 +70,30 @@
 }
 
 .title {
-	max-width: 32ch;
+	max-width: 48ch;
 	margin: 0;
-	font-size: 26px;
-	font-weight: 460;
-	line-height: 1.2;
-	letter-spacing: -0.015em;
 	overflow-wrap: anywhere;
 	text-wrap: balance;
 }
 
 .meta {
-	margin: 6px 0 0;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 8px 0 0;
 	color: var(--muted);
 }
 
 .talk {
 	flex: none;
-	padding: 7px 16px;
+	display: inline-flex;
+	align-items: center;
+	height: 32px;
+	padding: 0 12px;
 	border-radius: 999px;
 	background: var(--accent);
 	color: var(--accent-text);
-	font-weight: 460;
+	font-weight: 510;
 	text-decoration: none;
 	animation: appear 240ms ease-out;
 }
@@ -104,27 +110,25 @@
 
 .transcript h2 {
 	margin: 0 0 8px;
-	font-size: 15px;
-	font-weight: 520;
+	color: var(--muted);
+	font-weight: 480;
 }
 
 .transcript ol {
-	margin: 0 -12px;
+	margin: 0 -8px;
 	padding: 0;
 	list-style: none;
 }
 
 .line {
 	display: grid;
-	grid-template-columns: 52px 1fr;
+	grid-template-columns: 48px 1fr;
 	width: 100%;
-	padding: 7px 12px;
+	padding: 6px 8px;
 	border: 0;
-	border-radius: 8px;
+	border-radius: 6px;
 	background: transparent;
-	color: #c4c4c4;
-	font-size: 16px;
-	line-height: 1.5;
+	color: var(--dim);
 	text-align: left;
 	cursor: pointer;
 }
@@ -136,13 +140,12 @@
 
 .stamp {
 	color: var(--muted);
-	font-size: 13px;
-	font-variant-numeric: tabular-nums;
-	line-height: 24px;
+	font-variant-numeric: lining-nums tabular-nums;
 }
 
 @media (hover: hover) {
 	.line:hover {
+		background: var(--hover);
 		color: var(--text);
 	}
 
@@ -167,10 +170,6 @@
 		flex-direction: column;
 		gap: 16px;
 		padding: 12px 16px 0;
-	}
-
-	.title {
-		font-size: 22px;
 	}
 
 	.transcript,

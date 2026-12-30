@@ -8,6 +8,7 @@ import {
 	useState,
 } from "react";
 import { Player, type PlayerHandle } from "@/components/player";
+import { Person } from "@/components/ui/avatar";
 import { Transcript, useTranscript } from "@/components/watch-transcript";
 import type { PublicVideo } from "@/lib/public-video";
 import { lineAt } from "@/lib/transcript-view";
@@ -153,8 +154,8 @@ export function Watch({ id, initial, owner, date, talk }: Props) {
 				<div>
 					<h1 className={styles.title}>{video.title}</h1>
 					<p className={styles.meta}>
-						{owner}
-						<span aria-hidden="true"> · </span>
+						<Person name={owner} />
+						<span aria-hidden="true">·</span>
 						<time dateTime={date.iso}>{date.text}</time>
 					</p>
 				</div>

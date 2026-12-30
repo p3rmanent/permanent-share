@@ -61,7 +61,7 @@ export default async function DownloadPage() {
 					<a href={href} className={styles.download}>
 						Download for Mac
 					</a>
-					<p className={styles.small}>
+					<p>
 						{version ? `Version ${version}. ` : ""}For Macs with Apple silicon
 						(M1 or later).
 					</p>

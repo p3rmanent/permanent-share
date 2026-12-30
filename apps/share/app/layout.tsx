@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { brand } from "@/lib/brand";
-import { brandFontFace, brandFontUrl, fallbackFont } from "@/lib/brand-font";
+import { inter } from "@/lib/font";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,8 +12,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
 	width: "device-width",
 	initialScale: 1,
-	themeColor: "#141414",
 };
+
+// Runs before the first paint, so a dark page never flashes white.
+const applyTheme =
+	'try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}';
 
 export default function RootLayout({
 	children,
@@ -21,20 +24,12 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en" className={fallbackFont.variable}>
-			<body>
-				{brandFontUrl && (
-					<link
-						rel="preload"
-						href={brandFontUrl}
-						as="font"
-						type="font/woff2"
-						crossOrigin="anonymous"
-					/>
-				)}
-				{brandFontFace && <style>{brandFontFace}</style>}
-				{children}
-			</body>
+		<html lang="en" className={inter.variable} suppressHydrationWarning>
+			<head>
+				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script of our own */}
+				<script dangerouslySetInnerHTML={{ __html: applyTheme }} />
+			</head>
+			<body>{children}</body>
 		</html>
 	);
 }

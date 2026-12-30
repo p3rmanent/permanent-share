@@ -36,7 +36,7 @@ export default async function Login({
 	const connecting = next.startsWith("/connect?");
 	return (
 		<main className={ui.panel}>
-			<LogoMark size={40} />
+			<LogoMark size={32} />
 			<h1>{connecting ? "Sign in to connect your Mac" : brand.name}</h1>
 			{problem && (
 				<p role="alert" className={ui.error}>

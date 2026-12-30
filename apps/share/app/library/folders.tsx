@@ -30,11 +30,7 @@ export function NewFolder() {
 	const [open, setOpen] = useState(false);
 	return (
 		<>
-			<button
-				type="button"
-				className={styles.newFolder}
-				onClick={() => setOpen(true)}
-			>
+			<button type="button" className={ui.chip} onClick={() => setOpen(true)}>
 				New folder
 			</button>
 			{open && (
