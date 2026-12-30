@@ -192,7 +192,7 @@ describe("desktop redirect page escaping (defence in depth)", () => {
 	// helper-level tests above would still pass.
 	it("renders a safe page even when handed a hostile fallback URL", () => {
 		const html = createDesktopRedirectPage(
-			"cap-desktop://signin?type=token&token=t",
+			"permanent-share://signin?type=token&token=t",
 			"http://127.0.0.1:1/?x=</script><script>alert(document.domain)//",
 		);
 		// Exactly one <script> element: no breakout occurred.
@@ -241,7 +241,7 @@ describe("desktop session request `state`", () => {
 			new URL(buildLoopbackCallbackUrl(8999, params)).searchParams.get("state"),
 		).toBe(state);
 		expect(
-			new URL(`cap-desktop://signin?${params}`).searchParams.get("state"),
+			new URL(`permanent-share://signin?${params}`).searchParams.get("state"),
 		).toBe(state);
 	});
 

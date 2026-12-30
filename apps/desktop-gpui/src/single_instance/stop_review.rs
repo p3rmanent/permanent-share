@@ -360,7 +360,7 @@ mod tests {
     fn review_requires_the_exact_interactive_invocation() {
         let check = |args: &[&str]| invocation(args.iter().map(OsString::from));
         assert_eq!(check(&[]), None);
-        assert_eq!(check(&["cap-desktop://action?value=--review-stop"]), None);
+        assert_eq!(check(&["permanent-share://action?value=--review-stop"]), None);
         assert_eq!(check(&["--review-stop"]), Some(true));
         assert_eq!(check(&["--review-stop=yes"]), Some(false));
         assert_eq!(check(&["--review-stop", "--yes"]), Some(false));

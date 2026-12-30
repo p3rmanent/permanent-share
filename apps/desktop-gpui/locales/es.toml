@@ -5069,7 +5069,7 @@ message = "Otra app ha pedido a Cap que ejecute:\n\n«{command}»\n\n¿Permitir 
 title = "¿Dejar que otra app controle Cap?"
 
 [url_api.settings]
-description = "Permite que otras apps inicien capturas y grabaciones con enlaces cap-desktop://."
+description = "Permite que otras apps inicien capturas y grabaciones con enlaces permanent-share://."
 label = "Permitir que otras apps controlen Cap"
 linux_stop_code = "Obtener un código de detención de un solo uso"
 linux_stop_code_prompt = "Introduce el código de ocho dígitos de los ajustes de Cap."

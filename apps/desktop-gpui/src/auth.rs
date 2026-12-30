@@ -219,7 +219,7 @@ fn sign_in_request_url(server: &str, port: Option<u16>, local_only: bool, state:
 
 impl SignInSession {
     /// Resolve with whichever callback arrives first -- the loopback request or
-    /// the `cap-desktop://` deep link -- or time out.
+    /// the `permanent-share://` deep link -- or time out.
     pub async fn wait(
         &self,
         timeout: impl Future<Output = ()>,
@@ -1113,7 +1113,7 @@ mod tests {
 
     #[test]
     fn parses_session_deep_link() {
-        let params = parse_auth_params("cap-desktop://auth?token=tok&user_id=user-2&expires=9")
+        let params = parse_auth_params("permanent-share://auth?token=tok&user_id=user-2&expires=9")
             .expect("session");
         assert_eq!(
             params,
@@ -1274,9 +1274,9 @@ mod tests {
             user_id: "u".into(),
         };
         for url in [
-            "cap-desktop://signin?type=api_key&api_key=k&user_id=u&state=abc123",
+            "permanent-share://signin?type=api_key&api_key=k&user_id=u&state=abc123",
             "http://127.0.0.1:4280/?type=api_key&api_key=k&user_id=u&state=abc123",
-            "cap-desktop://signin?state=abc123&api_key=k&user_id=u",
+            "permanent-share://signin?state=abc123&api_key=k&user_id=u",
         ] {
             assert_eq!(
                 parse_auth_callback(url, "abc123", false),
@@ -1285,15 +1285,15 @@ mod tests {
             );
         }
         for url in [
-            "cap-desktop://signin?type=api_key&api_key=k&user_id=u",
-            "cap-desktop://signin?api_key=k&user_id=u&state=",
-            "cap-desktop://signin?api_key=k&user_id=u&state=abc12",
-            "cap-desktop://signin?api_key=k&user_id=u&state=abc1234",
-            "cap-desktop://signin?api_key=k&user_id=u&state=ABC123",
-            "cap-desktop://signin?api_key=k&user_id=u&state=abc123&state=other",
-            "cap-desktop://signin?api_key=k&user_id=u&state=other&state=abc123",
-            "cap-desktop://auth?token=t&user_id=u&expires=9&state=wrong",
-            "cap-desktop://signin?state=abc123",
+            "permanent-share://signin?type=api_key&api_key=k&user_id=u",
+            "permanent-share://signin?api_key=k&user_id=u&state=",
+            "permanent-share://signin?api_key=k&user_id=u&state=abc12",
+            "permanent-share://signin?api_key=k&user_id=u&state=abc1234",
+            "permanent-share://signin?api_key=k&user_id=u&state=ABC123",
+            "permanent-share://signin?api_key=k&user_id=u&state=abc123&state=other",
+            "permanent-share://signin?api_key=k&user_id=u&state=other&state=abc123",
+            "permanent-share://auth?token=t&user_id=u&expires=9&state=wrong",
+            "permanent-share://signin?state=abc123",
         ] {
             assert_eq!(parse_auth_callback(url, "abc123", false), None, "{url}");
         }
@@ -1306,7 +1306,7 @@ mod tests {
             user_id: "u".into(),
         });
         assert_eq!(
-            parse_auth_callback("cap-desktop://signin?api_key=k&user_id=u", "abc123", true),
+            parse_auth_callback("permanent-share://signin?api_key=k&user_id=u", "abc123", true),
             expected
         );
         assert_eq!(
@@ -1318,9 +1318,9 @@ mod tests {
             expected
         );
         for url in [
-            "cap-desktop://signin?api_key=k&user_id=u&state=wrong",
-            "cap-desktop://signin?api_key=k&user_id=u&state=abc123&state=abc123",
-            "cap-desktop://signin?api_key=k&user_id=u&state=",
+            "permanent-share://signin?api_key=k&user_id=u&state=wrong",
+            "permanent-share://signin?api_key=k&user_id=u&state=abc123&state=abc123",
+            "permanent-share://signin?api_key=k&user_id=u&state=",
         ] {
             assert_eq!(parse_auth_callback(url, "abc123", true), None, "{url}");
         }
@@ -1438,10 +1438,10 @@ mod tests {
             tx: new_tx,
         });
         drop(old);
-        submit_deep_link("cap-desktop://signin?api_key=k&user_id=u");
+        submit_deep_link("permanent-share://signin?api_key=k&user_id=u");
         assert_eq!(
             new_rx.try_recv().unwrap(),
-            "cap-desktop://signin?api_key=k&user_id=u"
+            "permanent-share://signin?api_key=k&user_id=u"
         );
         *deep_link_slot().lock().unwrap() = None;
     }

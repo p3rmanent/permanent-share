@@ -5069,7 +5069,7 @@ message = "Eine andere App möchte, dass Cap Folgendes ausführt:\n\n„{command
 title = "Einer anderen App erlauben, Cap zu steuern?"
 
 [url_api.settings]
-description = "Andere Apps können mit cap-desktop://-Links Bildschirmfotos und Aufnahmen starten."
+description = "Andere Apps können mit permanent-share://-Links Bildschirmfotos und Aufnahmen starten."
 label = "Anderen Apps erlauben, Cap zu steuern"
 linux_stop_code = "Einmaligen Stoppcode abrufen"
 linux_stop_code_prompt = "Gib den achtstelligen Code aus den Cap-Einstellungen ein."

@@ -4,7 +4,7 @@
 //! notifications" is on.
 
 #[cfg(any(target_os = "macos", target_os = "windows"))]
-const APP_IDENTIFIER: &str = "so.cap.desktop";
+const APP_IDENTIFIER: &str = "is.prmnt.share";
 
 pub fn enabled() -> bool {
     crate::store::GeneralSettings::load().enable_notifications

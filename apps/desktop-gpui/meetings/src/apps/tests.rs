@@ -202,8 +202,8 @@ fn near_misses_do_not_match() {
         "com.apple.WebKit.WebContent",
         "com.apple.Music",
         "com.apple.VoiceMemos",
-        "so.cap.desktop",
-        "so.cap.desktop.helper",
+        "is.prmnt.share",
+        "is.prmnt.share.helper",
         "com.example.zoom",
     ] {
         assert_eq!(classify_macos(bundle), None, "{bundle:?}");
@@ -244,7 +244,7 @@ fn call_nouns_and_kinds() {
 
 #[test]
 fn own_process_and_denylist() {
-    assert!(is_own_process("so.cap.desktop"));
+    assert!(is_own_process("is.prmnt.share"));
     assert!(is_own_process("SO.CAP.desktop.dev"));
     assert!(!is_own_process("so.capable"));
     for id in [
@@ -256,7 +256,7 @@ fn own_process_and_denylist() {
         "com.apple.SpeechRecognitionCore.speechrecognitiond",
         "com.apple.corespeechd",
         "com.apple.assistantd",
-        "so.cap.desktop",
+        "is.prmnt.share",
     ] {
         assert!(is_known_non_meeting(id), "{id}");
     }

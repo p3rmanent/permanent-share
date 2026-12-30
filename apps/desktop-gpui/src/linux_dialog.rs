@@ -187,7 +187,7 @@ mod tests {
     #[test]
     fn long_messages_get_a_taller_window() {
         assert_eq!(height("Delete this recording?"), HEIGHT);
-        let prompt = "Another app asked Cap to run:\n\n“cap-desktop://screenshot/area”\n\nAllow other apps to control Cap and capture your screen?";
+        let prompt = "Another app asked Cap to run:\n\n“permanent-share://screenshot/area”\n\nAllow other apps to control Cap and capture your screen?";
         assert!(height(prompt) >= 300.);
     }
 

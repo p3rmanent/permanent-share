@@ -564,7 +564,9 @@ pub fn classify(platform: Platform, platform_id: &str) -> Option<&'static AppInf
 
 pub fn is_own_process(platform_id: &str) -> bool {
     let id = basename(platform_id.trim());
-    starts_with_ci(id, "so.cap.") || id.eq_ignore_ascii_case("so.cap")
+    starts_with_ci(id, "so.cap.")
+        || id.eq_ignore_ascii_case("so.cap")
+        || starts_with_ci(id, "is.prmnt.share")
 }
 
 pub fn classify_macos(bundle_id: &str) -> Option<&'static AppInfo> {
@@ -638,6 +640,7 @@ const NON_MEETING: &[&str] = &[
     "speechruntime",
     "voiceaccess",
     "so.cap.*",
+    "is.prmnt.share*",
 ];
 
 pub fn is_known_non_meeting(platform_id: &str) -> bool {

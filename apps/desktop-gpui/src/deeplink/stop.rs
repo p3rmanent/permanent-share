@@ -321,7 +321,7 @@ mod tests {
             super::super::QueuedAction::Stop(first)
                 .gated_command()
                 .as_deref(),
-            Some("cap-desktop://action?value=\"stop_recording\"")
+            Some("permanent-share://action?value=\"stop_recording\"")
         );
         let first = Request::new().unwrap();
         assert!(Request::new().is_none());

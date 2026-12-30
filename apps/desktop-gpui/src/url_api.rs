@@ -1,5 +1,5 @@
 //! The URL scheme API switch (Settings › General › Automation) and its
-//! first-use prompt. Another app can drive Cap through `cap-desktop://`
+//! first-use prompt. Another app can drive Cap through `permanent-share://`
 //! links; the first link asks whether other apps may control Cap, and
 //! "Don't Allow" turns the API off until the switch is turned back on. Every
 //! install is asked once, existing ones too. Sign-in callbacks are not

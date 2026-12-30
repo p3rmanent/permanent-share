@@ -10,7 +10,7 @@ pub(super) fn install() {
     std::thread::Builder::new()
         .name("cap-url-scheme".into())
         .spawn(move || {
-            if let Err(error) = claim_url_scheme("cap-desktop", &executable) {
+            if let Err(error) = claim_url_scheme("permanent-share", &executable) {
                 tracing::warn!(%error, "could not register the cap-desktop link handler");
             }
             if let Err(error) = offer_open_with_for_images(&executable) {
@@ -97,7 +97,7 @@ fn claim_url_scheme(scheme: &str, executable: &Path) -> Result<(), String> {
     if read_user_registry_string(&command_key).as_deref() == Some(command.as_str()) {
         return Ok(());
     }
-    write_user_registry_string(&class, None, "URL:so.cap.desktop protocol")?;
+    write_user_registry_string(&class, None, "URL:is.prmnt.share protocol")?;
     write_user_registry_string(&class, Some("URL Protocol"), "")?;
     write_user_registry_string(
         &format!("{class}\\DefaultIcon"),

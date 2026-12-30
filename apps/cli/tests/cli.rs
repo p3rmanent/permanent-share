@@ -831,7 +831,7 @@ fn recordings_list_empty_dir_is_empty_json() {
 #[test]
 fn recordings_list_follows_desktop_storage_unless_dir_is_explicit() {
     let root = tempfile::tempdir().unwrap();
-    let app_data = root.path().join("so.cap.desktop");
+    let app_data = root.path().join("is.prmnt.share");
     let default = app_data.join("recordings");
     let current = root.path().join("custom");
     let previous = root.path().join("previous");
@@ -900,8 +900,8 @@ fn isolated_profile_limits_cli_and_studio_discovery_but_keeps_explicit_directori
         &project,
         &external.join("explicit.cap"),
         &redirected.join("redirected.cap"),
-        &home.join("data/so.cap.desktop/recordings/installed.cap"),
-        &home.join("Library/Application Support/so.cap.desktop/recordings/installed.cap"),
+        &home.join("data/is.prmnt.share/recordings/installed.cap"),
+        &home.join("Library/Application Support/is.prmnt.share/recordings/installed.cap"),
     ] {
         write_single_segment_meta(path);
     }
@@ -987,8 +987,8 @@ fn isolated_profile_ignores_saved_auth_and_accepts_explicit_keys() {
     let home = tempfile::tempdir().unwrap();
     let home = home.path();
     for dir in [
-        "data/so.cap.desktop",
-        "Library/Application Support/so.cap.desktop",
+        "data/is.prmnt.share",
+        "Library/Application Support/is.prmnt.share",
         "isolated",
     ] {
         std::fs::create_dir_all(home.join(dir)).unwrap();

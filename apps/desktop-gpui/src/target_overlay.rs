@@ -1183,7 +1183,7 @@ fn decode_webkit_storage_hex(hex: &str) -> Option<String> {
 }
 
 /// 0.6.0's area preferences, from the Tauri webview's `localStorage`
-/// databases (`~/Library/WebKit/so.cap.desktop/WebsiteData`), newest first.
+/// databases (`~/Library/WebKit/is.prmnt.share/WebsiteData`), newest first.
 /// `Err` when a database could not be read, so the import is tried again on
 /// the next launch rather than recorded as done.
 #[cfg(target_os = "macos")]
@@ -1192,7 +1192,7 @@ fn legacy_area_selection() -> Result<Option<serde_json::Value>, ()> {
         return Ok(None);
     };
     legacy_area_selection_in(
-        &std::path::Path::new(&home).join("Library/WebKit/so.cap.desktop/WebsiteData"),
+        &std::path::Path::new(&home).join("Library/WebKit/is.prmnt.share/WebsiteData"),
     )
 }
 

@@ -1,3 +1,3 @@
-NSCameraUsageDescription = "Cap verwendet Ihre Kamera, um Sie in Ihren Caps aufzunehmen.";
-NSMicrophoneUsageDescription = "Cap verwendet Ihr Mikrofon, um Sie in Ihren Caps aufzunehmen.";
-NSScreenCaptureUsageDescription = "Cap nimmt Ihren Bildschirm als Teil Ihrer Caps auf.";
+NSCameraUsageDescription = "Permanent Share verwendet Ihre Kamera, um Sie in Ihren Caps aufzunehmen.";
+NSMicrophoneUsageDescription = "Permanent Share verwendet Ihr Mikrofon, um Sie in Ihren Caps aufzunehmen.";
+NSScreenCaptureUsageDescription = "Permanent Share nimmt Ihren Bildschirm als Teil Ihrer Caps auf.";

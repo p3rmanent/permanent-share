@@ -5058,10 +5058,10 @@ title = "Use Cap for screenshots?"
 
 [url_api.notice]
 first_images = { text = "Cap opened the first {number} images", context = "Shown when more images were sent from the Services menu than Cap opens at once. {number} is always more than one." }
-image = { text = "Another app opened an image in Cap", context = "Short notice after a cap-desktop:// link from another app opened an image file in Cap." }
+image = { text = "Another app opened an image in Cap", context = "Short notice after a permanent-share:// link from another app opened an image file in Cap." }
 open_failed = { text = "Couldn't open that image: {error}", context = "Short notice when an image opened from outside Cap cannot be opened. {error} is a technical reason, usually in English." }
-opening = { text = "Another app asked Cap to open “{name}”", context = "Short notice shown just before Cap reads a file another app named in a cap-desktop:// link; macOS may then ask whether Cap can use that folder. {name} is the file name." }
-screenshot = { text = "Another app took a screenshot with Cap", context = "Short notice after a cap-desktop:// link from another app took a screenshot." }
+opening = { text = "Another app asked Cap to open “{name}”", context = "Short notice shown just before Cap reads a file another app named in a permanent-share:// link; macOS may then ask whether Cap can use that folder. {name} is the file name." }
+screenshot = { text = "Another app took a screenshot with Cap", context = "Short notice after a permanent-share:// link from another app took a screenshot." }
 settings = { text = "Settings", context = "Button on that notice: opens the setting that lets other apps control Cap." }
 
 [url_api.prompt]
@@ -5071,7 +5071,7 @@ message = { text = "Another app asked Cap to run:\n\n“{command}”\n\nAllow ot
 title = "Let another app control Cap?"
 
 [url_api.settings]
-description = "Lets other apps start captures and recordings with cap-desktop:// links."
+description = "Lets other apps start captures and recordings with permanent-share:// links."
 label = "Allow other apps to control Cap"
 linux_stop_code = "Get a one-time Stop code"
 linux_stop_code_prompt = "Enter the eight-digit code from Cap Settings."

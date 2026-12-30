@@ -86,7 +86,7 @@ app.get(
 		const params = buildDesktopCallbackParams(data, user.id, state);
 		const localhostUrl =
 			port !== undefined ? buildLoopbackCallbackUrl(port, params) : undefined;
-		const deepLinkUrl = `cap-desktop://signin?${params}`;
+		const deepLinkUrl = `permanent-share://signin?${params}`;
 
 		if (platform === "web" && localhostUrl) {
 			return Response.redirect(localhostUrl);

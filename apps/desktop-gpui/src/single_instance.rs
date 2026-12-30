@@ -789,7 +789,7 @@ fn parse_linux_reopen_action(raw: &str) -> std::io::Result<crate::deeplink::UrlA
     if let Some(path) = crate::deeplink::image_file_url(raw) {
         return Ok(crate::deeplink::UrlAction::OpenImage(path));
     }
-    if !(raw.starts_with("cap-desktop://") || raw.starts_with("cap://")) {
+    if !(raw.starts_with("permanent-share://") || raw.starts_with("cap://")) {
         return Err(invalid());
     }
     let url = reqwest::Url::parse(raw).map_err(|_| invalid())?;
@@ -802,7 +802,7 @@ fn parse_linux_reopen_action(raw: &str) -> std::io::Result<crate::deeplink::UrlA
 #[cfg(target_os = "linux")]
 fn linux_reopen_sign_in_link(raw: &str) -> bool {
     raw.len() <= MAX_FORWARDED_DEEP_LINK_BYTES
-        && (raw.starts_with("cap-desktop://") || raw.starts_with("cap://"))
+        && (raw.starts_with("permanent-share://") || raw.starts_with("cap://"))
         && reqwest::Url::parse(raw).is_ok_and(|url| {
             matches!(
                 crate::deeplink::parse_url(&url),
@@ -1751,7 +1751,7 @@ fn is_forwardable_deep_link(url: &str) -> bool {
     !url.is_empty()
         && url.len() <= MAX_FORWARDED_DEEP_LINK_BYTES
         && (reqwest::Url::parse(url)
-            .is_ok_and(|parsed| matches!(parsed.scheme(), "cap-desktop" | "cap"))
+            .is_ok_and(|parsed| matches!(parsed.scheme(), "permanent-share" | "cap"))
             || crate::deeplink::image_file_url(url).is_some())
 }
 
@@ -2180,7 +2180,7 @@ mod tests {
 
     #[test]
     fn forwarded_deep_links_only_accept_cap_schemes() {
-        assert!(is_forwardable_deep_link("cap-desktop://auth?token=test"));
+        assert!(is_forwardable_deep_link("permanent-share://auth?token=test"));
         assert!(is_forwardable_deep_link("cap://action?value=test"));
         assert!(!is_forwardable_deep_link("https://cap.so"));
         assert!(!is_forwardable_deep_link("cap-desktop-evil://auth"));
@@ -2206,7 +2206,7 @@ mod tests {
             }
         });
         let url = reqwest::Url::parse_with_params(
-            "cap-desktop://action",
+            "permanent-share://action",
             &[("value", action.to_string())],
         )
         .unwrap();
@@ -2304,7 +2304,7 @@ mod tests {
     #[test]
     fn forwarded_deep_links_require_the_owner_secret_and_bounded_payload() {
         let secret = 0x0123_4567_89ab_cdef_u64;
-        let url = "cap-desktop://auth?token=test";
+        let url = "permanent-share://auth?token=test";
         let mut payload = secret.to_be_bytes().to_vec();
         payload.extend_from_slice(&(url.len() as u32).to_be_bytes());
         payload.extend_from_slice(url.as_bytes());
@@ -2618,7 +2618,7 @@ int main(int argc, char **argv) {
         assert!(
             acquire_macos_instance(
                 &path,
-                ["cap-desktop://auth?token=fixture".into()].into_iter(),
+                ["permanent-share://auth?token=fixture".into()].into_iter(),
                 |pid| activated = Some(pid)
             )
             .unwrap()
@@ -2646,7 +2646,7 @@ int main(int argc, char **argv) {
         };
         write_forwarding_endpoint(&path.with_extension("ipc"), endpoint).unwrap();
         let before = identity(&path.with_extension("ipc"));
-        let url = "cap-desktop://auth?token=fixture".to_string();
+        let url = "permanent-share://auth?token=fixture".to_string();
         let error = forward_macos_deep_links(&path, 789, [url.clone()].into_iter()).unwrap_err();
         assert_eq!(error.kind(), std::io::ErrorKind::TimedOut);
         assert!(forward_macos_deep_links(&path, 123, std::iter::repeat_n(url, 33)).is_err());
@@ -2730,7 +2730,7 @@ int main(int argc, char **argv) {
                     );
                     acknowledge_reopen(&mut stream, || queued.send(()).is_ok()).unwrap();
                 } else {
-                    let url = "cap-desktop://auth?token=fixture";
+                    let url = "permanent-share://auth?token=fixture";
                     let mut expected = endpoint.secret.to_be_bytes().to_vec();
                     expected.extend_from_slice(&(url.len() as u32).to_be_bytes());
                     expected.extend_from_slice(url.as_bytes());
@@ -2745,7 +2745,7 @@ int main(int argc, char **argv) {
             send_macos_forwarded_request(endpoint, None, Instant::now(), Duration::from_secs(2));
         let deep_link = send_macos_forwarded_request(
             endpoint,
-            Some("cap-desktop://auth?token=fixture"),
+            Some("permanent-share://auth?token=fixture"),
             Instant::now(),
             Duration::from_secs(2),
         );
@@ -2860,7 +2860,7 @@ int main(int argc, char **argv) {
             urls
         });
         let urls = [
-            "cap-desktop://auth?token=fixture".to_string(),
+            "permanent-share://auth?token=fixture".to_string(),
             "cap://action?value=\"stop_recording\"".to_string(),
         ];
         let mut activated = None;
@@ -3039,7 +3039,7 @@ mod linux_reopen_tests {
 
     fn action_url(action: &DeepLinkAction) -> String {
         reqwest::Url::parse_with_params(
-            "cap-desktop://action",
+            "permanent-share://action",
             &[("value", serde_json::to_string(action).unwrap())],
         )
         .unwrap()
@@ -3237,9 +3237,9 @@ mod linux_reopen_tests {
     fn screenshot_urls_are_forwarded_to_the_running_instance() {
         let owner = linux_instance_identity(std::process::id()).unwrap();
         let payload = linux_reopen_action_payload([
-            "cap-desktop://screenshot/area".to_string(),
+            "permanent-share://screenshot/area".to_string(),
             "cap://screenshot/pin-last".to_string(),
-            "cap-desktop://screenshot/record".to_string(),
+            "permanent-share://screenshot/record".to_string(),
             action_url(&DeepLinkAction::StopRecording),
         ])
         .unwrap();
@@ -3371,7 +3371,7 @@ mod linux_reopen_tests {
     fn a_relaunch_hands_its_sign_in_link_to_the_running_instance() {
         let owner = linux_instance_identity(std::process::id()).unwrap();
         for link in [
-            "cap-desktop://signin?type=api_key&api_key=key-1&user_id=user-1&state=abc",
+            "permanent-share://signin?type=api_key&api_key=key-1&user_id=user-1&state=abc",
             "cap://signin?type=token&token=token-1&user_id=user-1&expires=1&state=abc",
             "cap://auth?token=private-secret",
         ] {
@@ -3400,9 +3400,9 @@ mod linux_reopen_tests {
     #[test]
     fn only_links_with_credentials_go_to_the_sign_in() {
         for raw in [
-            "cap-desktop://signin",
-            "cap-desktop://signin?user_id=user-1&state=abc",
-            "cap-desktop://signin?apikey=key-1&user_id=user-1",
+            "permanent-share://signin",
+            "permanent-share://signin?user_id=user-1&state=abc",
+            "permanent-share://signin?apikey=key-1&user_id=user-1",
             "https://cap.so/signin?api_key=key-1&user_id=user-1",
             "file:///signin?api_key=key-1",
             "cap://action?api_key=key-1&user_id=user-1",
@@ -3412,7 +3412,7 @@ mod linux_reopen_tests {
             assert!(!linux_reopen_sign_in_link(raw), "{raw}");
         }
         let oversized = format!(
-            "cap-desktop://signin?api_key={}",
+            "permanent-share://signin?api_key={}",
             "x".repeat(MAX_FORWARDED_DEEP_LINK_BYTES)
         );
         assert!(!linux_reopen_sign_in_link(&oversized));
@@ -3450,7 +3450,7 @@ mod linux_reopen_tests {
                 panic!("the resent relaunch must not carry the sign-in link")
             })
         });
-        let link = "cap-desktop://signin?type=api_key&api_key=key-1&user_id=user-1&state=abc";
+        let link = "permanent-share://signin?type=api_key&api_key=key-1&user_id=user-1&state=abc";
         let forwarded = linux_reopen_action_payload([link.to_string()]).unwrap();
         send_linux_relaunch(address, owner, &forwarded, &[], None).unwrap();
         worker.join().unwrap().unwrap();
@@ -3464,7 +3464,7 @@ mod linux_reopen_tests {
                 .unwrap()
                 .is_empty()
         );
-        for scheme in ["cap", "cap-desktop"] {
+        for scheme in ["cap", "permanent-share"] {
             let raw = format!("{scheme}://action?value=%22stop_recording%22");
             assert_eq!(
                 parse_linux_reopen_action(&raw).unwrap(),

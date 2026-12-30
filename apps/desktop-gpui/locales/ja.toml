@@ -5069,7 +5069,7 @@ message = "別のアプリがCapに次の実行を求めています:\n\n「{com
 title = "別のアプリにCapの操作を許可しますか？"
 
 [url_api.settings]
-description = "他のアプリがcap-desktop://リンクでキャプチャや収録を開始できます。"
+description = "他のアプリがpermanent-share://リンクでキャプチャや収録を開始できます。"
 label = "他のアプリにCapの操作を許可"
 linux_stop_code = "停止用のワンタイムコードを取得"
 linux_stop_code_prompt = "Cap の設定に表示された 8 桁のコードを入力してください。"

@@ -1,3 +1,3 @@
-NSCameraUsageDescription = "Cap usa tu cámara para grabarte en tus Caps.";
-NSMicrophoneUsageDescription = "Cap usa tu micrófono para grabarte en tus Caps.";
-NSScreenCaptureUsageDescription = "Cap graba tu pantalla para crear tus Caps.";
+NSCameraUsageDescription = "Permanent Share usa tu cámara para grabarte en tus Caps.";
+NSMicrophoneUsageDescription = "Permanent Share usa tu micrófono para grabarte en tus Caps.";
+NSScreenCaptureUsageDescription = "Permanent Share graba tu pantalla para crear tus Caps.";

@@ -351,7 +351,7 @@ impl Command {
                 Vec::new(),
             ),
         };
-        let mut url = format!("cap-desktop://{path}");
+        let mut url = format!("permanent-share://{path}");
         for (index, (key, value)) in pairs.iter().enumerate() {
             url.push(if index == 0 { '?' } else { '&' });
             url.push_str(key);
@@ -608,111 +608,111 @@ mod tests {
         let file = format!("{}/My%20Shot.png", root());
         let cases: Vec<(String, Command)> = vec![
             (
-                "cap-desktop://screenshot/area?x=10&y=20&width=300&height=200".into(),
+                "permanent-share://screenshot/area?x=10&y=20&width=300&height=200".into(),
                 Command::Area {
                     rect: Some(rect(10, 20, 300, 200, 1)),
                     then: None,
                 },
             ),
             (
-                "cap-desktop://screenshot/area?x=0&y=0&width=1&height=1&display=2&then=copy".into(),
+                "permanent-share://screenshot/area?x=0&y=0&width=1&height=1&display=2&then=copy".into(),
                 Command::Area {
                     rect: Some(rect(0, 0, 1, 1, 2)),
                     then: Some(LinkStep::Copy),
                 },
             ),
             (
-                "cap-desktop://screenshot/area?then=edit".into(),
+                "permanent-share://screenshot/area?then=edit".into(),
                 Command::Area {
                     rect: None,
                     then: Some(LinkStep::Annotate),
                 },
             ),
             (
-                "cap-desktop://screenshot/window?then=pin".into(),
+                "permanent-share://screenshot/window?then=pin".into(),
                 Command::Window {
                     then: LinkStep::Pin,
                 },
             ),
             (
-                "cap-desktop://screenshot/fullscreen?display=1&then=save".into(),
+                "permanent-share://screenshot/fullscreen?display=1&then=save".into(),
                 Command::Fullscreen {
                     display: Some(1),
                     then: Some(LinkStep::Save),
                 },
             ),
             (
-                "cap-desktop://screenshot/fullscreen?then=copy".into(),
+                "permanent-share://screenshot/fullscreen?then=copy".into(),
                 Command::Fullscreen {
                     display: None,
                     then: Some(LinkStep::Copy),
                 },
             ),
             (
-                "cap-desktop://screenshot/scrolling?x=5&y=6&width=700&height=400&start=true".into(),
+                "permanent-share://screenshot/scrolling?x=5&y=6&width=700&height=400&start=true".into(),
                 Command::Scrolling {
                     rect: rect(5, 6, 700, 400, 1),
                     start: true,
                 },
             ),
             (
-                "cap-desktop://screenshot/text?lines=paragraphs".into(),
+                "permanent-share://screenshot/text?lines=paragraphs".into(),
                 Command::Text {
                     lines: Lines::Paragraphs,
                 },
             ),
             (
-                "cap-desktop://screenshot/text?lines=keep".into(),
+                "permanent-share://screenshot/text?lines=keep".into(),
                 Command::Text { lines: Lines::Keep },
             ),
             (
-                "cap-desktop://screenshot/desktop-icons".into(),
+                "permanent-share://screenshot/desktop-icons".into(),
                 Command::DesktopIcons(IconsSet::Toggle),
             ),
             (
-                "cap-desktop://screenshot/desktop-icons?set=hide".into(),
+                "permanent-share://screenshot/desktop-icons?set=hide".into(),
                 Command::DesktopIcons(IconsSet::Hide),
             ),
             (
-                "cap-desktop://screenshot/desktop-icons?set=show".into(),
+                "permanent-share://screenshot/desktop-icons?set=show".into(),
                 Command::DesktopIcons(IconsSet::Show),
             ),
             (
-                "cap-desktop://screenshot/bring-back".into(),
+                "permanent-share://screenshot/bring-back".into(),
                 Command::BringBack,
             ),
             (
-                "cap-desktop://screenshot/open-clipboard".into(),
+                "permanent-share://screenshot/open-clipboard".into(),
                 Command::OpenClipboard,
             ),
             (
-                format!("cap-desktop://screenshot/edit?file={file}"),
+                format!("permanent-share://screenshot/edit?file={file}"),
                 Command::File {
                     then: FileThen::Edit,
                     path: format!("{}/My Shot.png", root()).into(),
                 },
             ),
             (
-                format!("cap-desktop://screenshot/pin?file={file}"),
+                format!("permanent-share://screenshot/pin?file={file}"),
                 Command::File {
                     then: FileThen::Pin,
                     path: format!("{}/My Shot.png", root()).into(),
                 },
             ),
             (
-                format!("cap-desktop://screenshot/card?file={file}"),
+                format!("permanent-share://screenshot/card?file={file}"),
                 Command::File {
                     then: FileThen::Card,
                     path: format!("{}/My Shot.png", root()).into(),
                 },
             ),
-            ("cap-desktop://settings".into(), Command::Settings(None)),
+            ("permanent-share://settings".into(), Command::Settings(None)),
             (
-                "cap-desktop://settings/screenshots".into(),
+                "permanent-share://settings/screenshots".into(),
                 Command::Settings(Some(Page::Screenshots)),
             ),
             (
-                "cap-desktop://settings/hotkeys/".into(),
+                "permanent-share://settings/hotkeys/".into(),
                 Command::Settings(Some(Page::Shortcuts)),
             ),
         ];
@@ -721,7 +721,7 @@ mod tests {
             assert_eq!(parsed, expected, "{raw}");
             // What the prompt shows parses back to the same command.
             assert_eq!(parse(&parsed.url()), Ok(expected), "{}", parsed.url());
-            let cap = raw.replacen("cap-desktop://", "cap://", 1);
+            let cap = raw.replacen("permanent-share://", "cap://", 1);
             assert!(parse(&cap).is_ok(), "{cap}");
         }
     }
@@ -729,7 +729,7 @@ mod tests {
     #[test]
     fn the_prompt_shows_paths_as_paths() {
         let raw = format!(
-            "cap-desktop://screenshot/edit?file={}/My%20Shot%20%231%26.png",
+            "permanent-share://screenshot/edit?file={}/My%20Shot%20%231%26.png",
             root()
         );
         let command = parse(&raw).unwrap();
@@ -737,16 +737,16 @@ mod tests {
         assert_eq!(
             shown,
             format!(
-                "cap-desktop://screenshot/edit?file={}/My%20Shot%20%231%26.png",
+                "permanent-share://screenshot/edit?file={}/My%20Shot%20%231%26.png",
                 root()
             )
         );
         assert_eq!(parse(&shown), Ok(command));
-        let accented = parse("cap-desktop://screenshot/pin?file=/Bilder/%C3%9Cbersicht.png");
+        let accented = parse("permanent-share://screenshot/pin?file=/Bilder/%C3%9Cbersicht.png");
         if !cfg!(windows) {
             assert_eq!(
                 accented.unwrap().url(),
-                "cap-desktop://screenshot/pin?file=/Bilder/Übersicht.png"
+                "permanent-share://screenshot/pin?file=/Bilder/Übersicht.png"
             );
         }
     }
@@ -755,65 +755,65 @@ mod tests {
     fn bad_input_is_dropped() {
         for raw in [
             // Empty, unknown, repeated and misspelled keys.
-            "cap-desktop://screenshot/area?",
-            "cap-desktop://screenshot/area?x=",
-            "cap-desktop://screenshot/area?zoom=2",
-            "cap-desktop://screenshot/area?then=copy&then=save",
-            "cap-desktop://screenshot/area?x=1&y=1&width=2&height=2&x=3",
-            "cap-desktop://screenshot/area?value=1",
+            "permanent-share://screenshot/area?",
+            "permanent-share://screenshot/area?x=",
+            "permanent-share://screenshot/area?zoom=2",
+            "permanent-share://screenshot/area?then=copy&then=save",
+            "permanent-share://screenshot/area?x=1&y=1&width=2&height=2&x=3",
+            "permanent-share://screenshot/area?value=1",
             // Half a rect, or a display without one.
-            "cap-desktop://screenshot/area?x=1&y=1&width=2",
-            "cap-desktop://screenshot/area?display=2",
-            "cap-desktop://screenshot/area?display=2&then=copy",
+            "permanent-share://screenshot/area?x=1&y=1&width=2",
+            "permanent-share://screenshot/area?display=2",
+            "permanent-share://screenshot/area?display=2&then=copy",
             // Numbers: signs, fractions, spaces, zero sizes, huge values.
-            "cap-desktop://screenshot/area?x=-1&y=0&width=2&height=2",
-            "cap-desktop://screenshot/area?x=1.5&y=0&width=2&height=2",
-            "cap-desktop://screenshot/area?x=%201&y=0&width=2&height=2",
-            "cap-desktop://screenshot/area?x=0&y=0&width=0&height=2",
-            "cap-desktop://screenshot/area?x=0&y=0&width=100001&height=2",
-            "cap-desktop://screenshot/area?x=0&y=0&width=99999999999&height=2",
-            "cap-desktop://screenshot/area?x=0x1&y=0&width=2&height=2",
-            "cap-desktop://screenshot/fullscreen?display=0",
-            "cap-desktop://screenshot/fullscreen?display=17",
-            "cap-desktop://screenshot/fullscreen?display=main",
+            "permanent-share://screenshot/area?x=-1&y=0&width=2&height=2",
+            "permanent-share://screenshot/area?x=1.5&y=0&width=2&height=2",
+            "permanent-share://screenshot/area?x=%201&y=0&width=2&height=2",
+            "permanent-share://screenshot/area?x=0&y=0&width=0&height=2",
+            "permanent-share://screenshot/area?x=0&y=0&width=100001&height=2",
+            "permanent-share://screenshot/area?x=0&y=0&width=99999999999&height=2",
+            "permanent-share://screenshot/area?x=0x1&y=0&width=2&height=2",
+            "permanent-share://screenshot/fullscreen?display=0",
+            "permanent-share://screenshot/fullscreen?display=17",
+            "permanent-share://screenshot/fullscreen?display=main",
             // Steps: uploading is not one, and names are exact.
-            "cap-desktop://screenshot/area?then=upload",
-            "cap-desktop://screenshot/fullscreen?then=link",
-            "cap-desktop://screenshot/window?then=Copy",
-            "cap-desktop://screenshot/window",
+            "permanent-share://screenshot/area?then=upload",
+            "permanent-share://screenshot/fullscreen?then=link",
+            "permanent-share://screenshot/window?then=Copy",
+            "permanent-share://screenshot/window",
             // Keys that belong to another command.
-            "cap-desktop://screenshot/window?display=1&then=copy",
-            "cap-desktop://screenshot/text?lines=keep&then=copy",
-            "cap-desktop://screenshot/scrolling?start=true",
-            "cap-desktop://screenshot/scrolling?x=1&y=1&width=2&height=2&start=yes",
-            "cap-desktop://screenshot/scrolling?x=1&y=1&width=2&height=2&then=copy",
-            "cap-desktop://screenshot/text?lines=wrap",
-            "cap-desktop://screenshot/desktop-icons?set=toggle",
-            "cap-desktop://screenshot/bring-back?x=1",
-            "cap-desktop://screenshot/open-clipboard?then=edit",
+            "permanent-share://screenshot/window?display=1&then=copy",
+            "permanent-share://screenshot/text?lines=keep&then=copy",
+            "permanent-share://screenshot/scrolling?start=true",
+            "permanent-share://screenshot/scrolling?x=1&y=1&width=2&height=2&start=yes",
+            "permanent-share://screenshot/scrolling?x=1&y=1&width=2&height=2&then=copy",
+            "permanent-share://screenshot/text?lines=wrap",
+            "permanent-share://screenshot/desktop-icons?set=toggle",
+            "permanent-share://screenshot/bring-back?x=1",
+            "permanent-share://screenshot/open-clipboard?then=edit",
             // Names: unknown, nested, with decorations.
-            "cap-desktop://screenshot/upload",
-            "cap-desktop://screenshot/area/copy?then=copy",
-            "cap-desktop://screenshot/area?then=copy#x",
-            "cap-desktop://user@screenshot/area?then=copy",
-            "cap-desktop://screenshot:9/area?then=copy",
+            "permanent-share://screenshot/upload",
+            "permanent-share://screenshot/area/copy?then=copy",
+            "permanent-share://screenshot/area?then=copy#x",
+            "permanent-share://user@screenshot/area?then=copy",
+            "permanent-share://screenshot:9/area?then=copy",
             // Files: missing, relative, with `..`, not an image name.
-            "cap-desktop://screenshot/edit",
-            "cap-desktop://screenshot/edit?file=",
-            "cap-desktop://screenshot/edit?file=shot.png",
-            "cap-desktop://screenshot/edit?file=/Shots/../etc/shot.png",
-            "cap-desktop://screenshot/pin?file=/Shots/notes.txt",
-            "cap-desktop://screenshot/card?file=/Shots/folder",
-            "cap-desktop://screenshot/edit?file=/Shots/a.png&then=copy",
+            "permanent-share://screenshot/edit",
+            "permanent-share://screenshot/edit?file=",
+            "permanent-share://screenshot/edit?file=shot.png",
+            "permanent-share://screenshot/edit?file=/Shots/../etc/shot.png",
+            "permanent-share://screenshot/pin?file=/Shots/notes.txt",
+            "permanent-share://screenshot/card?file=/Shots/folder",
+            "permanent-share://screenshot/edit?file=/Shots/a.png&then=copy",
             // Settings: unknown page, queries, nesting.
-            "cap-desktop://settings/nowhere",
-            "cap-desktop://settings/general?x=1",
-            "cap-desktop://settings/general/more",
+            "permanent-share://settings/nowhere",
+            "permanent-share://settings/general?x=1",
+            "permanent-share://settings/general/more",
         ] {
             assert_eq!(parse(raw), Err(Invalid), "{raw}");
         }
         let long = format!(
-            "cap-desktop://screenshot/edit?file=/{}.png",
+            "permanent-share://screenshot/edit?file=/{}.png",
             "a".repeat(MAX_URL_BYTES)
         );
         assert_eq!(parse(&long), Err(Invalid));

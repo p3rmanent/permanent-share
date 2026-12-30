@@ -27,7 +27,7 @@ fn root_from(runtime: Option<PathBuf>, cache: Option<PathBuf>) -> io::Result<Pat
         }
     }
     if let Some(cache) = cache.filter(|dir| dir.is_absolute()) {
-        let parent = cache.join("so.cap.desktop");
+        let parent = cache.join("is.prmnt.share");
         let made = DirBuilder::new()
             .recursive(true)
             .mode(0o700)
@@ -203,7 +203,7 @@ mod tests {
     fn without_a_runtime_folder_the_cache_folder_is_used() {
         let cache = private_tempdir();
         let root = root_from(None, Some(cache.path().into())).unwrap();
-        assert_eq!(root, cache.path().join("so.cap.desktop").join("temp"));
+        assert_eq!(root, cache.path().join("is.prmnt.share").join("temp"));
         assert_eq!(mode(&root), 0o700);
         let relative = root_from(Some("run/user".into()), Some(cache.path().into())).unwrap();
         assert_eq!(relative, root);
@@ -249,7 +249,7 @@ mod tests {
         let (runtime, cache) = (private_tempdir(), private_tempdir());
         for planted in [
             runtime.path().join("cap"),
-            cache.path().join("so.cap.desktop").join("temp"),
+            cache.path().join("is.prmnt.share").join("temp"),
         ] {
             DirBuilder::new()
                 .recursive(true)
@@ -281,7 +281,7 @@ mod tests {
     #[test]
     fn the_cache_fallback_closes_its_own_group_writable_folder() {
         let cache = private_tempdir();
-        let own = cache.path().join("so.cap.desktop");
+        let own = cache.path().join("is.prmnt.share");
         std::fs::create_dir(&own).unwrap();
         std::fs::set_permissions(&own, std::fs::Permissions::from_mode(0o775)).unwrap();
         let root = root_from(None, Some(cache.path().into())).unwrap();

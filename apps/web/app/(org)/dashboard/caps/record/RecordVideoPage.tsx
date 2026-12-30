@@ -26,7 +26,7 @@ export const RecordVideoPage = () => {
 		window.addEventListener("pagehide", onChange, { once: true });
 		window.addEventListener("blur", onChange, { once: true });
 
-		window.location.href = "cap-desktop://";
+		window.location.href = "permanent-share://";
 
 		if (checkingRef.current) clearTimeout(checkingRef.current);
 		checkingRef.current = setTimeout(() => {

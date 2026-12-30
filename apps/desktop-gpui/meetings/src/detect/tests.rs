@@ -298,7 +298,7 @@ fn ignored_devices_own_ids_and_unknown_apps() {
     let mut s = Sim::with(Platform::MacOS, config);
     s.at(0).clients(&[
         MicClient::new("us.zoom.xos", 1).on_device("BlackHole2ch_UID"),
-        MicClient::new("so.cap.desktop", 2),
+        MicClient::new("is.prmnt.share", 2),
         MicClient::new("com.tinyspeck.slackmacgap", 42),
         MicClient::new("com.apple.VoiceMemos", 3),
         MicClient::new("com.example.unknown", 4),
@@ -519,7 +519,7 @@ fn randomised_invariants() {
         "com.google.Chrome.helper",
         "com.tinyspeck.slackmacgap",
         "com.microsoft.teams2",
-        "so.cap.desktop",
+        "is.prmnt.share",
         "com.example.other",
     ];
     let devices = ["mic-a", "mic-b", "BlackHole 2ch"];

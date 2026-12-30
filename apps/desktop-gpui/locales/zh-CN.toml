@@ -5069,7 +5069,7 @@ message = "另一个应用请求 Cap 运行：\n\n“{command}”\n\n要允许�
 title = "允许其他应用控制 Cap 吗？"
 
 [url_api.settings]
-description = "其他应用可以通过 cap-desktop:// 链接开始截图和录制。"
+description = "其他应用可以通过 permanent-share:// 链接开始截图和录制。"
 label = "允许其他应用控制 Cap"
 linux_stop_code = "获取一次性停止码"
 linux_stop_code_prompt = "请输入 Cap 设置中显示的八位数字码。"

@@ -2,7 +2,7 @@
 //! 0.6.0 and earlier (the Tauri app, still downloadable and able to open the
 //! same data after a downgrade).
 //!
-//! Two files, both inside `so.cap.desktop`'s app-data dir:
+//! Two files, both inside `is.prmnt.share`'s app-data dir:
 //!
 //! - `gpui-state.json` -- ours. The Tauri app kept the camera window's chrome
 //!   state in the webview's `localStorage` (`cameraWindowState`); there is no
@@ -216,9 +216,9 @@ pub struct ExportPrefs {
 
 pub(crate) use cap_cli_install::app_data_override;
 
-/// `so.cap.desktop`'s app-data dir -- where both stores live.
+/// `is.prmnt.share`'s app-data dir -- where both stores live.
 ///
-/// The identifier every Cap release has used (`so.cap.desktop`), resolved
+/// The identifier every Cap release has used (`is.prmnt.share`), resolved
 /// the way each OS's app-data convention spells it, so recordings and
 /// settings from 0.6.0 and earlier are found where those builds left them.
 pub fn app_data_dir() -> PathBuf {
@@ -234,14 +234,14 @@ pub fn app_data_dir() -> PathBuf {
     #[cfg(target_os = "macos")]
     {
         PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| ".".into()))
-            .join("Library/Application Support/so.cap.desktop")
+            .join("Library/Application Support/is.prmnt.share")
     }
     #[cfg(target_os = "windows")]
     {
         std::env::var_os("APPDATA")
             .map(PathBuf::from)
             .unwrap_or_else(|| PathBuf::from("."))
-            .join("so.cap.desktop")
+            .join("is.prmnt.share")
     }
     #[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
     {
@@ -251,7 +251,7 @@ pub fn app_data_dir() -> PathBuf {
                 PathBuf::from(std::env::var_os("HOME").unwrap_or_else(|| ".".into()))
                     .join(".local/share")
             });
-        base.join("so.cap.desktop")
+        base.join("is.prmnt.share")
     }
 }
 
@@ -1241,7 +1241,7 @@ pub fn excluded_windows_to_json(windows: &[WindowExclusion]) -> Value {
 
 /// `https://cap.so` -- `default_server_url()` in `general_settings.rs`, which
 /// is also what `clientEnv.VITE_SERVER_URL` resolves to in a release build.
-pub const DEFAULT_SERVER_URL: &str = "https://cap.so";
+pub const DEFAULT_SERVER_URL: &str = "https://share.prmnt.is";
 
 /// `DEFAULT_FILENAME_TEMPLATE` in `src-tauri/src/recording.rs`, spelled the
 /// same way `general.tsx` spells it.

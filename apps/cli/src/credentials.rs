@@ -15,11 +15,11 @@ use crate::atomic;
 use crate::{OutputFormat, write_json};
 
 pub const DEFAULT_SERVER: &str = "https://cap.so";
-const AGENT_KEYRING_SERVICE: &str = "so.cap.cli";
+const AGENT_KEYRING_SERVICE: &str = "is.prmnt.share.cli";
 const AGENT_KEYRING_USER: &str = "agent-api";
 const AGENT_GRANTS_KEYRING_USER: &str = "agent-access-grants";
 // Prod first, then the dev bundle, so a released install wins on a machine that has both.
-const DESKTOP_BUNDLE_IDS: [&str; 2] = ["so.cap.desktop", "so.cap.desktop.dev"];
+const DESKTOP_BUNDLE_IDS: [&str; 2] = ["is.prmnt.share", "is.prmnt.share.dev"];
 
 #[derive(Serialize, Clone, Copy, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]

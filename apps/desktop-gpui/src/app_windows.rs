@@ -1121,7 +1121,7 @@ pub fn init(main: WindowHandle<MainWindow>, session: Entity<RecordingSession>, c
     })
     .detach();
 
-    // The `cap-desktop://action` executor (see `crate::deeplink`): started
+    // The `permanent-share://action` executor (see `crate::deeplink`): started
     // here because the actions dispatch into this registry, which now exists.
     // The Tauri app orders it the same way -- `DeepLinkActionExecutor::new` in
     // `setup`, before `on_open_url` is wired (`lib.rs:5449`).
@@ -14797,7 +14797,7 @@ mod tests {
     fn rules_that_need_more_than_a_title_never_match_our_windows() {
         let by_identity = vec![
             WindowExclusion {
-                bundle_identifier: Some("so.cap.desktop".to_string()),
+                bundle_identifier: Some("is.prmnt.share".to_string()),
                 ..Default::default()
             },
             WindowExclusion {

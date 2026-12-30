@@ -1,4 +1,4 @@
-//! `cap-desktop://` deep-link actions -- the gpui port of
+//! `permanent-share://` deep-link actions -- the gpui port of
 //! `apps/desktop/src-tauri/src/deeplink_actions.rs`.
 //!
 //! The URL grammar is byte-identical to the Tauri app's: an action deep link
@@ -6,7 +6,7 @@
 //! serde form of [`DeepLinkAction`] (externally tagged, `snake_case` variant
 //! names). The scheme itself is deliberately not checked -- the Tauri parser
 //! (`deeplink_actions.rs:155-183`) discriminates on the *host* alone, so
-//! `cap-desktop://` and `cap://` both work, and any URL whose host is not
+//! `permanent-share://` and `cap://` both work, and any URL whose host is not
 //! `action` is either "not ours" ([`ActionParseFromUrlError::NotAction`], the
 //! login callback's host is `auth`) or malformed. No URL is ever *built* from
 //! these parts, so the userinfo/port authority-injection class that bit the
@@ -24,14 +24,14 @@
 //!   to [`submit_deep_link`]. A URL opened while the app runs never spawns a
 //!   second instance on macOS -- the AppleEvent goes to the running process.
 //! * **App launched by the URL.** Tauri's single-instance plugin hands the new
-//!   launch's `cap-desktop://` argv to the surviving old instance
+//!   launch's `permanent-share://` argv to the surviving old instance
 //!   (`lib.rs:5193-5204`). Linux and Windows forward action URLs to the
 //!   surviving instance; [`init`] reads argv on the initial launch. On macOS the
 //!   launch URL additionally arrives as the same GURL event once the run loop
 //!   starts; both roads feed one channel, and the channel buffers until the
 //!   drain task exists, so neither ordering loses the action.
 //!
-//! Screenshots have their own short form, `cap-desktop://screenshot/<name>`
+//! Screenshots have their own short form, `permanent-share://screenshot/<name>`
 //! ([`ScreenshotUrlAction`]), named like the shortcut slots so launchers and
 //! scripts can call them without JSON. Both forms pass the same URL scheme
 //! API gate ([`crate::url_api`]) and the same queue.
@@ -251,7 +251,7 @@ impl ScreenshotUrlAction {
     }
 
     fn url(self) -> String {
-        format!("cap-desktop://screenshot/{}", self.name())
+        format!("permanent-share://screenshot/{}", self.name())
     }
 
     fn captures_at_once(self) -> bool {
@@ -334,7 +334,7 @@ impl QueuedAction {
             Self::Service(..) => None,
             Self::Stop(_) => Self::DeepLink(DeepLinkAction::StopRecording).gated_command(),
             Self::DeepLink(link) => Some(format!(
-                "cap-desktop://action?value={}",
+                "permanent-share://action?value={}",
                 serde_json::to_string(link).unwrap_or_default()
             )),
             Self::Screenshot(action) => Some(action.url()),
@@ -504,7 +504,7 @@ pub fn image_file_url(raw: &str) -> Option<PathBuf> {
     Some(path)
 }
 
-/// A `file://` URL is a file to open, routed apart from `cap-desktop://`
+/// A `file://` URL is a file to open, routed apart from `permanent-share://`
 /// commands so the URL scheme API setting never applies to it.
 fn file_open(url: &Url) -> Option<QueuedAction> {
     let path = local_file_path(url)?;
@@ -609,7 +609,7 @@ pub fn init(cx: &mut App) {
     #[cfg(target_os = "macos")]
     crate::mac_services::install();
     for argument in std::env::args().skip(1) {
-        if argument.starts_with("cap-desktop://") || argument.starts_with("cap://") {
+        if argument.starts_with("permanent-share://") || argument.starts_with("cap://") {
             submit_action_url(&argument);
         } else if cfg!(not(target_os = "macos")) {
             let argument = launch_argument(argument);
@@ -1242,7 +1242,7 @@ mod tests {
         );
 
         let link = Url::parse(
-            "cap-desktop://action?value=%7B%22open_editor%22%3A%7B%22project_path%22%3A%22%2Ftmp%2Fx.cap%22%7D%7D",
+            "permanent-share://action?value=%7B%22open_editor%22%3A%7B%22project_path%22%3A%22%2Ftmp%2Fx.cap%22%7D%7D",
         )
         .unwrap();
         assert!(file_open(&link).is_none());
@@ -1267,7 +1267,7 @@ mod tests {
             ("pin-last", ScreenshotUrlAction::PinLast),
         ];
         for (name, action) in expected {
-            for scheme in ["cap-desktop", "cap"] {
+            for scheme in ["permanent-share", "cap"] {
                 for raw in [
                     format!("{scheme}://screenshot/{name}"),
                     format!("{scheme}://screenshot/{name}/"),
@@ -1277,7 +1277,7 @@ mod tests {
                 }
             }
             assert_eq!(action.name(), name);
-            assert_eq!(action.url(), format!("cap-desktop://screenshot/{name}"));
+            assert_eq!(action.url(), format!("permanent-share://screenshot/{name}"));
         }
     }
 
@@ -1294,17 +1294,17 @@ mod tests {
     #[test]
     fn screenshot_urls_accept_only_the_exact_name() {
         for raw in [
-            "cap-desktop://screenshot",
-            "cap-desktop://screenshot/",
-            "cap-desktop://screenshot/Area",
-            "cap-desktop://screenshot/area/copy",
-            "cap-desktop://screenshot//area",
-            "cap-desktop://screenshot/area?value=1",
-            "cap-desktop://screenshot/area#x",
-            "cap-desktop://user@screenshot/area",
-            "cap-desktop://screenshot:1/area",
-            "cap-desktop://screenshot/record",
-            "cap-desktop://screenshot/toggle-desktop-icons",
+            "permanent-share://screenshot",
+            "permanent-share://screenshot/",
+            "permanent-share://screenshot/Area",
+            "permanent-share://screenshot/area/copy",
+            "permanent-share://screenshot//area",
+            "permanent-share://screenshot/area?value=1",
+            "permanent-share://screenshot/area#x",
+            "permanent-share://user@screenshot/area",
+            "permanent-share://screenshot:1/area",
+            "permanent-share://screenshot/record",
+            "permanent-share://screenshot/toggle-desktop-icons",
         ] {
             let url = Url::parse(raw).unwrap();
             assert_eq!(
@@ -1314,8 +1314,8 @@ mod tests {
             );
         }
         for raw in [
-            "cap-desktop://screenshots/area",
-            "cap-desktop://auth?token=x",
+            "permanent-share://screenshots/area",
+            "permanent-share://auth?token=x",
         ] {
             let url = Url::parse(raw).unwrap();
             assert_eq!(
@@ -1328,16 +1328,16 @@ mod tests {
 
     #[test]
     fn commands_with_parameters_are_gated_and_bare_names_unchanged() {
-        let bare = Url::parse("cap-desktop://screenshot/area").unwrap();
+        let bare = Url::parse("permanent-share://screenshot/area").unwrap();
         assert_eq!(
             parse_url(&bare),
             Ok(UrlAction::Screenshot(shot(ShotAction::Area)))
         );
         for raw in [
-            "cap-desktop://screenshot/area?x=1&y=2&width=30&height=40&then=copy",
-            "cap-desktop://screenshot/desktop-icons?set=hide",
-            "cap-desktop://screenshot/bring-back",
-            "cap-desktop://settings/screenshots",
+            "permanent-share://screenshot/area?x=1&y=2&width=30&height=40&then=copy",
+            "permanent-share://screenshot/desktop-icons?set=hide",
+            "permanent-share://screenshot/bring-back",
+            "permanent-share://settings/screenshots",
         ] {
             let url = Url::parse(raw).unwrap();
             let Ok(UrlAction::Command(command)) = parse_url(&url) else {
@@ -1350,9 +1350,9 @@ mod tests {
             assert!(QueuedAction::Command(command).needs_screenshot_entries());
         }
         for raw in [
-            "cap-desktop://screenshot/area?then=upload",
-            "cap-desktop://screenshot/area?x=1",
-            "cap-desktop://settings/nowhere",
+            "permanent-share://screenshot/area?then=upload",
+            "permanent-share://screenshot/area?x=1",
+            "permanent-share://settings/nowhere",
         ] {
             let url = Url::parse(raw).unwrap();
             assert_eq!(
@@ -1411,7 +1411,7 @@ mod tests {
         assert!(url.starts_with("file:///"), "{url}");
         assert_eq!(image_file_url(&url), Some(PathBuf::from(path)));
         for other in [
-            "cap-desktop://screenshot/area",
+            "permanent-share://screenshot/area",
             "--foreground",
             "relative.png",
             "/Shots/notes.txt",
@@ -1419,13 +1419,13 @@ mod tests {
         ] {
             assert_eq!(launch_argument(other.to_string()), other);
         }
-        assert_eq!(image_file_url("cap-desktop://screenshot/area"), None);
+        assert_eq!(image_file_url("permanent-share://screenshot/area"), None);
         assert_eq!(image_file_url("file:///Shots/notes.txt"), None);
     }
 
     #[test]
     fn action_urls_still_parse_as_before() {
-        let url = Url::parse("cap-desktop://action?value=%22stop_recording%22").unwrap();
+        let url = Url::parse("permanent-share://action?value=%22stop_recording%22").unwrap();
         assert_eq!(
             parse_url(&url),
             Ok(UrlAction::Action(DeepLinkAction::StopRecording))
@@ -1439,12 +1439,12 @@ mod tests {
         for (name, action) in SCREENSHOT_URL_ACTIONS {
             assert_eq!(
                 QueuedAction::Screenshot(action).gated_command(),
-                Some(format!("cap-desktop://screenshot/{name}"))
+                Some(format!("permanent-share://screenshot/{name}"))
             );
         }
         assert_eq!(
             QueuedAction::DeepLink(DeepLinkAction::StopRecording).gated_command(),
-            Some("cap-desktop://action?value=\"stop_recording\"".to_string())
+            Some("permanent-share://action?value=\"stop_recording\"".to_string())
         );
     }
 
@@ -1577,7 +1577,7 @@ mod tests {
     #[test]
     fn private_reopen_is_not_a_public_deep_link_action() {
         for value in ["\"reopen\"", "{\"reopen\":{}}"] {
-            let url = Url::parse_with_params("cap-desktop://action", &[("value", value)]).unwrap();
+            let url = Url::parse_with_params("permanent-share://action", &[("value", value)]).unwrap();
             assert!(DeepLinkAction::try_from(&url).is_err());
         }
     }
@@ -1587,7 +1587,7 @@ mod tests {
 
     #[test]
     fn parses_stop_recording_action_url() {
-        let url = Url::parse("cap-desktop://action?value=%22stop_recording%22").unwrap();
+        let url = Url::parse("permanent-share://action?value=%22stop_recording%22").unwrap();
 
         assert_eq!(
             DeepLinkAction::try_from(&url),
@@ -1604,7 +1604,7 @@ mod tests {
             }
         })
         .to_string();
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", value)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", value)]).unwrap();
 
         assert_eq!(
             DeepLinkAction::try_from(&url),
@@ -1628,7 +1628,7 @@ mod tests {
             }
         })
         .to_string();
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", value)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", value)]).unwrap();
 
         assert_eq!(
             DeepLinkAction::try_from(&url),
@@ -1646,8 +1646,8 @@ mod tests {
     #[cfg(debug_assertions)]
     #[test]
     fn parses_pause_and_resume_action_urls() {
-        let pause_url = Url::parse("cap-desktop://action?value=%22pause_recording%22").unwrap();
-        let resume_url = Url::parse("cap-desktop://action?value=%22resume_recording%22").unwrap();
+        let pause_url = Url::parse("permanent-share://action?value=%22pause_recording%22").unwrap();
+        let resume_url = Url::parse("permanent-share://action?value=%22resume_recording%22").unwrap();
 
         assert_eq!(
             DeepLinkAction::try_from(&pause_url),
@@ -1663,7 +1663,7 @@ mod tests {
     #[test]
     fn parses_switch_microphone_action_urls() {
         let parse = |value: serde_json::Value| {
-            let mut url = Url::parse("cap-desktop://action").unwrap();
+            let mut url = Url::parse("permanent-share://action").unwrap();
             url.query_pairs_mut()
                 .append_pair("value", &value.to_string());
             DeepLinkAction::try_from(&url)
@@ -1701,7 +1701,7 @@ mod tests {
             }
         })
         .to_string();
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", value)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", value)]).unwrap();
 
         assert_eq!(
             DeepLinkAction::try_from(&url),
@@ -1734,7 +1734,7 @@ mod tests {
             }
         })
         .to_string();
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", value)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", value)]).unwrap();
 
         assert_eq!(
             DeepLinkAction::try_from(&url),
@@ -1751,7 +1751,7 @@ mod tests {
     #[test]
     fn parses_start_recording_action_url() {
         let url = Url::parse(
-            "cap-desktop://action?value=%7B%22start_recording%22%3A%7B%22capture_mode%22%3A%7B%22screen%22%3A%22Odyssey%20G93SC%22%7D%2C%22camera%22%3Anull%2C%22mic_label%22%3A%22Shure%20MV7%2B%22%2C%22capture_system_audio%22%3Atrue%2C%22mode%22%3A%22studio%22%7D%7D",
+            "permanent-share://action?value=%7B%22start_recording%22%3A%7B%22capture_mode%22%3A%7B%22screen%22%3A%22Odyssey%20G93SC%22%7D%2C%22camera%22%3Anull%2C%22mic_label%22%3A%22Shure%20MV7%2B%22%2C%22capture_system_audio%22%3Atrue%2C%22mode%22%3A%22studio%22%7D%7D",
         )
         .unwrap();
 
@@ -1788,7 +1788,7 @@ mod tests {
             }
         })
         .to_string();
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", value)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", value)]).unwrap();
 
         let Ok(DeepLinkAction::StartRecording {
             camera,
@@ -1810,7 +1810,7 @@ mod tests {
 
     #[test]
     fn rejects_non_action_host() {
-        let url = Url::parse("cap-desktop://login?value=%22stop_recording%22").unwrap();
+        let url = Url::parse("permanent-share://login?value=%22stop_recording%22").unwrap();
 
         assert_eq!(
             DeepLinkAction::try_from(&url),
@@ -1827,7 +1827,7 @@ mod tests {
             "open_editor": { "project_path": "/tmp/My Recording.cap" }
         })
         .to_string();
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", editor)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", editor)]).unwrap();
         assert_eq!(
             DeepLinkAction::try_from(&url),
             Ok(DeepLinkAction::OpenEditor {
@@ -1836,7 +1836,7 @@ mod tests {
         );
 
         let settings = serde_json::json!({ "open_settings": { "page": "hotkeys" } }).to_string();
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", settings)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", settings)]).unwrap();
         assert_eq!(
             DeepLinkAction::try_from(&url),
             Ok(DeepLinkAction::OpenSettings {
@@ -1845,7 +1845,7 @@ mod tests {
         );
 
         let settings = serde_json::json!({ "open_settings": { "page": null } }).to_string();
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", settings)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", settings)]).unwrap();
         assert_eq!(
             DeepLinkAction::try_from(&url),
             Ok(DeepLinkAction::OpenSettings { page: None })
@@ -1866,7 +1866,7 @@ mod tests {
             }
         })
         .to_string();
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", value)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", value)]).unwrap();
 
         let Ok(DeepLinkAction::StartRecording { mode, .. }) = DeepLinkAction::try_from(&url) else {
             panic!("expected start recording action");
@@ -1886,7 +1886,7 @@ mod tests {
         );
 
         // Right host, no `value` parameter.
-        let url = Url::parse("cap-desktop://action").unwrap();
+        let url = Url::parse("permanent-share://action").unwrap();
         assert_eq!(
             DeepLinkAction::try_from(&url),
             Err(ActionParseFromUrlError::Invalid)
@@ -1894,7 +1894,7 @@ mod tests {
 
         // `value` present but empty / not JSON / unknown action.
         for value in ["", "not json", "\"unknown_action\"", "{}", "[1,2,3]"] {
-            let url = Url::parse_with_params("cap-desktop://action", &[("value", value)]).unwrap();
+            let url = Url::parse_with_params("permanent-share://action", &[("value", value)]).unwrap();
             assert!(
                 matches!(
                     DeepLinkAction::try_from(&url),
@@ -1906,7 +1906,7 @@ mod tests {
 
         // A known action with the wrong payload shape.
         let value = serde_json::json!({ "start_recording": { "capture_mode": 42 } }).to_string();
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", value)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", value)]).unwrap();
         assert!(matches!(
             DeepLinkAction::try_from(&url),
             Err(ActionParseFromUrlError::ParseFailed(_))
@@ -1919,9 +1919,9 @@ mod tests {
     #[test]
     fn rejects_foreign_hosts() {
         for hostile in [
-            "cap-desktop://evil.example?value=%22stop_recording%22",
-            "cap-desktop://action.evil.example?value=%22stop_recording%22",
-            "cap-desktop://xaction?value=%22stop_recording%22",
+            "permanent-share://evil.example?value=%22stop_recording%22",
+            "permanent-share://action.evil.example?value=%22stop_recording%22",
+            "permanent-share://xaction?value=%22stop_recording%22",
         ] {
             let url = Url::parse(hostile).unwrap();
             assert_eq!(
@@ -1941,8 +1941,8 @@ mod tests {
     #[test]
     fn authority_decorations_match_tauri() {
         for accepted in [
-            "cap-desktop://action:8080?value=%22stop_recording%22",
-            "cap-desktop://user@action?value=%22stop_recording%22",
+            "permanent-share://action:8080?value=%22stop_recording%22",
+            "permanent-share://user@action?value=%22stop_recording%22",
         ] {
             let url = Url::parse(accepted).unwrap();
             assert_eq!(
@@ -1960,14 +1960,14 @@ mod tests {
     #[test]
     fn hostile_json_does_not_panic() {
         let bomb = format!("{}{}", "[".repeat(400), "]".repeat(400));
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", bomb)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", bomb)]).unwrap();
         assert!(matches!(
             DeepLinkAction::try_from(&url),
             Err(ActionParseFromUrlError::ParseFailed(_))
         ));
 
         let nul = "\"stop_recording\u{0}\"";
-        let url = Url::parse_with_params("cap-desktop://action", &[("value", nul)]).unwrap();
+        let url = Url::parse_with_params("permanent-share://action", &[("value", nul)]).unwrap();
         assert!(DeepLinkAction::try_from(&url).is_err());
     }
 

@@ -663,7 +663,7 @@ mod tests {
     fn only_the_exact_login_flag_counts() {
         assert!(has_login_arg(["--login".to_string()]));
         assert!(!has_login_arg(["--login=1".to_string()]));
-        assert!(!has_login_arg(["cap-desktop://login".to_string()]));
+        assert!(!has_login_arg(["permanent-share://login".to_string()]));
         assert!(!has_login_arg(Vec::<String>::new()));
     }
 
