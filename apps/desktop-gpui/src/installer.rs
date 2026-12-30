@@ -134,7 +134,7 @@ fn endpoint(platform: &str, channel: UpdateChannel, current: &Version) -> String
 
 fn client() -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
-        .user_agent(concat!("Cap/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("PermanentShare/", env!("CARGO_PKG_VERSION")))
         .connect_timeout(CONNECT_TIMEOUT)
         .build()
         .map_err(|error| error.to_string())

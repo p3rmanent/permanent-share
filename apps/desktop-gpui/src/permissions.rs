@@ -292,7 +292,18 @@ static KEYS_AT_LAUNCH: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
 /// Record whether keystrokes were allowed when this process started. Called
 /// once at startup; later callers fall back to the first answer they see.
 pub fn note_launch_grants() -> bool {
-    *KEYS_AT_LAUNCH.get_or_init(|| granted_now(keystroke_permission()))
+    *KEYS_AT_LAUNCH.get_or_init(|| {
+        if let Some(raw) = crate::permissions_ui::sweep_raw_preflight() {
+            tracing::info!(
+                screen = raw_granted(&raw, OSPermission::ScreenRecording),
+                accessibility = raw_granted(&raw, OSPermission::Accessibility),
+                microphone = raw_granted(&raw, OSPermission::Microphone),
+                camera = raw_granted(&raw, OSPermission::Camera),
+                "permissions at launch"
+            );
+        }
+        granted_now(keystroke_permission())
+    })
 }
 
 /// Keystrokes are being captured right now: granted, and (for Input
