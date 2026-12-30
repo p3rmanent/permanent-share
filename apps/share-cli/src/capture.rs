@@ -8,7 +8,9 @@ use std::{
 use clap::{Args, FromArgMatches, Subcommand};
 use serde_json::{Value, json};
 
-use crate::{Answer, ShareArgs, config, confirm, project, record, share_file, targets};
+use permanent_share_core::config::{self, confirm};
+
+use crate::{Answer, ShareArgs, project, record, share_file, targets};
 
 pub const PERMISSION_HELP: &str = "not allowed for the program that runs this command. Only a person can allow it: System Settings > Privacy & Security > Screen & System Audio Recording, switch on the program this command runs in, such as Terminal or Claude, then restart that program";
 

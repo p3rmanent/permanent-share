@@ -6362,6 +6362,7 @@ dependencies = [
  "libc",
  "reqwest",
  "rpassword",
+ "same-file",
  "scap-screencapturekit",
  "scap-targets",
  "serde",
@@ -6372,6 +6373,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "uuid",
+ "windows 0.60.0",
  "workspace-hack",
 ]
 

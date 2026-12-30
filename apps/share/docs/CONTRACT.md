@@ -60,7 +60,7 @@ The update route reads `update.json`, a file attached to our latest GitHub Relea
 |---|---|
 | `app/[videoId]`, `components/watch*`, `components/player*`, error and not-found pages, `app/download`, `app/globals.css` | Watch page |
 | `app/library`, `app/login`, `app/welcome`, `app/connect`, `app/settings`, `app/api/auth`, `lib/auth.ts`, `lib/videos.ts`, `lib/trim*`, scripts, README, `.github/workflows/share-*` | Library and server |
-| `lib/on-ready.ts`, `lib/transcripts*`, the captions and transcript routes, `apps/cli`, the skill | Transcripts and agents |
+| `lib/on-ready.ts`, `lib/transcripts*`, the captions and transcript routes, `apps/cli`, `apps/share-cli` with its skill | Transcripts and agents |
 | `apps/desktop-gpui`, recording crates, release workflow | Mac app |
 
 Shared style names live in `app/globals.css`: `--bg --surface --text --muted --line --accent --accent-text --danger --radius --font`. The watch page lane sets the values. Others use the names, and keep their own styles in CSS modules.

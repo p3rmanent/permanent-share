@@ -155,6 +155,44 @@ pub fn read_new_key() -> Result<String, String> {
     check_key(&value)
 }
 
+pub fn confirm(yes: bool, question: &str) -> Result<(), String> {
+    if yes {
+        return Ok(());
+    }
+    if !std::io::stdin().is_terminal() {
+        return Err(format!(
+            "Not confirmed: {question}. Ask the person first, then run it again with --yes"
+        ));
+    }
+    eprint!("{question} [y/N] ");
+    let mut answer = String::new();
+    std::io::stdin()
+        .read_line(&mut answer)
+        .map_err(|error| error.to_string())?;
+    if matches!(answer.trim().to_ascii_lowercase().as_str(), "y" | "yes") {
+        Ok(())
+    } else {
+        Err("Cancelled".to_string())
+    }
+}
+
+pub fn video_id(value: &str) -> Result<String, String> {
+    let server = server()?;
+    let id = value
+        .strip_prefix(&format!("{server}/"))
+        .unwrap_or(value)
+        .trim_end_matches('/');
+    if id.len() == 15
+        && id
+            .bytes()
+            .all(|byte| b"0123456789abcdefghjkmnpqrstvwxyz".contains(&byte))
+    {
+        Ok(id.to_string())
+    } else {
+        Err(format!("{value} is not a Permanent Share link"))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -195,5 +233,17 @@ mod tests {
         );
         std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
         assert!(read_key_file(&path).is_err());
+    }
+
+    #[test]
+    fn only_our_own_links_name_a_video() {
+        let id = "0123456789abcde";
+        assert_eq!(video_id(id).unwrap(), id);
+        assert_eq!(
+            video_id(&format!("{}/{id}", server().unwrap())).unwrap(),
+            id
+        );
+        assert!(video_id(&format!("https://example.com/{id}")).is_err());
+        assert!(video_id("../me").is_err());
     }
 }

@@ -1,7 +1,6 @@
 use std::{
-    os::unix::fs::FileExt,
+    io::{Read, Seek, SeekFrom},
     path::{Path, PathBuf},
-    sync::Arc,
     time::{Duration, Instant},
 };
 
@@ -122,7 +121,7 @@ pub async fn share(client: &Client, request: Request) -> Result<Shared, String> 
         },
         str::to_string,
     );
-    crate::confirm(
+    config::confirm(
         request.yes,
         &format!(
             "Upload {} as \"{title}\"? Anyone with the link can watch it",
@@ -226,19 +225,16 @@ async fn send(
     progress: &mut Progress,
     state_file: &Path,
 ) -> Result<(), String> {
-    let source = Arc::new(std::fs::File::open(file).map_err(|error| error.to_string())?);
-    let length = source.metadata().map_err(|error| error.to_string())?.len();
+    let length = std::fs::metadata(file)
+        .map_err(|error| error.to_string())?
+        .len();
     if length > LARGEST_FILE {
         return Err("The file is larger than 36 GB".to_string());
     }
     let mut starts = 0;
     loop {
         starts += 1;
-        match send_once(
-            client, video_id, &source, length, info, progress, state_file,
-        )
-        .await
-        {
+        match send_once(client, video_id, file, length, info, progress, state_file).await {
             Ok(()) => return Ok(()),
             Err(failure)
                 if starts < 4
@@ -282,7 +278,7 @@ struct Opened {
 async fn send_once(
     client: &Client,
     video_id: &str,
-    source: &Arc<std::fs::File>,
+    file: &Path,
     length: u64,
     info: &VideoInfo,
     progress: &mut Progress,
@@ -321,7 +317,7 @@ async fn send_once(
         );
     }
     let mut sending = stream::iter(missing)
-        .map(|part| send_part(client, &access, &opened.upload_id, source.clone(), part))
+        .map(|part| send_part(client, &access, &opened.upload_id, file.to_path_buf(), part))
         .buffer_unordered(PARTS_AT_ONCE);
     while let Some(part) = sending.try_next().await? {
         progress.parts.push(part);
@@ -363,12 +359,14 @@ async fn send_part(
     client: &Client,
     access: &UploadAccess,
     upload_id: &str,
-    source: Arc<std::fs::File>,
+    file: PathBuf,
     (number, start, length): (u32, u64, u64),
 ) -> Result<Part, Failure> {
     let body = tokio::task::spawn_blocking(move || {
         let mut bytes = vec![0; length as usize];
-        source.read_exact_at(&mut bytes, start).map(|()| bytes)
+        let mut file = std::fs::File::open(file)?;
+        file.seek(SeekFrom::Start(start))?;
+        file.read_exact(&mut bytes).map(|()| bytes)
     })
     .await
     .map_err(std::io::Error::other)

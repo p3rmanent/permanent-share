@@ -1,10 +1,9 @@
-mod api;
+// The modules shared with Cap's tool carry unit tests that only build inside that tool.
+#![cfg(not(test))]
+
 mod automation;
 mod capture;
-mod config;
-mod media;
 mod project;
-mod upload;
 
 // These come unchanged from Cap's command line tool, so merging Cap's updates stays easy.
 // Only Instant recording is used here, which leaves some of their functions unused.
@@ -24,14 +23,14 @@ mod session;
 #[path = "../../cli/src/targets.rs"]
 mod targets;
 
-use std::{
-    io::{IsTerminal, Write},
-    path::PathBuf,
-    process::ExitCode,
-    time::Duration,
-};
+use std::{io::Write, path::PathBuf, process::ExitCode, time::Duration};
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
+use permanent_share_core::{
+    api,
+    config::{self, confirm, video_id},
+    upload,
+};
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -159,27 +158,6 @@ fn write_json_line<T: Serialize>(event: &T) -> Result<(), String> {
     Ok(())
 }
 
-pub fn confirm(yes: bool, question: &str) -> Result<(), String> {
-    if yes {
-        return Ok(());
-    }
-    if !std::io::stdin().is_terminal() {
-        return Err(format!(
-            "Not confirmed: {question}. Ask the person first, then run it again with --yes"
-        ));
-    }
-    eprint!("{question} [y/N] ");
-    let mut answer = String::new();
-    std::io::stdin()
-        .read_line(&mut answer)
-        .map_err(|error| error.to_string())?;
-    if matches!(answer.trim().to_ascii_lowercase().as_str(), "y" | "yes") {
-        Ok(())
-    } else {
-        Err("Cancelled".to_string())
-    }
-}
-
 pub struct Answer {
     pub json: Value,
     pub text: String,
@@ -214,23 +192,6 @@ pub async fn share_file(file: PathBuf, share: ShareArgs) -> Result<Answer, Strin
         }),
         text,
     })
-}
-
-fn video_id(value: &str) -> Result<String, String> {
-    let server = config::server()?;
-    let id = value
-        .strip_prefix(&format!("{server}/"))
-        .unwrap_or(value)
-        .trim_end_matches('/');
-    if id.len() == 15
-        && id
-            .bytes()
-            .all(|byte| b"0123456789abcdefghjkmnpqrstvwxyz".contains(&byte))
-    {
-        Ok(id.to_string())
-    } else {
-        Err(format!("{value} is not a Permanent Share link"))
-    }
 }
 
 async fn delete(args: DeleteArgs) -> Result<Answer, String> {
@@ -457,32 +418,4 @@ fn start(cli: Cli) -> Result<Option<Answer>, String> {
         .map_err(|error| error.to_string())?
         .join()
         .unwrap_or_else(|_| Err("The tool stopped unexpectedly".to_string()))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn the_key_is_never_an_argument() {
-        use clap::CommandFactory;
-        Cli::command().debug_assert();
-        for arguments in [
-            vec!["permanent-share", "key", "set", "secret"],
-            vec!["permanent-share", "upload", "a.mp4", "--key", "secret"],
-        ] {
-            assert!(Cli::try_parse_from(arguments).is_err());
-        }
-    }
-
-    #[test]
-    fn only_our_own_links_name_a_video() {
-        assert_eq!(video_id("0123456789abcde").unwrap(), "0123456789abcde");
-        assert_eq!(
-            video_id("https://share.prmnt.is/0123456789abcde").unwrap(),
-            "0123456789abcde"
-        );
-        assert!(video_id("https://example.com/0123456789abcde").is_err());
-        assert!(video_id("../me").is_err());
-    }
 }
