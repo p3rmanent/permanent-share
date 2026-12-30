@@ -5,7 +5,6 @@ import {
 	existsSync,
 	mkdirSync,
 	renameSync,
-	rmSync,
 	statSync,
 	writeFileSync,
 } from "node:fs";
@@ -14,7 +13,6 @@ import { join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { neon } from "@neondatabase/serverless";
-import ffmpegPath from "ffmpeg-static";
 
 process.umask(0o077);
 const database = new URL(
@@ -34,38 +32,19 @@ const sql = neon(process.env.DATABASE_URL);
 
 async function download(url, file) {
 	const part = `${file}.part`;
-	for (let attempt = 1; ; attempt++) {
-		try {
-			const have = existsSync(part) ? statSync(part).size : 0;
-			const response = await fetch(url, {
-				headers: have ? { Range: `bytes=${have}-` } : {},
-				signal: AbortSignal.timeout(30 * 60_000),
-			});
-			if (response.status === 416) {
-				rmSync(part);
-				throw new Error("The unfinished file did not fit, starting again");
-			}
-			if (!response.ok || !response.body) {
-				throw new Error(`The download answered ${response.status}`);
-			}
-			const resumed = response.status === 206;
-			const length = Number(response.headers.get("content-length"));
-			if (!length) throw new Error("The size of the video is not known");
-			await pipeline(
-				Readable.fromWeb(response.body),
-				createWriteStream(part, { flags: resumed ? "a" : "w" }),
-			);
-			const size = statSync(part).size;
-			if (size !== length + (resumed ? have : 0)) {
-				throw new Error("The download is not complete");
-			}
-			renameSync(part, file);
-			return size;
-		} catch (error) {
-			if (attempt === 4) throw error;
-			await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
-		}
+	const response = await fetch(url, {
+		signal: AbortSignal.timeout(30 * 60_000),
+	});
+	if (!response.ok || !response.body) {
+		throw new Error(`The download answered ${response.status}`);
 	}
+	await pipeline(Readable.fromWeb(response.body), createWriteStream(part));
+	const { size } = statSync(part);
+	if (size !== Number(response.headers.get("content-length"))) {
+		throw new Error("The download is not complete");
+	}
+	renameSync(part, file);
+	return size;
 }
 
 function postgresTool(tool, serverMajor) {
@@ -145,22 +124,12 @@ const tables = execFileSync(
 	.filter((line) => line.includes("TABLE DATA")).length;
 if (tables === 0) throw new Error("The database dump is empty");
 
-const newest = index.at(-1);
-if (newest) {
-	execFileSync(
-		ffmpegPath,
-		[
-			...["-v", "error", "-xerror", "-i", join(folder, newest.file)],
-			...["-map", "0:v:0", "-f", "null", "-"],
-		],
-		{ stdio: "inherit" },
-	);
-	console.log(`Played ${newest.file} from start to end without an error.`);
-}
 console.log(
 	`${index.length} videos saved in ${folder}, ${added} of them new. Database dump with ${tables} tables.`,
 );
 if (failed.length > 0) {
-	console.error(`${failed.length} videos are missing: ${failed.join(", ")}`);
+	console.error(
+		`${failed.length} videos are missing: ${failed.join(", ")}. Run it again.`,
+	);
 	process.exit(1);
 }

@@ -6,8 +6,7 @@ export type CutRange = { start: number; end: number };
 
 // Long cuts use less work per frame, so 20 minutes of 1440p also fit into one
 // function run on a single CPU. The file is larger but stays as sharp.
-const LONG_SECONDS = 5 * 60;
-const VERY_LONG_SECONDS = 10 * 60;
+const LONG_SECONDS = 10 * 60;
 
 const DONE = /^out_time_us=(\d+)$/;
 
@@ -52,7 +51,7 @@ export async function cutVideo(options: {
 			long ? "ultrafast" : "superfast",
 			"-crf",
 			"18",
-			...(length > VERY_LONG_SECONDS ? ["-fpsmax", "30"] : []),
+			...(long ? ["-fpsmax", "30"] : []),
 			"-pix_fmt",
 			"yuv420p",
 			"-g",
