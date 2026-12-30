@@ -3,6 +3,9 @@
 
 use crate::{hotkeys::HotkeyAction, settings_window::Page};
 
+/// Recording starts and stops without a chime.
+pub const SOUNDS: bool = false;
+
 pub const PAGES: &[Page] = &[
     Page::General,
     Page::Quality,

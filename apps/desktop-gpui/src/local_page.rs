@@ -95,11 +95,11 @@ pub fn render(heading: &str, body: &str, tone: Tone) -> String {
     let body = escape(body);
     let logo = LOGO.replacen(
         "<svg ",
-        "<svg class=\"mark\" aria-label=\"Cap\" role=\"img\" ",
+        "<svg class=\"mark\" aria-label=\"Permanent Share\" role=\"img\" ",
         1,
     );
     format!(
-        "<!DOCTYPE html>\n<html lang=\"{lang}\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta http-equiv=\"Cache-Control\" content=\"no-store, no-cache, must-revalidate\">\n<title>{heading} · Cap</title>\n<style>{STYLE}</style>\n</head>\n<body>\n<main>\n<div class=\"logo\">{logo}{badge}</div>\n<h1>{heading}</h1>\n<p>{body}</p>\n<footer>{close}</footer>\n</main>\n</body>\n</html>\n",
+        "<!DOCTYPE html>\n<html lang=\"{lang}\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta http-equiv=\"Cache-Control\" content=\"no-store, no-cache, must-revalidate\">\n<title>{heading} · Permanent Share</title>\n<style>{STYLE}</style>\n</head>\n<body>\n<main>\n<div class=\"logo\">{logo}{badge}</div>\n<h1>{heading}</h1>\n<p>{body}</p>\n<footer>{close}</footer>\n</main>\n</body>\n</html>\n",
         lang = crate::i18n::current().code(),
         badge = badge(tone),
         close = escape(tr::local_page::close_tab()),

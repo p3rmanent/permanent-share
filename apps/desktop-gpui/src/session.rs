@@ -979,7 +979,8 @@ impl RecordingSession {
             ..config
         };
         self.start_gate = Some(start_gate);
-        self.start_cue = Some(crate::app_sounds::prime_recording_start_sound());
+        self.start_cue =
+            crate::simple::SOUNDS.then(crate::app_sounds::prime_recording_start_sound);
         self.discard_primed(cx);
         self.primed_ready = Some(tokio::sync::watch::channel(false).0);
         self.pause_control.invalidate();

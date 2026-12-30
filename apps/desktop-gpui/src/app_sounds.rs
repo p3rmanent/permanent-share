@@ -48,6 +48,9 @@ impl AppSound {
     }
 
     pub fn play(self) {
+        if !crate::simple::SOUNDS {
+            return;
+        }
         if let Err(error) = std::thread::Builder::new()
             .name("app-sound".into())
             .spawn(move || {
