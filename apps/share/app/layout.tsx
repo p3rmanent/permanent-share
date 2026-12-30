@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { brand } from "@/lib/brand";
+import { brandFontFace, brandFontUrl, fallbackFont } from "@/lib/brand-font";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
 	width: "device-width",
 	initialScale: 1,
+	themeColor: "#141414",
 };
 
 export default function RootLayout({
@@ -19,8 +21,20 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en">
-			<body>{children}</body>
+		<html lang="en" className={fallbackFont.variable}>
+			<body>
+				{brandFontUrl && (
+					<link
+						rel="preload"
+						href={brandFontUrl}
+						as="font"
+						type="font/woff2"
+						crossOrigin="anonymous"
+					/>
+				)}
+				{brandFontFace && <style>{brandFontFace}</style>}
+				{children}
+			</body>
 		</html>
 	);
 }
