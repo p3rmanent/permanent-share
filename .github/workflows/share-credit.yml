@@ -1,0 +1,27 @@
+name: Permanent Share credit
+
+on:
+  schedule:
+    - cron: "40 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  credit:
+    if: github.repository == 'p3rmanent/permanent-share'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: permanent
+          sparse-checkout: apps/share/scripts
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node apps/share/scripts/check-credit.mjs
+        env:
+          CAP_SECRET_KEY: ${{ secrets.CAP_SECRET_KEY }}
+          LEAST_DOLLARS: "5"

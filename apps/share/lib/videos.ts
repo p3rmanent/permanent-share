@@ -1,4 +1,5 @@
 import "server-only";
+import { after } from "next/server";
 import { brand } from "@/lib/brand";
 import {
 	CapApiError,
@@ -7,6 +8,7 @@ import {
 	capApi,
 } from "@/lib/cap";
 import { sql } from "@/lib/db";
+import { queueCapDeletion, runCapDeletions } from "@/lib/deletions";
 import { newId, newVideoId } from "@/lib/ids";
 import { onAssetReady } from "@/lib/on-ready";
 
@@ -138,11 +140,10 @@ async function renewUpload(capId: string): Promise<UploadAccess | null> {
 export async function openUpload(
 	video: Pick<Video, "id" | "ownerId">,
 	restart: boolean,
-	kind: Asset["kind"] = "original",
 ): Promise<UploadAccess & { assetId: string }> {
 	const [open] = await sql<{ id: string; capId: string | null }>`
 		SELECT id, cap_id AS "capId" FROM assets
-		WHERE video_id = ${video.id} AND kind = ${kind} AND status = 'uploading'
+		WHERE video_id = ${video.id} AND kind = 'original' AND status = 'uploading'
 		ORDER BY created_at DESC LIMIT 1`;
 	if (open && !restart && open.capId) {
 		const access = await renewUpload(open.capId);
@@ -151,21 +152,33 @@ export async function openUpload(
 	let assetId = open?.id;
 	if (!assetId || open?.capId) {
 		if (open) {
+			if (open.capId) await queueCapDeletion(open.capId);
 			await sql`UPDATE assets SET status = 'failed', error = 'restarted' WHERE id = ${open.id}`;
-			if (open.capId) await deleteCapVideo(open.capId).catch(() => {});
 		}
 		assetId = newId();
-		await sql`INSERT INTO assets (id, video_id, kind) VALUES (${assetId}, ${video.id}, ${kind})`;
+		await sql`INSERT INTO assets (id, video_id, kind) VALUES (${assetId}, ${video.id}, 'original')`;
 	}
+	return { assetId, ...(await createCapUpload(video, assetId)) };
+}
+
+export async function createCapUpload(
+	video: Pick<Video, "id" | "ownerId">,
+	assetId: string,
+): Promise<UploadAccess> {
 	const upload = await capApi<CapUpload>(
 		"POST",
 		"/uploads",
 		{ name: video.id, userId: video.ownerId, maxResolutionTier: "1440p" },
 		`asset-${assetId}`,
 	);
-	await sql`UPDATE assets SET cap_id = ${upload.videoId} WHERE id = ${assetId}`;
+	const [open] = await sql`
+		UPDATE assets SET cap_id = ${upload.videoId}
+		WHERE id = ${assetId} AND status = 'uploading' RETURNING id`;
+	if (!open) {
+		await queueCapDeletion(upload.videoId);
+		throw new Error(`Asset ${assetId} was closed before its upload opened`);
+	}
 	return {
-		assetId,
 		capVideoId: upload.videoId,
 		token: upload.token,
 		uploadUrl: upload.uploadUrl,
@@ -182,7 +195,24 @@ export async function markUploaded(
 			duration_seconds = COALESCE(${info.durationSeconds ?? null}, duration_seconds),
 			width = COALESCE(${info.width ?? null}, width),
 			height = COALESCE(${info.height ?? null}, height)
-		WHERE video_id = ${videoId} AND status = 'uploading' AND cap_id IS NOT NULL`;
+		WHERE video_id = ${videoId} AND kind = 'original' AND status = 'uploading' AND cap_id IS NOT NULL`;
+}
+
+type CapStatus = CapVideoStatus & { duration?: number | null };
+
+const capStatus = (capId: string) =>
+	capApi<CapStatus>("GET", `/videos/${encodeURIComponent(capId)}/status`);
+
+export async function failAsset(assetId: string, error: string) {
+	await sql`
+		WITH failed AS (
+			UPDATE assets SET status = 'failed', error = ${error}, progress = NULL
+			WHERE id = ${assetId} AND status IN ('uploading', 'processing')
+			RETURNING cap_id
+		)
+		INSERT INTO cap_deletions (cap_id)
+		SELECT cap_id FROM failed WHERE cap_id IS NOT NULL
+		ON CONFLICT DO NOTHING`;
 }
 
 export async function syncAsset(assetId: string, force = false) {
@@ -193,15 +223,13 @@ export async function syncAsset(assetId: string, force = false) {
 			AND (${force} OR checked_at IS NULL OR checked_at < now() - interval '1500 milliseconds')
 		RETURNING cap_id AS "capId"`;
 	if (!asset) return;
-	const video = await capApi<CapVideoStatus & { duration?: number | null }>(
-		"GET",
-		`/videos/${encodeURIComponent(asset.capId)}/status`,
-	);
+	const video = await capStatus(asset.capId).catch((error) => {
+		if (error instanceof CapApiError && error.status === 404) return null;
+		throw error;
+	});
+	if (!video) return failAsset(assetId, "missing");
 	if (video.status === "errored") {
-		await sql`
-			UPDATE assets SET status = 'failed', error = ${video.errorReason ?? "errored"}
-			WHERE id = ${assetId} AND status IN ('uploading', 'processing')`;
-		return;
+		return failAsset(assetId, video.errorReason ?? "errored");
 	}
 	const hlsFailed =
 		video.outputs?.hls === "failed" || video.outputs?.hls === "none";
@@ -216,21 +244,38 @@ export async function syncAsset(assetId: string, force = false) {
 	}
 	const [ready] = await sql<Asset>`
 		WITH done AS (
-			UPDATE assets SET status = 'ready', ready_at = now(),
+			UPDATE assets a SET status = 'ready', ready_at = now(), progress = NULL,
 				hls_url = ${video.hlsUrl}, mp4_url = ${video.mp4Url}, poster_url = ${video.posterUrl},
-				duration_seconds = COALESCE(${video.duration ?? null}, duration_seconds),
-				width = COALESCE(${video.width}, width), height = COALESCE(${video.height}, height)
-			WHERE id = ${assetId} AND status IN ('uploading', 'processing')
-			RETURNING *
+				duration_seconds = COALESCE(${video.duration ?? null}, a.duration_seconds),
+				width = COALESCE(${video.width}, a.width), height = COALESCE(${video.height}, a.height)
+			FROM videos v
+			WHERE a.id = ${assetId} AND a.status IN ('uploading', 'processing')
+				AND v.id = a.video_id AND v.deleted_at IS NULL
+			RETURNING a.*
 		), shown AS (
 			UPDATE videos v SET current_asset_id = done.id FROM done
 			WHERE v.id = done.video_id AND (v.current_asset_id IS NULL OR done.kind = 'trim')
+			RETURNING v.id
+		), replaced AS (
+			UPDATE assets a SET status = 'deleted', hls_url = NULL, mp4_url = NULL, poster_url = NULL
+			FROM done
+			WHERE done.kind = 'trim' AND a.video_id = done.video_id AND a.id <> done.id
+				AND a.status <> 'deleted'
+			RETURNING a.id, a.cap_id
+		), queued AS (
+			INSERT INTO cap_deletions (cap_id)
+			SELECT cap_id FROM replaced WHERE cap_id IS NOT NULL
+			ON CONFLICT DO NOTHING
+		), forgotten AS (
+			DELETE FROM transcripts WHERE asset_id IN (SELECT id FROM replaced)
 		)
 		SELECT id, video_id AS "videoId", kind, cap_id AS "capId", status, error,
 			hls_url AS "hlsUrl", mp4_url AS "mp4Url", poster_url AS "posterUrl",
 			duration_seconds AS "durationSeconds", width, height
 		FROM done`;
-	if (ready) await onAssetReady(ready);
+	if (!ready) return;
+	if (ready.kind === "trim") await runCapDeletions();
+	await onAssetReady(ready);
 }
 
 export async function syncByCapId(capId: string) {
@@ -240,24 +285,36 @@ export async function syncByCapId(capId: string) {
 	if (asset) await syncAsset(asset.id, true);
 }
 
-export async function deleteCapVideo(capId: string) {
-	try {
-		await capApi("DELETE", `/videos/${encodeURIComponent(capId)}`);
-	} catch (error) {
-		if (!(error instanceof CapApiError && error.status === 404)) throw error;
-	}
+export async function completeAddresses(assetId: string) {
+	const [asset] = await sql<{ capId: string }>`
+		SELECT cap_id AS "capId" FROM assets
+		WHERE id = ${assetId} AND status = 'ready' AND cap_id IS NOT NULL
+			AND (mp4_url IS NULL OR hls_url IS NULL OR poster_url IS NULL)`;
+	if (!asset) return;
+	const video = await capStatus(asset.capId);
+	await sql`
+		UPDATE assets SET mp4_url = COALESCE(mp4_url, ${video.mp4Url}),
+			hls_url = COALESCE(hls_url, ${video.hlsUrl}),
+			poster_url = COALESCE(poster_url, ${video.posterUrl})
+		WHERE id = ${assetId} AND status = 'ready'`;
 }
 
 export async function deleteVideo(id: string) {
-	await sql`UPDATE videos SET deleted_at = COALESCE(deleted_at, now()) WHERE id = ${id}`;
-	const assets = await sql<{ id: string; capId: string | null }>`
-		SELECT id, cap_id AS "capId" FROM assets WHERE video_id = ${id} AND status <> 'deleted'`;
-	for (const asset of assets) {
-		if (asset.capId) await deleteCapVideo(asset.capId);
-		await sql`
-			UPDATE assets SET status = 'deleted', hls_url = NULL, mp4_url = NULL, poster_url = NULL
-			WHERE id = ${asset.id}`;
-	}
+	await sql`
+		WITH video AS (
+			UPDATE videos SET deleted_at = COALESCE(deleted_at, now()) WHERE id = ${id}
+			RETURNING id
+		), gone AS (
+			UPDATE assets a SET status = 'deleted', hls_url = NULL, mp4_url = NULL, poster_url = NULL
+			FROM video WHERE a.video_id = video.id AND a.status <> 'deleted'
+			RETURNING a.id, a.cap_id
+		), forgotten AS (
+			DELETE FROM transcripts WHERE asset_id IN (SELECT id FROM gone)
+		)
+		INSERT INTO cap_deletions (cap_id)
+		SELECT cap_id FROM gone WHERE cap_id IS NOT NULL
+		ON CONFLICT DO NOTHING`;
+	after(() => runCapDeletions());
 }
 
 export async function renameVideo(id: string, title: string) {

@@ -44,7 +44,8 @@ export async function openRangeProxy(sourceUrl: string) {
 						}),
 					});
 				}
-				for await (const chunk of source.body) {
+				const body = source.body as unknown as AsyncIterable<Uint8Array>;
+				for await (const chunk of body) {
 					clearTimeout(timer);
 					position += chunk.byteLength;
 					failures = 0;
