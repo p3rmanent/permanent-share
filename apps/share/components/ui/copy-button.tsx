@@ -3,6 +3,25 @@
 import { useEffect, useState } from "react";
 import ui from "./ui.module.css";
 
+async function copy(text: string) {
+	try {
+		await navigator.clipboard.writeText(text);
+		return true;
+	} catch {
+		const field = document.createElement("textarea");
+		const focused = document.activeElement as HTMLElement | null;
+		field.value = text;
+		field.readOnly = true;
+		field.style.cssText = "position:fixed;opacity:0";
+		document.body.append(field);
+		field.select();
+		const copied = document.execCommand("copy");
+		field.remove();
+		focused?.focus();
+		return copied;
+	}
+}
+
 export function CopyButton({
 	text,
 	label,
@@ -27,10 +46,7 @@ export function CopyButton({
 				className={ui.button}
 				aria-label={describe}
 				onClick={() =>
-					navigator.clipboard.writeText(text).then(
-						() => setState("copied"),
-						() => setState("failed"),
-					)
+					copy(text).then((copied) => setState(copied ? "copied" : "failed"))
 				}
 			>
 				{state === "copied"

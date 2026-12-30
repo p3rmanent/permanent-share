@@ -11,9 +11,15 @@ export default function Welcome() {
 	const [pending, start] = useTransition();
 
 	useEffect(() => {
-		if (!window.location.hash) return;
-		token.current = window.location.hash.slice(1);
-		window.history.replaceState(null, "", window.location.pathname);
+		const take = () => {
+			if (!window.location.hash) return;
+			token.current = window.location.hash.slice(1);
+			window.history.replaceState(null, "", window.location.pathname);
+			setError(null);
+		};
+		take();
+		window.addEventListener("hashchange", take);
+		return () => window.removeEventListener("hashchange", take);
 	}, []);
 
 	return (
