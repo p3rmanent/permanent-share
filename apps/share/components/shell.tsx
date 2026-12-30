@@ -1,0 +1,39 @@
+import type { ReactNode } from "react";
+import { LogoMark } from "@/components/logo";
+import { brand } from "@/lib/brand";
+import styles from "./shell.module.css";
+
+export function Shell({ children }: { children: ReactNode }) {
+	return (
+		<div className={styles.shell}>
+			<header className={styles.header}>
+				<a href={brand.home} className={styles.brand}>
+					<LogoMark size={28} />
+					{brand.company.toUpperCase()}
+				</a>
+			</header>
+			{children}
+			<footer className={styles.footer}>
+				<a href={brand.source}>Source</a>
+			</footer>
+		</div>
+	);
+}
+
+export function Notice({
+	title,
+	children,
+	action,
+}: {
+	title: string;
+	children: ReactNode;
+	action?: ReactNode;
+}) {
+	return (
+		<main className={styles.notice}>
+			<h1>{title}</h1>
+			<p>{children}</p>
+			{action}
+		</main>
+	);
+}
