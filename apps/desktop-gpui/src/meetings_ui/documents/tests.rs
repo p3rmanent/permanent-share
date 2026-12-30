@@ -2662,7 +2662,7 @@ fn the_writing_line_names_the_connection_only_when_offline() {
     assert_eq!(writing_line(Some(true)), "Waiting for a connection…");
     assert_eq!(
         writing_line(Some(false)),
-        "Cap AI is having trouble. Trying again…"
+        "Permanent Share AI is having trouble. Trying again…"
     );
 }
 
@@ -2670,7 +2670,7 @@ fn the_writing_line_names_the_connection_only_when_offline() {
 fn an_answer_that_stops_partway_does_not_blame_the_connection() {
     use crate::meetings::NotesError;
     let text = super::pane::notes_error_text(&NotesError::Interrupted("cut".into()));
-    assert_eq!(text, "Cap AI stopped partway.");
+    assert_eq!(text, "Permanent Share AI stopped partway.");
     assert_ne!(
         text,
         super::pane::notes_error_text(&NotesError::Offline("cut".into()))

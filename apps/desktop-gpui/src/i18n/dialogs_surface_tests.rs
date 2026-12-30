@@ -1484,7 +1484,9 @@ fn update_and_quit_messages_format_like_the_code_they_replaced() {
         ),
         (
             tr::dialog::update::ready(&version),
-            format!("Cap {version} is ready. Restart Permanent Share to finish updating."),
+            format!(
+                "Permanent Share {version} is ready. Restart Permanent Share to finish updating."
+            ),
         ),
         (
             tr::dialog::update::failed(error),

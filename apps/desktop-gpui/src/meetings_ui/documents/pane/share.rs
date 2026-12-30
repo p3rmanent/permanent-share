@@ -740,7 +740,7 @@ mod tests {
         let text = |error| share_error_text(&error, false, false).to_string();
         assert_eq!(
             text(ShareError::NotSignedIn),
-            "Sign in to Cap to share this note."
+            "Sign in to Permanent Share to share this note."
         );
         assert_eq!(
             text(ShareError::RateLimited {
@@ -790,7 +790,7 @@ mod tests {
         );
         assert_eq!(
             text(ShareError::Offline),
-            "Cap can't be reached. Check your connection."
+            "Permanent Share can't be reached. Check your connection."
         );
         assert_eq!(text(ShareError::NothingToShare), "Nothing to share yet");
         assert_eq!(

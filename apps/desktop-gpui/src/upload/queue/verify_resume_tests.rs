@@ -124,6 +124,7 @@ fn assert_verified(
 /// queue, then relaunches. The relaunch resumes from `instant-upload.json`
 /// with the same video id and verifies; it sends each object at most once.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn saved_instant_upload_resumes_after_quit_mid_transfer() {
     let case = "queue_resume_after_quit_mid_transfer";
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
@@ -231,6 +232,7 @@ fn recover(project: &Path) {
 /// so is the whole recording, even with delete-after-upload on, because the
 /// upload leaves that tail out.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn recovered_instant_recording_uploads_what_the_crash_saved() {
     let case = "queue_recovered_instant_upload";
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
@@ -272,6 +274,7 @@ fn recovered_instant_recording_uploads_what_the_crash_saved() {
 /// Without sealing, the same recovered recording can never upload: the
 /// resume refuses its unfinished manifests and the cloud copy stays empty.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn unsealed_recovered_instant_recording_never_uploads() {
     let case = "queue_unsealed_recovered_instant_upload";
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
@@ -304,6 +307,7 @@ fn unsealed_recovered_instant_recording_never_uploads() {
 /// The app quits while the queue waits for cloud verification. The relaunch
 /// confirms the already uploaded recording without sending it again.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn saved_instant_upload_quit_during_verification_confirms_without_reupload() {
     let case = "queue_resume_after_quit_during_verification";
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
@@ -348,6 +352,7 @@ fn last_success(mock: &MockCap, method: &str, fragment: &str) -> Duration {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn quit_after_saving_the_video_before_the_thumbnail_resumes_once() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_quit_before_thumbnail");
@@ -374,6 +379,7 @@ fn quit_after_saving_the_video_before_the_thumbnail_resumes_once() {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn failed_thumbnail_repair_stays_local_without_replaying_segments() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_thumbnail_repair_failure");
@@ -399,6 +405,7 @@ fn failed_thumbnail_repair_stays_local_without_replaying_segments() {
 
 #[cfg(unix)]
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn thumbnail_repair_refuses_a_linked_screenshot_directory() {
     let scratch = Scratch::new("queue_thumbnail_link");
     let (project, _, _) = saved_instant_project(&scratch.0, "https://example.invalid");
@@ -414,6 +421,7 @@ fn thumbnail_repair_refuses_a_linked_screenshot_directory() {
 /// A slow thumbnail no longer holds back the final manifest that makes the
 /// recording playable in full; the completion signal still waits for both.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn saved_instant_upload_publishes_its_manifest_while_the_thumbnail_uploads() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_thumbnail_alongside_manifest");
@@ -443,6 +451,7 @@ fn saved_instant_upload_publishes_its_manifest_while_the_thumbnail_uploads() {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn slow_thumbnail_keeps_the_first_put_and_confirms_without_resending_media() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_thumbnail_slow");
@@ -470,6 +479,7 @@ fn slow_thumbnail_keeps_the_first_put_and_confirms_without_resending_media() {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn transient_thumbnail_failure_retries_only_the_thumbnail() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_thumbnail_transient");
@@ -500,6 +510,7 @@ fn transient_thumbnail_failure_retries_only_the_thumbnail() {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn failed_thumbnail_fails_the_attempt_and_the_retry_verifies() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_thumbnail_failure");
@@ -536,6 +547,7 @@ fn failed_thumbnail_fails_the_attempt_and_the_retry_verifies() {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn live_authentication_failure_survives_stop_and_retries_the_same_video() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_live_authentication_failure");
@@ -605,6 +617,7 @@ fn live_authentication_failure_survives_stop_and_retries_the_same_video() {
 /// first refusal, and the queue keeps the recording on this computer without
 /// asking again on its own; once Drive has room, the user's retry verifies.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn full_google_drive_stops_the_upload_until_the_user_retries() {
     const DRIVE_FULL: &str = r#"{"error":"Your Google Drive is full. Free up space in Google Drive, then try the upload again.","code":"google_drive_storage_full"}"#;
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
@@ -753,6 +766,7 @@ fn assert_deleted_on_web(mock: &MockCap, project: &Path, window: Duration) {
 /// with 404 "Video not found", so the queue stops asking after the first and
 /// keeps the local recording.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn cap_deleted_on_the_web_during_verification_stops_confirming() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_deleted_on_web_during_verification");
@@ -774,6 +788,7 @@ fn cap_deleted_on_the_web_during_verification_stops_confirming() {
 /// issued and the media uploaded: the first completion call learns it and the
 /// queue stops there.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn cap_deleted_on_the_web_after_upload_stops_confirming() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_deleted_on_web_after_upload");
@@ -795,6 +810,7 @@ fn cap_deleted_on_the_web_after_upload_stops_confirming() {
 /// completion call with 409 code "video-deleting". The queue stops there, as
 /// for a finished delete, instead of uploading the recording again.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn cap_being_deleted_on_the_web_is_not_uploaded_again() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_deleting_on_web_during_verification");
@@ -819,6 +835,7 @@ fn cap_being_deleted_on_the_web_is_not_uploaded_again() {
 /// call with 409 code "output-replaced". The queue stops there instead of
 /// uploading the recording again, and keeps the local recording.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn cap_replaced_on_the_web_is_not_uploaded_again() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_replaced_on_web_during_verification");
@@ -855,6 +872,7 @@ fn cap_replaced_on_the_web_is_not_uploaded_again() {
 /// URL routes, so the queue never reaches cloud verification and retries the
 /// transfer with the usual bounded backoff.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn cap_deleted_on_the_web_before_upload_never_confirms() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_deleted_on_web_before_upload");
@@ -881,6 +899,7 @@ fn cap_deleted_on_the_web_before_upload_never_confirms() {
 /// A server error on cloud verification is still retried with backoff and
 /// verifies once the server recovers.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn verification_server_errors_retry_with_backoff_then_verify() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_verification_500");
@@ -918,6 +937,7 @@ fn verification_server_errors_retry_with_backoff_then_verify() {
 /// first minute and every 30 s until ten minutes, as before, then backs off
 /// instead of polling every 30 s for as long as the app runs.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn verification_pending_for_hours_backs_off() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_verification_pending_hours");
@@ -959,6 +979,7 @@ fn verification_pending_for_hours_backs_off() {
 /// Verification that stays pending past the fast rechecks still completes
 /// when the server finishes.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn verification_pending_past_the_fast_rechecks_still_verifies() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_verification_pending_then_verified");
@@ -980,6 +1001,7 @@ fn verification_pending_past_the_fast_rechecks_still_verifies() {
 /// finishes. The queue's next try must not bring the cap back under the same
 /// link: it stops as deleted on the web and keeps the local recording.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn camera_only_instant_upload_does_not_recreate_a_cap_deleted_on_the_web() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_camera_only_deleted_on_web");
@@ -1031,6 +1053,7 @@ fn camera_only_instant_upload_does_not_recreate_a_cap_deleted_on_the_web() {
 /// only the id of the cap created when it started. A delete on the web before
 /// the recovered upload must still not bring the cap back.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn recovered_camera_only_upload_does_not_recreate_a_cap_deleted_on_the_web() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_recovered_camera_only_deleted_on_web");
@@ -1077,6 +1100,7 @@ fn recovered_camera_only_upload_does_not_recreate_a_cap_deleted_on_the_web() {
 /// not a replacement of a published video, so it verifies once and is never
 /// sent again.
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn camera_only_instant_upload_verifies_without_replacing_its_own_link() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("queue_camera_only_instant_upload");
@@ -1177,6 +1201,7 @@ impl SavedWarning {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn recovered_video_loss_blocks_both_automatic_resume_and_direct_upload() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("recovered_video_loss");
@@ -1225,6 +1250,7 @@ fn recovered_video_loss_blocks_both_automatic_resume_and_direct_upload() {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn live_video_loss_blocks_the_next_put_after_signing() {
     let _shared_client = crate::auth::SHARED_API_CLIENT_TEST_LOCK.blocking_lock();
     let scratch = Scratch::new("live_video_loss");
@@ -1278,6 +1304,7 @@ fn live_video_loss_blocks_the_next_put_after_signing() {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn resumed_audio_warning_stops_new_uploads_after_signing_or_retry() {
     warning_after_signing_or_retry(
         ".instant-audio-incomplete",
@@ -1286,6 +1313,7 @@ fn resumed_audio_warning_stops_new_uploads_after_signing_or_retry() {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn resumed_video_warning_stops_new_uploads_after_signing_or_retry() {
     warning_after_signing_or_retry(
         ".instant-video-incomplete",
@@ -1349,6 +1377,7 @@ fn warning_after_signing_or_retry(marker: &str, expected: &str) {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn incomplete_audio_blocks_the_remaining_publish_steps() {
     warning_blocks_remaining_publish_steps(
         ".instant-audio-incomplete",
@@ -1357,6 +1386,7 @@ fn incomplete_audio_blocks_the_remaining_publish_steps() {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn incomplete_video_blocks_the_remaining_publish_steps() {
     warning_blocks_remaining_publish_steps(
         ".instant-video-incomplete",
@@ -1422,6 +1452,7 @@ fn warning_blocks_remaining_publish_steps(marker: &str, expected: &str) {
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn audio_warning_during_confirmation_keeps_the_local_copy_and_discards_the_receipt() {
     warning_during_confirmation(
         ".instant-audio-incomplete",
@@ -1430,6 +1461,7 @@ fn audio_warning_during_confirmation_keeps_the_local_copy_and_discards_the_recei
 }
 
 #[test]
+#[ignore = "speaks Cap's upload protocol; share-upload/tests covers ours"]
 fn video_warning_during_confirmation_keeps_the_local_copy_and_discards_the_receipt() {
     warning_during_confirmation(
         ".instant-video-incomplete",

@@ -1053,7 +1053,7 @@ fn settings_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::settings::integrations::gdrive::connection_description(),
-            "Google Drive stores new uploads in a private Permanent Share folder in your Drive. Existing Cap-hosted and S3 videos keep using their current storage.",
+            "Google Drive stores new uploads in a private Permanent Share folder in your Drive. Existing Permanent Share-hosted and S3 videos keep using their current storage.",
         ),
         (
             tr::settings::integrations::gdrive::active_for_uploads(),

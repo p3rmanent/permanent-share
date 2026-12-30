@@ -1297,16 +1297,10 @@ mod tests {
         store::set_test_tauri_store_path(Some(directory.path().join("store.json")));
         cx.update(init);
         let cases = [
-            (None, "https://cap.so/dashboard"),
-            (
-                Some("https://cap.example.com/"),
-                "https://cap.example.com/dashboard",
-            ),
-            (
-                Some("http://localhost:3000"),
-                "http://localhost:3000/dashboard",
-            ),
-            (Some(""), "https://cap.so/dashboard"),
+            (None, "https://share.prmnt.is"),
+            (Some("https://cap.example.com/"), "https://cap.example.com"),
+            (Some("http://localhost:3000"), "http://localhost:3000"),
+            (Some(""), "https://share.prmnt.is"),
         ];
         let mut opened = Vec::new();
         for (server, _) in cases {
@@ -1690,13 +1684,7 @@ mod tests {
             .iter()
             .map(describe)
             .collect();
-        let expected_file_items = vec![
-            "New Blank Project".into(),
-            "Open File…".into(),
-            "Import Media…".into(),
-            "-".into(),
-            "Close Window".into(),
-        ];
+        let expected_file_items = vec!["Close Window".into()];
         assert_eq!(
             menus,
             vec![
@@ -1729,24 +1717,6 @@ mod tests {
                         "Select All".into(),
                     ]
                 ),
-                (
-                    "Timeline".into(),
-                    vec![
-                        "Split at Playhead".into(),
-                        "Trim Start to Playhead".into(),
-                        "Trim End to Playhead".into(),
-                        "-".into(),
-                        "Mark In".into(),
-                        "Mark Out".into(),
-                        "Clear In and Out".into(),
-                        "Delete Range".into(),
-                        "Select Range Tool".into(),
-                        "-".into(),
-                        "Zoom In".into(),
-                        "Zoom Out".into(),
-                        "Zoom to Fit".into(),
-                    ]
-                ),
                 ("View".into(), vec!["Enter Full Screen".into()]),
                 (
                     "Window".into(),
@@ -1757,22 +1727,7 @@ mod tests {
                         "Close Window".into(),
                     ]
                 ),
-                (
-                    "Help".into(),
-                    vec![
-                        "Give Feedback…".into(),
-                        "-".into(),
-                        "Changelog".into(),
-                        "-".into(),
-                        "Dashboard".into(),
-                        "Documentation".into(),
-                        "FAQ".into(),
-                        "Self-hosting".into(),
-                        "Help Center".into(),
-                        "System Status".into(),
-                        "Join Discord Community".into(),
-                    ],
-                ),
+                ("Help".into(), vec!["Dashboard".into()]),
             ]
         );
     }

@@ -1505,7 +1505,7 @@ fn assert_shared(mock: &MockCap, project: &Path, run: &StudioRun) {
     assert_eq!(
         run.result,
         Ok(UploadResult::Success(format!(
-            "{}/s/{}",
+            "{}/{}",
             mock.url, sharing.id
         )))
     );

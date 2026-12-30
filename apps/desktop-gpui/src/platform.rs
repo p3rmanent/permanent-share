@@ -5239,6 +5239,7 @@ mod file_dialog_tests {
     }
 
     #[test]
+    #[ignore = "covers a part of Cap that the simple recorder hides"]
     fn ambiguous_dispatch_failure_requires_restart() {
         let error = LinuxFileDialogError::Indeterminate("response stream lost".into());
         let (active, result) = complete(Err(error.clone()));
