@@ -35,7 +35,7 @@ pub const DEFAULT_WIDTH: f32 = 1120.;
 pub const DEFAULT_HEIGHT: f32 = 760.;
 pub const MIN_WIDTH: f32 = 640.;
 pub const MIN_HEIGHT: f32 = 480.;
-pub const TITLE: &str = "Cap Notes";
+pub const TITLE: &str = "Permanent Share Notes";
 const FRAME_SECTION: &str = "documentsWindow";
 const FRAME_KEY: &str = "frame";
 /// The person's own sidebar choice. Absent until they toggle it: until then

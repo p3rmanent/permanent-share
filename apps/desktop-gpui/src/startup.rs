@@ -32,7 +32,7 @@ pub fn begin(log_guard: Option<WorkerGuard>) {
         executable = %std::env::current_exe()
             .map(|path| path.display().to_string())
             .unwrap_or_default(),
-        "Cap starting"
+        "Permanent Share starting"
     );
 }
 
@@ -75,7 +75,7 @@ pub fn report_panic(message: &str, location: &str) {
 /// Shows why Cap could not start, then exits.
 pub fn fail(error: impl std::fmt::Display) -> ! {
     let error = error.to_string();
-    tracing::error!(%error, "Cap could not start");
+    tracing::error!(%error, "Permanent Share could not start");
     crate::crash_capture::record_startup_failure(&error);
     show_failure(&error);
     exit(1);

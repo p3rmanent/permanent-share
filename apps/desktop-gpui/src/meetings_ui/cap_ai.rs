@@ -431,7 +431,7 @@ mod tests {
         assert!(!line.chars().any(|c| c.is_ascii_digit()), "{line}");
         assert_eq!(
             line,
-            "Sign in and Cap AI writes up your first meetings free."
+            "Sign in and Permanent Share AI writes up your first meetings free."
         );
         assert_eq!(action.map(|(_, sign_in)| sign_in), Some(true));
     }

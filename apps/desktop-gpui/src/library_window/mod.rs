@@ -54,7 +54,7 @@ use crate::{
 };
 use cap_meetings::apps::AppInfo;
 
-pub const TITLE: &str = "Cap Library";
+pub const TITLE: &str = "Permanent Share Library";
 const WINDOWS_CAPTION_HEIGHT: f32 = 32.;
 
 fn caption_height(window: &Window) -> f32 {
@@ -473,11 +473,11 @@ pub struct LibraryWindow {
     _subscriptions: Vec<Subscription>,
 }
 
-/// Whether the Library buttons open this window. Always, except under
-/// `CAP_GPUI_LIBRARY_PANEL=1`, which keeps the main window's older panel for
-/// side-by-side measurements.
+/// Whether the Library buttons open this window. Only under
+/// `CAP_GPUI_LIBRARY_WINDOW=1`: Permanent Share lists its recordings in the main
+/// window.
 pub fn enabled() -> bool {
-    std::env::var_os("CAP_GPUI_LIBRARY_PANEL").is_none()
+    std::env::var_os("CAP_GPUI_LIBRARY_WINDOW").is_some()
 }
 
 pub fn is_open(cx: &App) -> bool {

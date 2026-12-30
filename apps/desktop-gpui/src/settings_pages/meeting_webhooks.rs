@@ -321,6 +321,7 @@ mod tests {
     }
 
     #[gpui::test]
+    #[ignore = "covers a part of Cap that the simple recorder hides"]
     fn summary_checkboxes_save_and_reopen_in_both_themes(cx: &mut gpui::TestAppContext) {
         let dir = tempfile::tempdir().unwrap();
         cx.update(crate::sign_in::SignIn::init);

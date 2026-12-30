@@ -28,10 +28,10 @@ const readJson = (relative) =>
 
 const gpuiConfig = readJson("../apps/desktop-gpui/tauri.conf.json");
 
-// Every Cap install since 0.6.0 checks for updates at this endpoint and only
+// Every Permanent Share install checks for updates at this endpoint and only
 // accepts packages signed for this key, so neither can change.
 const shippedUpdaterPubkey =
-	"dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUyOTAzOTdFNzJFQkRFOTMKUldTVDN1dHlmam1RNHFXb1VYTXlrQk1iMFFkcjN0YitqZlA5WnZNY0ZtQ1dvM1dxK211M3VIYUQK";
+	"dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE1NzRFRDg0MEU4Q0JGRjkKUldUNXY0d09oTzEwcGRkeEh3azJOeklwNEpOTlcxYzlQQ0YyRDNVQjUrVFpkb0JKTWhUMktpYWYK";
 
 test("targets map to their packaging platform and main binary", () => {
 	assert.equal(targetPlatform("aarch64-apple-darwin"), "darwin");
@@ -50,12 +50,12 @@ test("targets map to their packaging platform and main binary", () => {
 });
 
 test("the GPUI app keeps the identity every existing install updates into", () => {
-	assert.equal(gpuiConfig.productName, "Cap");
+	assert.equal(gpuiConfig.productName, "Permanent Share");
 	assert.equal(gpuiConfig.mainBinaryName, "Cap");
 	assert.equal(gpuiConfig.identifier, "is.prmnt.share");
 	assert.equal(gpuiConfig.plugins.updater.pubkey, shippedUpdaterPubkey);
 	assert.deepEqual(gpuiConfig.plugins.updater.endpoints, [
-		"https://cdn.crabnebula.app/update/cap/cap/{{target}}/{{current_version}}",
+		"https://share.prmnt.is/api/desktop-update/{{target}}/{{current_version}}",
 	]);
 	const installer = readFileSync(
 		new URL("../apps/desktop-gpui/src/installer.rs", import.meta.url),

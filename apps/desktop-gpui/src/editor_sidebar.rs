@@ -555,7 +555,7 @@ fn wallpaper_dir_from(
         .map(|directory| directory.join("assets/backgrounds"))
         .collect::<Vec<_>>();
     candidates.push(PathBuf::from(
-        "/Applications/Cap.app/Contents/Resources/assets/backgrounds",
+        "/Applications/Permanent Share.app/Contents/Resources/assets/backgrounds",
     ));
     candidates.push(manifest.join("assets/backgrounds"));
     candidates.into_iter().find(|path| path.is_dir())
@@ -4979,12 +4979,15 @@ mod tests {
         assert_eq!(source_tab_for(&legacy), SourceTab::Desktop);
 
         let bundled = BackgroundSource::Wallpaper {
-            path: Some("/Applications/Cap.app/.../assets/backgrounds/macOS/tahoe-dark.jpg".into()),
+            path: Some(
+                "/Applications/Permanent Share.app/.../assets/backgrounds/macOS/tahoe-dark.jpg"
+                    .into(),
+            ),
         };
         assert_eq!(source_tab_for(&bundled), SourceTab::Wallpaper);
         assert_eq!(
             wallpaper_id_for_path(
-                "/Applications/Cap.app/.../assets/backgrounds/macOS/tahoe-dark.jpg"
+                "/Applications/Permanent Share.app/.../assets/backgrounds/macOS/tahoe-dark.jpg"
             ),
             Some("macOS/tahoe-dark")
         );

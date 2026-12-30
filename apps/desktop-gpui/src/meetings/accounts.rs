@@ -1449,7 +1449,7 @@ mod tests {
         let (port, _cancel, handle) = serve("expected-state");
         let response = get(port, "/?code=abc123&state=expected-state");
         assert!(response.starts_with("HTTP/1.1 200 OK"));
-        assert!(response.contains("Return to Cap"));
+        assert!(response.contains("Return to Permanent Share"));
         assert!(!response.contains("abc123"));
         let (head, body) = response.split_once("\r\n\r\n").unwrap();
         assert!(head.contains("Content-Type: text/html; charset=utf-8"));

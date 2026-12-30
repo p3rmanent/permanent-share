@@ -80,6 +80,10 @@ impl UploadState {
             .map_err(|error| error.to_string())
     }
 
+    pub(super) fn requested_audio(&self) -> Option<bool> {
+        self.requested_audio
+    }
+
     pub(super) fn attempt_count(&self) -> u32 {
         self.attempt_count
     }
@@ -191,6 +195,12 @@ impl UploadState {
         } else {
             error
         };
+        if super::share::is_waiting(&error) {
+            self.phase = UploadPhase::Retrying;
+            self.next_retry_at = Some(now.saturating_add(RECONCILE_INTERVAL.as_secs() as i64));
+            self.last_error = Some(error);
+            return;
+        }
         let auth = error.to_ascii_lowercase();
         let needs_authentication = auth.contains("authenticat")
             || auth.contains("sign in")
@@ -508,7 +518,7 @@ fn pending_video(meta: &RecordingMeta) -> Option<VideoUploadInfo> {
                 .as_ref()
                 .filter(|share| share.id == *video_id)
                 .map(|share| share.link.clone())
-                .unwrap_or_else(|| format!("{}/s/{video_id}", auth::server_url())),
+                .unwrap_or_else(|| format!("{}/{video_id}", auth::server_url())),
             config: S3UploadMeta {
                 id: video_id.clone(),
             },
@@ -548,7 +558,7 @@ fn validate_local(project: &Path, state: &UploadState) -> Result<VideoUploadInfo
     local_output(project)?;
     Ok(video)
 }
-enum Confirmation {
+pub(super) enum Confirmation {
     Pending,
     Verified(VerifiedUploadReceipt),
     ReuploadRequired,
@@ -614,46 +624,24 @@ impl UploadBackend for LiveBackend {
                     &serde_json::to_vec(&manifest).map_err(|error| error.to_string())?,
                     required_audio,
                 );
-                let recorded_length = recorded_length_json(&manifest).map(|bytes| {
-                    publish_recorded_length(upload.video.id.clone(), bytes, upload.cancel.clone())
-                });
-                let finish = upload.finish_with_screenshot(project, manifest);
-                match recorded_length {
-                    Some(recorded_length) => alongside(finish, recorded_length).await?,
-                    None => finish.await?,
-                }
+                upload.finish_with_manifest(manifest).await?;
                 Ok(verification)
             }
             UploadKind::Mp4 => {
                 let output = local_output(project)?;
                 let file_size = regular_file(&output)?.len();
                 let metadata = build_video_meta(&output)?;
-                let (result, object_identity) = upload_exported_video_inner(
-                    project.to_path_buf(),
-                    None,
-                    |_| {},
-                    upload.cancel.clone(),
-                    true,
-                    // Instant recordings save their share link up front, but this upload is the
-                    // recording itself. Sent as a replacement, the server retires the recording's
-                    // processing job and every confirmation asks for another upload.
-                    false,
-                    Some(upload.video.id.clone()),
-                )
-                .await?;
-                match result {
-                    UploadResult::Success(_) => {}
-                    UploadResult::NotAuthenticated => {
-                        return Err("Sign in again to upload this recording".into());
-                    }
-                    UploadResult::UpgradeRequired => {
-                        return Err("Instant recording requires an upgraded plan".into());
-                    }
-                }
+                super::share::send_file(project, &upload.video.id, output.clone(), &upload.cancel)
+                    .await?;
                 if regular_file(&output)?.len() != file_size {
                     return Err("The local recording changed during upload".into());
                 }
-                UploadVerification::mp4(file_size, metadata.duration_in_secs, required_audio, object_identity.ok_or("Server did not return the uploaded object identity; local recording retained for retry")?)
+                UploadVerification::mp4(
+                    file_size,
+                    metadata.duration_in_secs,
+                    required_audio,
+                    format!("\"{}\"", upload.video.id),
+                )
             }
         }
     }
@@ -663,37 +651,7 @@ impl UploadBackend for LiveBackend {
         video_id: &str,
         verification: &UploadVerification,
     ) -> Result<Confirmation, String> {
-        let response = auth::authed_request(
-            reqwest::Method::POST,
-            "/api/upload/recording-complete",
-            Some(json!({"videoId": video_id, "verification": verification})),
-        )
-        .await
-        .map_err(|error| error.to_string())?;
-        let status = response.status();
-        let response: Value = response.json().await.map_err(|error| error.to_string())?;
-        if status == StatusCode::CONFLICT
-            && response.get("status").and_then(Value::as_str) == Some("reupload-required")
-        {
-            match response.get("code").and_then(Value::as_str) {
-                Some("video-deleting") => return Ok(Confirmation::DeletedOnWeb),
-                Some("output-replaced") => return Ok(Confirmation::ReplacedOnWeb),
-                _ => {}
-            }
-            return Ok(Confirmation::ReuploadRequired);
-        }
-        if status == StatusCode::NOT_FOUND
-            && response.get("error").and_then(Value::as_str) == Some("Video not found")
-        {
-            return Ok(Confirmation::DeletedOnWeb);
-        }
-        if !status.is_success() {
-            return Err(format!("Recording verification failed: {status}"));
-        }
-        Ok(match verification.verified_receipt(video_id, &response)? {
-            Some(receipt) => Confirmation::Verified(receipt),
-            None => Confirmation::Pending,
-        })
+        super::share::confirm(video_id, verification).await
     }
 
     fn verify_local(
@@ -951,7 +909,7 @@ impl<B: UploadBackend> Manager<B> {
                 tracing::info!(path = %project.display(), %error, "Instant upload paused");
             }
             Err(error) => {
-                if error != RECORDING_REPLACED_ON_WEB {
+                if error != RECORDING_REPLACED_ON_WEB && !super::share::is_waiting(&error) {
                     self.backend.notify_failure();
                 }
                 if let Err(save_error) = state

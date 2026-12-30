@@ -1993,7 +1993,8 @@ impl SettingsWindow {
             actions
                 .iter()
                 .filter(|action| {
-                    !searching || shortcut_label(action).to_lowercase().contains(query)
+                    crate::simple::shortcut(action)
+                        && (!searching || shortcut_label(action).to_lowercase().contains(query))
                 })
                 .map(|action| {
                     self.render_shortcut_row(action, mode, unavailable.contains(action), cx)
@@ -2001,78 +2002,13 @@ impl SettingsWindow {
                 .collect::<Vec<_>>()
         };
 
-        use crate::screenshot_entry::{
-            SETTINGS_AFTER_RECORDING, SETTINGS_GENERAL, SETTINGS_SCREENSHOTS,
-        };
-        let general = rows_for(&shot_card_keys(SETTINGS_GENERAL.cards[0]), cx);
-        #[cfg(target_os = "linux")]
-        let general = {
-            // It covers every shortcut the desktop takes, so it leads the page.
-            let mut general = general;
-            if !searching && let Some(state) = crate::wayland_shortcuts::state(cx) {
-                general.insert(0, self.render_wayland_shortcuts_notice(state, cx));
-            }
-            general
-        };
-        let mut screenshots = Vec::new();
-        if !searching
-            && crate::screenshot_shortcuts::any_binding_owned_by_macos(&self.pages.hotkeys)
-        {
-            screenshots.push(self.render_macos_shortcuts_notice(cx));
-        }
-        screenshots.extend(rows_for(&shot_card_keys(SETTINGS_SCREENSHOTS[0]), cx));
-        let screenshot_combos = rows_for(&shot_card_keys(SETTINGS_SCREENSHOTS[1]), cx);
-        let later: Vec<(&'static str, &'static str, Vec<gpui::AnyElement>)> =
-            SETTINGS_AFTER_RECORDING
-                .iter()
-                .map(|group| {
-                    (
-                        (group.title)(),
-                        group.id,
-                        rows_for(&shot_card_keys(group.cards[0]), cx),
-                    )
-                })
-                .collect();
         if searching {
-            let mut rows = general;
-            rows.extend(screenshots);
-            rows.extend(screenshot_combos);
-            rows.extend(rows_for(&RECORDING_SHORTCUTS, cx));
-            rows.extend(later.into_iter().flat_map(|(_, _, rows)| rows));
+            let mut rows = rows_for(&RECORDING_SHORTCUTS, cx);
             rows.extend(rows_for(WHILE_RECORDING_SHORTCUTS, cx));
-            if crate::meetings_ui::live::settings(cx).is_some_and(|settings| settings.enabled) {
-                rows.extend(rows_for(&MEETING_SHORTCUTS, cx));
-            }
             return self.render_shortcut_search_results(rows, cx);
         }
-        // What happens after a screenshot is set in one place, General ›
-        // After capture; this row leads there.
-        let screenshot_outcome = vec![self.render_after_capture_link(cx)];
 
         let mut recording = rows_for(&RECORDING_SHORTCUTS, cx);
-        recording.push(
-            self.render_outcome_panel(
-                "outcome-studio",
-                tr::settings::shortcuts::after_studio::title(),
-                tr::settings::shortcuts::after_studio::hint(),
-                &STUDIO_OUTCOMES
-                    .iter()
-                    .map(|(value, option)| {
-                        (
-                            *option,
-                            *value == self.settings.post_studio_recording_behaviour,
-                        )
-                    })
-                    .collect::<Vec<_>>(),
-                |this, index, cx| {
-                    if let Some((value, _)) = STUDIO_OUTCOMES.get(index) {
-                        this.settings.post_studio_recording_behaviour = *value;
-                        this.write_enum("postStudioRecordingBehaviour", *value, cx);
-                    }
-                },
-                cx,
-            ),
-        );
         recording.push(
             self.render_outcome_panel(
                 "outcome-instant",
@@ -2121,30 +2057,6 @@ impl SettingsWindow {
             ),
         ];
 
-        let editor_close = vec![
-            self.render_outcome_panel(
-                "outcome-editor-close",
-                tr::settings::shortcuts::on_editor_close::title(),
-                tr::settings::shortcuts::on_editor_close::hint(),
-                &EDITOR_CLOSE_OUTCOMES
-                    .iter()
-                    .map(|(keep_hidden, option)| {
-                        (
-                            *option,
-                            *keep_hidden == self.settings.keep_main_hidden_after_editor,
-                        )
-                    })
-                    .collect::<Vec<_>>(),
-                |this, index, cx| {
-                    if let Some((keep_hidden, _)) = EDITOR_CLOSE_OUTCOMES.get(index) {
-                        this.settings.keep_main_hidden_after_editor = *keep_hidden;
-                        this.write_bool("keepMainHiddenAfterEditor", *keep_hidden, cx);
-                    }
-                },
-                cx,
-            ),
-        ];
-
         let while_recording = rows_for(WHILE_RECORDING_SHORTCUTS, cx);
 
         let listening_any = self.pages.listening.is_some();
@@ -2163,27 +2075,6 @@ impl SettingsWindow {
         let mut sections = vec![
             self.render_shortcut_search(),
             self.section(
-                (SETTINGS_GENERAL.title)(),
-                None,
-                None,
-                vec![card("shortcuts-general", general, cx)],
-            )
-            .into_any_element(),
-            div()
-                .id("shortcuts-screenshots-section")
-                .anchor_scroll(Some(self.screenshot_shortcuts_anchor.clone()))
-                .child(self.section(
-                    tr::settings::shortcuts::screenshots_title(),
-                    Some(tr::settings::shortcuts::screenshots_description()),
-                    None,
-                    vec![
-                        card("shortcuts-screenshots", screenshots, cx),
-                        card("shortcuts-screenshot-combos", screenshot_combos, cx),
-                        card("shortcuts-screenshot-outcome", screenshot_outcome, cx),
-                    ],
-                ))
-                .into_any_element(),
-            self.section(
                 tr::settings::shortcuts::recording_title(),
                 Some(tr::settings::shortcuts::recording_description()),
                 None,
@@ -2191,16 +2082,6 @@ impl SettingsWindow {
             )
             .into_any_element(),
         ];
-        // Each group carries its own card id, so none can be left out.
-        for (title, id, rows) in later {
-            sections.push(
-                self.section(title, None, None, vec![card(id, rows, cx)])
-                    .into_any_element(),
-            );
-            if id == crate::screenshot_entry::TOOL_KEYS_AFTER {
-                sections.push(self.render_tool_keys_section(cx));
-            }
-        }
         sections.push(
             self.section(
                 tr::settings::shortcuts::cancelling_title(),
@@ -2212,41 +2093,10 @@ impl SettingsWindow {
         );
         sections.push(
             self.section(
-                tr::settings::shortcuts::closing_editor_title(),
-                Some(tr::settings::shortcuts::closing_editor_description()),
-                None,
-                vec![card("shortcuts-editor-close", editor_close, cx)],
-            )
-            .into_any_element(),
-        );
-        sections.push(
-            self.section(
                 tr::settings::shortcuts::while_recording_title(),
                 None,
                 None,
                 vec![card("shortcuts-while-recording", while_recording, cx)],
-            )
-            .into_any_element(),
-        );
-        if crate::meetings_ui::live::settings(cx).is_some_and(|settings| settings.enabled) {
-            let meeting = rows_for(&MEETING_SHORTCUTS, cx);
-            sections.push(
-                self.section(
-                    tr::meeting::shortcuts::title(),
-                    None,
-                    None,
-                    vec![card("shortcuts-meetings", meeting, cx)],
-                )
-                .into_any_element(),
-            );
-        }
-        let options = vec![self.render_shortcut_options(cx)];
-        sections.push(
-            self.section(
-                tr::shot_entry::shortcuts::options_title(),
-                None,
-                None,
-                vec![card("shortcuts-options", options, cx)],
             )
             .into_any_element(),
         );
@@ -3564,7 +3414,7 @@ impl SettingsWindow {
 /// Written into the diagnostic report, which stays English; the page shows
 /// `settings.feedback.diagnostic.no_cli_sync` in its place.
 const NO_SELFTEST_BINARY: &str =
-    "The Cap command-line tool was not found next to this build, so the sync test could not run.";
+    "The Permanent Share command-line tool was not found next to this build, so the sync test could not run.";
 
 impl SettingsWindow {
     #[cfg(target_os = "linux")]
@@ -4782,14 +4632,14 @@ impl SettingsWindow {
         let pro = auth.is_upgraded();
         let license = store::commercial_license();
         let (name, description) = if pro {
-            ("Cap Pro", tr::settings::license::pro_description())
+            ("Permanent Share Pro", tr::settings::license::pro_description())
         } else if license.is_some() {
             (
                 tr::settings::license::desktop_name(),
                 tr::settings::license::desktop_description(),
             )
         } else {
-            ("Cap Free", tr::settings::license::free_description())
+            ("Permanent Share Free", tr::settings::license::free_description())
         };
         let mut content = vec![
             self.section(
@@ -6765,7 +6615,7 @@ fn default_action(kind: ActionType) -> Action {
         },
         ActionType::RecognizeTextToClipboard => Action::RecognizeTextToClipboard,
         ActionType::Notify => Action::Notify {
-            title_template: "Cap".to_string(),
+            title_template: "Permanent Share".to_string(),
             body_template: String::new(),
         },
         ActionType::OpenEditor => Action::OpenEditor,
@@ -7088,7 +6938,7 @@ const TEMPLATES: [Template; 8] = [
                 tr::settings::automations::template::notify_upload::name(),
                 Trigger::UploadCompleted,
                 vec![Action::Notify {
-                    title_template: "Cap".to_string(),
+                    title_template: "Permanent Share".to_string(),
                     body_template: tr::settings::automations::template::notify_upload::body()
                         .to_string(),
                 }],
@@ -9562,12 +9412,12 @@ mod tests {
                 format!("record your selected screen or window in Instant mode{instant_stop}")
             }
             "startRecording" => {
-                "start a recording or screenshot in the mode selected in Cap".into()
+                "start a recording or screenshot in the mode selected in Permanent Share".into()
             }
             "openRecordingPickerArea" => format!("select an area, then {picker}"),
             "openRecordingPickerWindow" => format!("choose a window, then {picker}"),
             "openRecordingPickerDisplay" => format!("choose a display, then {picker}"),
-            "openRecordingPicker" => "open Cap so you can choose what to record".into(),
+            "openRecordingPicker" => "open Permanent Share so you can choose what to record".into(),
             "cycleRecordingMode" => "switch between Studio, Instant and Screenshot mode".into(),
             "stopRecording" => "stop the current recording".into(),
             "togglePauseRecording" => "pause the current recording, or resume it".into(),
@@ -9667,7 +9517,7 @@ mod tests {
         for mode in [Mode::Studio, Mode::Instant, Mode::Screenshot] {
             assert_eq!(
                 sentence("startRecording", &settings, mode),
-                "Start a recording or screenshot in the mode selected in Cap."
+                "Start a recording or screenshot in the mode selected in Permanent Share."
             );
             assert_ne!(
                 sentence("startRecording", &settings, mode),

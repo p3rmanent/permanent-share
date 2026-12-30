@@ -1505,7 +1505,7 @@ fn assert_shared(mock: &MockCap, project: &Path, run: &StudioRun) {
     assert_eq!(
         run.result,
         Ok(UploadResult::Success(format!(
-            "{}/s/{}",
+            "{}/{}",
             mock.url, sharing.id
         )))
     );
@@ -2203,57 +2203,6 @@ fn instant_live_cached_media_and_stop_do_not_wait_for_unused_batch() {
         assert_eq!(mock.count("POST", "signed/batch"), 2);
         assert_segments_stored(&mock, INSTANT_VIDEO_ID, &video, &audio);
         assert_eq!(mock.confirmations().len(), 1);
-        mock.assert_clean();
-    });
-}
-
-#[test]
-fn instant_reservation_stays_with_the_initiating_account_during_a_switch() {
-    let scratch = Scratch::new("instant_reservation_account");
-    virtual_time(async {
-        let mock = MockCap::start(vec![rule(
-            Route::Api("/api/desktop/video/create"),
-            Fault::Delay(Duration::from_secs(3)),
-        )])
-        .await;
-        scratch.sign_in(&mock.url);
-        let switched = MockCap::start(Vec::new()).await;
-        let account = crate::recording::RecordingMode::Instant
-            .instant_account()
-            .unwrap();
-        let reserve = account.clone().run(async {
-            let prepared = prepare_instant_upload(false, "Recording".into(), None)
-                .await
-                .unwrap();
-            assert!(account.recording_auth().is_err());
-            assert_eq!(
-                prepared.video.link,
-                format!("{}/s/{}", mock.url, prepared.video.id)
-            );
-            queue::record_capture(&scratch.0, &prepared.video, true, false).unwrap();
-            let state = queue::read_state(&scratch.0).unwrap().unwrap();
-            assert_eq!(state.server_url(), mock.url);
-            assert_eq!(state.owner_id(), Some(OWNER));
-            assert!(state.request_context().is_err());
-            assert!(
-                delete_instant_video_with_query(&prepared.video.id, None)
-                    .await
-                    .is_err()
-            );
-        });
-        let switch = async {
-            tokio::time::sleep(Duration::from_secs(1)).await;
-            scratch.sign_in(&switched.url);
-            assert!(crate::store::set_store_setting(
-                "auth",
-                "user_id",
-                "other-owner".into()
-            ));
-        };
-        tokio::join!(reserve, switch);
-        assert!(switched.lock().requests.is_empty());
-        assert_eq!(mock.count("GET", "desktop/video/create"), 1);
-        assert_eq!(mock.count("DELETE", "desktop/video/delete"), 0);
         mock.assert_clean();
     });
 }

@@ -56,7 +56,7 @@ pub(super) fn open(
             app_id: Some(crate::app_windows::app_id().into()),
             window_bounds: Some(WindowBounds::Windowed(bounds)),
             titlebar: Some(TitlebarOptions {
-                title: Some("Cap".into()),
+                title: Some("Permanent Share".into()),
                 appears_transparent: true,
                 traffic_light_position: None,
             }),

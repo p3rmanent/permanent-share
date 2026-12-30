@@ -265,7 +265,7 @@ mod imp {
     /// Task Manager's Startup tab records its on/off switch here.
     const APPROVED: &str =
         r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
-    const NAME: &str = "Cap";
+    const NAME: &str = "Permanent Share";
 
     fn wide(text: &str) -> Vec<u16> {
         text.encode_utf16().chain(Some(0)).collect()
@@ -631,13 +631,13 @@ mod tests {
     fn linux_copy_does_not_promise_a_background_start() {
         let (setting, offer) = if cfg!(target_os = "linux") {
             (
-                "Open Cap when you log in.",
-                "Your screenshot keys only work while Cap is running. Cap can open each time you log in. You can change this in Settings, General.",
+                "Open Permanent Share when you log in.",
+                "Your screenshot keys only work while Permanent Share is running. Permanent Share can open each time you log in. You can change this in Settings, General.",
             )
         } else {
             (
-                "Start Cap in the background when you log in, so your shortcuts work right away.",
-                "Your screenshot keys only work while Cap is running. Cap can start in the background each time you log in. You can change this in Settings, General.",
+                "Start Permanent Share in the background when you log in, so your shortcuts work right away.",
+                "Your screenshot keys only work while Permanent Share is running. Permanent Share can start in the background each time you log in. You can change this in Settings, General.",
             )
         };
         assert_eq!(setting_description(), setting);

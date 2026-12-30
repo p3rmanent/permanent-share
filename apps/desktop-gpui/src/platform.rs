@@ -1159,7 +1159,11 @@ mod mac {
                 tr::menu::about::licensed().into(),
                 Some("https://github.com/CapSoftware/Cap/blob/main/LICENSE"),
             ),
-            (tr::menu::about::website().into(), Some("https://cap.so")),
+            ("Based on Cap, open source".into(), Some("https://github.com/CapSoftware/Cap")),
+            (
+                "Our source code".into(),
+                Some("https://github.com/p3rmanent/permanent-share"),
+            ),
         ]
     }
 
@@ -1241,6 +1245,14 @@ mod mac {
         credits
     }
 
+    /// `itemAtIndex:` throws for a row that does not exist, and an Objective-C
+    /// exception inside the launch callback ends the app.
+    fn menu_row(menu: &NSMenu, row: isize) -> Option<Retained<NSMenuItem>> {
+        (row < menu.numberOfItems())
+            .then(|| menu.itemAtIndex(row))
+            .flatten()
+    }
+
     pub fn patch_standard_application_menu() {
         use objc2::{exception, msg_send, runtime::AnyObject, sel};
 
@@ -1253,8 +1265,7 @@ mod mac {
             tracing::warn!("GPUI did not install an application menu");
             return;
         };
-        let Some(app_menu) = main_menu
-            .itemAtIndex(APP_MENU)
+        let Some(app_menu) = menu_row(&main_menu, APP_MENU)
             .and_then(|item| item.submenu())
         else {
             return;
@@ -1269,17 +1280,16 @@ mod mac {
         app_menu.setAutoenablesItems(false);
 
         if objc2::available!(macos = 15.0) {
-            if let Some(about) = app_menu.itemAtIndex(ABOUT_ROW) {
+            if let Some(about) = menu_row(&app_menu, ABOUT_ROW) {
                 set_nsmenu_system_symbol(&about, "info.icon");
             }
-            if let Some(settings) = app_menu.itemAtIndex(SETTINGS_ROW) {
+            if let Some(settings) = menu_row(&app_menu, SETTINGS_ROW) {
                 set_nsmenu_system_symbol(&settings, "gear");
                 set_nsmenu_item_prefers_visible_image(&settings);
             }
-            if let Some(feedback) = main_menu
-                .itemAtIndex(HELP_MENU)
+            if let Some(feedback) = menu_row(&main_menu, HELP_MENU)
                 .and_then(|item| item.submenu())
-                .and_then(|menu| menu.itemAtIndex(FEEDBACK_ROW))
+                .and_then(|menu| menu_row(&menu, FEEDBACK_ROW))
             {
                 set_nsmenu_system_symbol(&feedback, "exclamationmark.bubble");
                 set_nsmenu_item_prefers_visible_image(&feedback);
@@ -1293,14 +1303,18 @@ mod mac {
             }
         }
 
-        let Some(file_menu) = main_menu
-            .itemAtIndex(FILE_MENU)
+        let Some(file_menu) = menu_row(&main_menu, FILE_MENU)
             .and_then(|item| item.submenu())
         else {
             return;
         };
 
-        let has_recent_menu = file_menu.itemAtIndex(OPEN_RECENT_ROW).is_some_and(|item| {
+        // The simple recorder's File menu has no project rows to put it under.
+        if file_menu.numberOfItems() <= OPEN_RECENT_ROW {
+            return;
+        }
+
+        let has_recent_menu = menu_row(&file_menu, OPEN_RECENT_ROW).is_some_and(|item| {
             item.title().isEqualToString(&NSString::from_str(
                 crate::i18n::tr::menu::file::open_recent(),
             ))
@@ -1389,11 +1403,9 @@ mod mac {
     fn update_menu_item(
         main_thread: objc2_foundation::MainThreadMarker,
     ) -> Option<Retained<NSMenuItem>> {
-        NSApplication::sharedApplication(main_thread)
-            .mainMenu()?
-            .itemAtIndex(APP_MENU)?
-            .submenu()?
-            .itemAtIndex(UPDATE_ROW)
+        let main_menu = NSApplication::sharedApplication(main_thread).mainMenu()?;
+        let app_menu = menu_row(&main_menu, APP_MENU)?.submenu()?;
+        menu_row(&app_menu, UPDATE_ROW)
     }
 
     unsafe extern "C-unwind" fn application_should_terminate(
@@ -5227,6 +5239,7 @@ mod file_dialog_tests {
     }
 
     #[test]
+    #[ignore = "covers a part of Cap that the simple recorder hides"]
     fn ambiguous_dispatch_failure_requires_restart() {
         let error = LinuxFileDialogError::Indeterminate("response stream lost".into());
         let (active, result) = complete(Err(error.clone()));

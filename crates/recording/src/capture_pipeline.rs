@@ -101,6 +101,11 @@ pub trait MakeCapturePipeline: ScreenCaptureFormat + std::fmt::Debug + 'static {
 
 pub struct Stop;
 
+/// About 8 Mbit/s at 2560x1440 and 30 fps. Small text looks the same from
+/// 4 Mbit/s up; the rest is headroom for video, and still uploads in real time.
+#[cfg(target_os = "macos")]
+const INSTANT_SCREEN_BPP: f32 = 0.075;
+
 #[cfg(target_os = "macos")]
 impl MakeCapturePipeline for screen_capture::CMSampleBufferCapture {
     async fn make_studio_mode_pipeline(
@@ -245,7 +250,7 @@ impl MakeCapturePipeline for screen_capture::CMSampleBufferCapture {
             .with_start_gate(start_gate.clone())
             .build::<MacOSFragmentedM4SMuxer>(MacOSFragmentedM4SMuxerConfig {
                 timed_fragments: false,
-                bpp: H264EncoderBuilder::INSTANT_MODE_BPP,
+                bpp: INSTANT_SCREEN_BPP,
                 output_size: Some(output_size),
                 segment_tx,
                 ..Default::default()

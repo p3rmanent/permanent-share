@@ -141,8 +141,8 @@ impl StartConfig {
         ) {
             return None;
         }
-        let maximum =
-            settings.instant_resolution_limit(account.recording_auth().ok()?.is_upgraded());
+        account.recording_auth().ok()?;
+        let maximum = settings.instant_mode_max_resolution;
         if prompt.resolution >= maximum {
             return None;
         }
@@ -162,7 +162,7 @@ impl StartConfig {
             .as_ref()
             .context("Please sign in to use instant recording")?;
         let auth = account.recording_auth()?;
-        let maximum = settings.instant_resolution_limit(auth.is_upgraded());
+        let maximum = settings.instant_mode_max_resolution;
         if matches!(self.target, ScreenCaptureTarget::CameraOnly) {
             return Ok(maximum);
         }
@@ -2299,7 +2299,7 @@ fn finalization_storage_verdict(
             "Not enough storage to save the recording; keeping its files"
         );
         return Err(anyhow!(
-            "Low storage. Your recording files are preserved at {}. Free up space, then recover the recording in Cap.",
+            "Low storage. Your recording files are preserved at {}. Free up space, then recover the recording in Permanent Share.",
             project_path.display()
         ));
     }
@@ -3375,23 +3375,13 @@ async fn start_with_inputs(
     let project_name = project_dir
         .file_stem()
         .and_then(|name| name.to_str())
-        .unwrap_or("Cap Recording")
+        .unwrap_or("Recording")
         .to_string();
-    let organization_id = crate::store::store_section(crate::store::RECORDING_SETTINGS)
-        .get("organizationId")
-        .and_then(serde_json::Value::as_str)
-        .filter(|organization| !organization.is_empty())
-        .map(str::to_string);
-
     let mut recording_limit = None;
     let pre_created_video = if config.mode == RecordingMode::Instant {
-        let prepared = crate::upload::prepare_instant_upload(
-            matches!(config.target, ScreenCaptureTarget::CameraOnly),
-            project_name,
-            organization_id,
-        )
-        .await
-        .map_err(anyhow::Error::msg)?;
+        let prepared = crate::upload::prepare_instant_upload(project_name)
+            .await
+            .map_err(anyhow::Error::msg)?;
         recording_limit = prepared.recording_limit;
         let video = prepared.video;
         crate::upload::instant_cleanup::begin(&video.id, &project_dir);
@@ -3479,9 +3469,8 @@ fn records_desktop(
     }
 }
 
-pub(crate) const RECORDING_FOLDER_UNAVAILABLE: &str =
-    "Cap can't safely save recordings here. Choose a local folder in Settings → General → Storage.";
-pub(crate) const MICROPHONE_UNAVAILABLE: &str = "Cap couldn't open the selected microphone. Check your sound settings or choose another microphone.";
+pub(crate) const RECORDING_FOLDER_UNAVAILABLE: &str = "Permanent Share can't safely save recordings here. Choose a local folder in Settings → General → Storage.";
+pub(crate) const MICROPHONE_UNAVAILABLE: &str = "Permanent Share couldn't open the selected microphone. Check your sound settings or choose another microphone.";
 
 pub(crate) fn is_missing_microphone(error: &str) -> bool {
     error == "DeviceNotFound"
@@ -3674,7 +3663,7 @@ async fn start_attempt_with_upload(
         if config.mode == RecordingMode::Instant {
             // `filter_for_instant_mode`: instant has no compositing step,
             // so the camera bubble stays in the picture there.
-            rules.retain(|rule| rule.window_title.as_deref() != Some("Cap Camera"));
+            rules.retain(|rule| rule.window_title.as_deref() != Some("Permanent Share Camera"));
         }
         for id in resolve_excluded_window_ids(&rules) {
             if !excluded.contains(&id) {
@@ -4115,7 +4104,7 @@ fn project_pretty_name(project_path: &std::path::Path) -> String {
         .file_stem()
         .and_then(|name| name.to_str())
         .filter(|name| !name.is_empty())
-        .unwrap_or("Cap Recording")
+        .unwrap_or("Permanent Share Recording")
         .to_string()
 }
 

@@ -18,7 +18,7 @@ use super::native::{self, Panel};
 use crate::i18n::tr;
 use crate::theme::{LocaleFont as _, Theme};
 
-pub const TITLE: &str = "Cap Meeting Prompt";
+pub const TITLE: &str = "Permanent Share Meeting Prompt";
 const MENU_LINGER: Duration = Duration::from_millis(1200);
 
 #[derive(Clone)]

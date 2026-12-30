@@ -567,7 +567,7 @@ mod tests {
     fn the_spent_card_claims_no_count_of_meetings() {
         let title = card_title(CardKind::Spent, Some("Ana".into()));
         assert!(!title.chars().any(|c| c.is_ascii_digit()), "{title}");
-        assert_eq!(title, "You've used your free Cap AI notes");
+        assert_eq!(title, "You've used your free Permanent Share AI notes");
     }
 
     #[test]
@@ -964,19 +964,29 @@ mod tests {
     fn the_row_signs_in_when_signed_out_and_opens_cap_pro_otherwise() {
         assert_eq!(
             pro_row_copy(ProRow::SignedOut),
-            ("Try Cap\u{a0}AI notes free".into(), "Sign in", true)
+            (
+                "Try Permanent Share\u{a0}AI notes free".into(),
+                "Sign in",
+                true
+            )
         );
         for (row, line) in [
             // The product names never split across the row's two lines.
-            (ProRow::Left(3), "3 free Cap\u{a0}AI notes left"),
-            (ProRow::Left(1), "1 free Cap\u{a0}AI note left"),
-            (ProRow::Spent, "Cap\u{a0}AI notes are part of Cap\u{a0}Pro"),
+            (ProRow::Left(3), "3 free Permanent Share\u{a0}AI notes left"),
+            (ProRow::Left(1), "1 free Permanent Share\u{a0}AI note left"),
+            (
+                ProRow::Spent,
+                "Permanent Share\u{a0}AI notes are part of Permanent Share\u{a0}Pro",
+            ),
             (
                 ProRow::Upgrade,
-                "Cap\u{a0}AI notes are part of Cap\u{a0}Pro",
+                "Permanent Share\u{a0}AI notes are part of Permanent Share\u{a0}Pro",
             ),
         ] {
-            assert_eq!(pro_row_copy(row), (line.into(), "Get Cap Pro", false));
+            assert_eq!(
+                pro_row_copy(row),
+                (line.into(), "Get Permanent Share Pro", false)
+            );
         }
     }
 }

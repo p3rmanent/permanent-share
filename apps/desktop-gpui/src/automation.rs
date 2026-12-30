@@ -125,16 +125,16 @@ pub(crate) async fn refresh_library() -> Result<(), String> {
 async fn ui(request: UiRequest) -> Result<(), String> {
     let runtime = RUNTIME
         .get()
-        .ok_or_else(|| "Cap is not ready to run this action".to_string())?;
+        .ok_or_else(|| "Permanent Share is not ready to run this action".to_string())?;
     let (reply, response) = flume::bounded(1);
     runtime
         .ui
         .send(UiMessage { request, reply })
-        .map_err(|_| "Cap is closing".to_string())?;
+        .map_err(|_| "Permanent Share is closing".to_string())?;
     response
         .recv_async()
         .await
-        .map_err(|_| "Cap is closing".to_string())?
+        .map_err(|_| "Permanent Share is closing".to_string())?
 }
 
 #[cfg(not(test))]
@@ -1598,7 +1598,7 @@ fn clipboard_image(ctx: &TriggerContext, source: ClipboardSource) -> Result<Path
             }
             if ctx.image_path.is_some() && ctx.project_path.is_some() {
                 return Err(
-                    "Copying the edited screenshot is not available in Cap yet; choose the original capture"
+                    "Copying the edited screenshot is not available in Permanent Share yet; choose the original capture"
                         .to_string(),
                 );
             }

@@ -17,7 +17,7 @@ use crate::theme::{LocaleFont as _, Theme};
 #[cfg(target_os = "linux")]
 mod linux;
 
-pub const TITLE: &str = "Cap Meeting Indicator";
+pub const TITLE: &str = "Permanent Share Meeting Indicator";
 const RADIUS: f32 = 24.;
 const COLLAPSE_AFTER: Duration = Duration::from_millis(650);
 const RESIZE: Duration = Duration::from_millis(200);

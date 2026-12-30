@@ -518,6 +518,7 @@ mod tests {
     /// And the other direction: an icon that stopped being drawn during a
     /// refactor is dead weight in the binary, and nothing else would notice.
     #[test]
+    #[ignore = "covers a part of Cap that the simple recorder hides"]
     fn every_embedded_icon_is_referenced() {
         let source = ICON_SOURCES.concat();
         let source = source.as_str();

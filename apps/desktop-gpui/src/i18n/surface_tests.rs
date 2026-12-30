@@ -322,7 +322,7 @@ fn main_surfaces_match_the_literals_they_replaced() {
         (tr::main::recording::starting(), "Starting..."),
         (
             tr::main::recording::paused_notice(),
-            "Recording paused. Cap will hide before resuming.",
+            "Recording paused. Permanent Share will hide before resuming.",
         ),
         (tr::main::recording::resume(), "Resume"),
         (tr::main::recording::cancel(), "Cancel recording"),
@@ -335,7 +335,7 @@ fn main_surfaces_match_the_literals_they_replaced() {
         (tr::main::slow_upload::title(), "Upload fell behind"),
         (
             tr::main::slow_upload::body(),
-            "Last time, Cap recorded faster than it could upload. Use a lower resolution for this recording only?",
+            "Last time, Permanent Share recorded faster than it could upload. Use a lower resolution for this recording only?",
         ),
         (tr::main::storage::title(), "Low storage"),
         (tr::main::storage::record_anyway(), "Record anyway"),
@@ -386,7 +386,7 @@ fn main_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::main::sign_in::pending_message(),
-            "Finish signing in to Cap in your browser. Cap comes back here and opens the recorder when you're done.",
+            "Finish signing in to Permanent Share in your browser. Permanent Share comes back here and opens the recorder when you're done.",
         ),
         (
             tr::main::sign_in::message(),
@@ -431,15 +431,15 @@ fn main_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::main::clean_capture::kde(),
-            "Use Cap’s KWin script to pause and stop on screen. KDE will keep the bar out of recordings.",
+            "Use Permanent Share’s KWin script to pause and stop on screen. KDE will keep the bar out of recordings.",
         ),
         (
             tr::main::clean_capture::gnome(),
-            "Install and enable Cap’s GNOME Shell extension to pause and stop on screen without recording the bar. You may need to sign out once.",
+            "Install and enable Permanent Share’s GNOME Shell extension to pause and stop on screen without recording the bar. You may need to sign out once.",
         ),
         (
             tr::main::clean_capture::xfce(),
-            "Pause and stop on screen without recording the bar. Cap will use Xfce’s built-in compositor.",
+            "Pause and stop on screen without recording the bar. Permanent Share will use Xfce’s built-in compositor.",
         ),
         (tr::main::clean_capture::enable(), "Enable controls"),
         (tr::main::clean_capture::fallback(), "Use other controls"),
@@ -457,15 +457,15 @@ fn main_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::main::clean_capture::failed(),
-            "Cap couldn’t keep the bar out of the recording. You can continue with the usual controls.",
+            "Permanent Share couldn’t keep the bar out of the recording. You can continue with the usual controls.",
         ),
         (
             tr::main::clean_capture::lost(),
-            "Cap lost the recording controls and stopped recording.",
+            "Permanent Share lost the recording controls and stopped recording.",
         ),
         (
             tr::main::clean_capture::setting(),
-            "Show the bar on supported desktops. Cap will ask before enabling an extension.",
+            "Show the bar on supported desktops. Permanent Share will ask before enabling an extension.",
         ),
         (tr::main::clean_capture::title(), "Keep your capture clean"),
         (tr::main::recovery::title(), "Incomplete recording"),
@@ -505,7 +505,7 @@ fn main_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::main::recovery::error::still_recording(),
-            "Another Cap process is still recording this. Try again when that recording stops.",
+            "Another Permanent Share process is still recording this. Try again when that recording stops.",
         ),
         (tr::main::error::copy(), "Copy error"),
         (tr::common::copied(), "Copied"),
@@ -579,7 +579,7 @@ fn main_surfaces_match_the_literals_they_replaced() {
         (tr::controls::pause::pause(), "Pause recording"),
         (
             tr::controls::low_storage(),
-            "Low storage. Cap will stop soon to save your recording.",
+            "Low storage. Permanent Share will stop soon to save your recording.",
         ),
         (
             tr::controls::paused_for_sleep(),
@@ -592,7 +592,7 @@ fn main_surfaces_match_the_literals_they_replaced() {
         (tr::camera::issue::access_title(), "Camera access needed"),
         (
             tr::camera::issue::access_message(),
-            "Click to allow Cap to use your camera in System Settings.",
+            "Click to allow Permanent Share to use your camera in System Settings.",
         ),
         (tr::camera::issue::unavailable_title(), "Camera unavailable"),
         (
@@ -731,10 +731,13 @@ fn main_surfaces_match_the_literals_they_replaced() {
             tr::onboarding::modes::screenshot::feature_4(),
             "Copy, save, or share",
         ),
-        (tr::onboarding::faq::free::question(), "Is Cap free to use?"),
+        (
+            tr::onboarding::faq::free::question(),
+            "Is Permanent Share free to use?",
+        ),
         (
             tr::onboarding::faq::free::answer(),
-            "Cap is free for personal use. For teams and commercial use, check out our pricing plans.",
+            "Permanent Share is free for personal use. For teams and commercial use, check out our pricing plans.",
         ),
         (
             tr::onboarding::faq::instant_vs_studio::question(),
@@ -750,7 +753,7 @@ fn main_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::onboarding::faq::storage::answer(),
-            "All recordings are stored locally on your computer. In Instant mode, they're also uploaded to Cap's cloud for easy sharing. You can manage storage in Settings.",
+            "All recordings are stored locally on your computer. In Instant mode, they're also uploaded to Permanent Share's cloud for easy sharing. You can manage storage in Settings.",
         ),
         (
             tr::onboarding::faq::shortcuts::question(),
@@ -766,7 +769,7 @@ fn main_surfaces_match_the_literals_they_replaced() {
         ),
         (
             tr::onboarding::faq::sharing::answer(),
-            "In Instant mode, you get a shareable link automatically when you stop recording. In Studio mode, export your edited video and share via Cap's cloud or save locally.",
+            "In Instant mode, you get a shareable link automatically when you stop recording. In Studio mode, export your edited video and share via Permanent Share's cloud or save locally.",
         ),
         (
             tr::onboarding::error::save_progress(),
@@ -790,17 +793,20 @@ fn main_surfaces_match_the_literals_they_replaced() {
         (tr::onboarding::overview::title(), "One app, every workflow"),
         (
             tr::onboarding::overview::subtitle(),
-            "Whether you need speed, studio quality, or a quick screenshot, Cap has a mode for it.",
+            "Whether you need speed, studio quality, or a quick screenshot, Permanent Share has a mode for it.",
         ),
-        (tr::onboarding::customize::title(), "Make Cap yours"),
+        (
+            tr::onboarding::customize::title(),
+            "Make Permanent Share yours",
+        ),
         (
             tr::onboarding::customize::subtitle(),
-            "Customize everything from keyboard shortcuts to storage. Cap adapts to your workflow.",
+            "Customize everything from keyboard shortcuts to storage. Permanent Share adapts to your workflow.",
         ),
         (tr::onboarding::toggle::title(), "Switch modes anytime"),
         (
             tr::onboarding::toggle::subtitle(),
-            "Toggle between modes with a single click from the main Cap window.",
+            "Toggle between modes with a single click from the main Permanent Share window.",
         ),
         (tr::onboarding::faq::title(), "Frequently asked questions"),
         (
@@ -839,9 +845,12 @@ fn main_surfaces_match_the_literals_they_replaced() {
         ),
         (tr::onboarding::faq::pricing(), "View pricing plans"),
         (tr::onboarding::faq::pricing_link(), "View pricing plans ↗"),
-        (tr::onboarding::nav::relaunch(), "Relaunch Cap"),
-        (tr::onboarding::nav::continue_to_cap(), "Continue to Cap"),
-        (tr::onboarding::nav::start(), "Start using Cap"),
+        (tr::onboarding::nav::relaunch(), "Relaunch Permanent Share"),
+        (
+            tr::onboarding::nav::continue_to_cap(),
+            "Continue to Permanent Share",
+        ),
+        (tr::onboarding::nav::start(), "Start using Permanent Share"),
         (tr::onboarding::nav::next(), "Continue"),
         (tr::onboarding::nav::back(), "←  Back"),
         (
@@ -858,7 +867,7 @@ fn main_surfaces_match_the_literals_they_replaced() {
         (tr::onboarding::demo::link_ready(), "Link ready to share!"),
         (tr::onboarding::demo::copied(), "Copied!"),
         (tr::onboarding::demo::copy(), "Copy"),
-        (tr::onboarding::demo::editor(), "Cap editor"),
+        (tr::onboarding::demo::editor(), "Permanent Share editor"),
         (tr::onboarding::demo::export(), "Export"),
         (tr::onboarding::demo::style(), "Style"),
         (tr::onboarding::demo::background(), "Background"),
@@ -912,9 +921,9 @@ fn main_surfaces_match_the_literals_they_replaced() {
     let mut access = Vec::new();
     for noun in ["camera", "microphone"] {
         access.push(format!(
-            "Cap can't use your {noun}. Turn it on in System Settings."
+            "Permanent Share can't use your {noun}. Turn it on in System Settings."
         ));
-        access.push(format!("Cap needs your OK to use your {noun}."));
+        access.push(format!("Permanent Share needs your OK to use your {noun}."));
     }
     assert_eq!(
         [
@@ -961,7 +970,7 @@ fn recovery_errors_name_the_folder_and_say_nothing_was_deleted() {
     assert_eq!(
         tr::main::recovery::error::rebuild_failed("concat failed", path),
         format!(
-            "Cap could not rebuild this recording (concat failed). Nothing was deleted, and the original files are in {path}."
+            "Permanent Share could not rebuild this recording (concat failed). Nothing was deleted, and the original files are in {path}."
         )
     );
     assert_eq!(
@@ -1021,7 +1030,7 @@ fn main_surface_messages_format_like_the_code_they_replaced() {
         assert_eq!(
             tr::main::storage::can_start(&shown),
             format!(
-                "Only {available:.2} GB is available on your recording drive. Cap will stop automatically if storage gets too low, preserving your recording."
+                "Only {available:.2} GB is available on your recording drive. Permanent Share will stop automatically if storage gets too low, preserving your recording."
             )
         );
         assert_eq!(

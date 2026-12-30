@@ -9882,7 +9882,7 @@ impl EditorWindow {
             .summary()
             .map(|summary| summary.pretty_name.clone())
             .filter(|name| !name.trim().is_empty())
-            .unwrap_or_else(|| "Cap Recording".into());
+            .unwrap_or_else(|| "Permanent Share Recording".into());
         let name = crate::editor_export::export_file_name(&pretty_name, extension);
         tracing::info!(format = extension, cues = cues.len(), "caption download");
         cx.spawn_in(window, async move |this, cx| {

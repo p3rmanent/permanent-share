@@ -160,8 +160,8 @@ mod linux {
 
     /// logind's default `InhibitDelayMaxSec`, and the time macOS gives.
     const SLEEP_PAUSE_TIMEOUT: Duration = Duration::from_secs(5);
-    const WHO: &str = "Cap";
-    const WHY: &str = "Cap is recording";
+    const WHO: &str = "Permanent Share";
+    const WHY: &str = "Permanent Share is recording";
     const SCREENSAVER: &str = "org.freedesktop.ScreenSaver";
     const SCREENSAVER_TIMEOUT: Duration = Duration::from_secs(5);
 
@@ -1007,7 +1007,7 @@ mod macos {
             match (wanted, self.0) {
                 (true, None) => {
                     let kind = CFString::new("PreventUserIdleDisplaySleep");
-                    let name = CFString::new("Cap is recording");
+                    let name = CFString::new("Permanent Share is recording");
                     let mut id = 0;
                     let result = unsafe {
                         IOPMAssertionCreateWithName(
@@ -1125,7 +1125,7 @@ mod tests {
     #[cfg(target_os = "macos")]
     #[test]
     fn a_meeting_hold_keeps_the_mac_awake_until_released() {
-        let reason = format!("Cap test hold {}", std::process::id());
+        let reason = format!("Permanent Share test hold {}", std::process::id());
         let listed = || {
             let out = std::process::Command::new("pmset")
                 .args(["-g", "assertions"])

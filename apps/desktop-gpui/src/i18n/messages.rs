@@ -87,7 +87,7 @@ const EXACT: &[(&str, fn() -> &'static str)] = &[
         tr::message::recording::discard_unconfirmed,
     ),
     (
-        "Cap closed before this recording captured anything.",
+        "Permanent Share closed before this recording captured anything.",
         tr::message::recording::crashed_before_capture,
     ),
     ("offline", tr::message::upload::offline),
@@ -203,15 +203,15 @@ const EXACT: &[(&str, fn() -> &'static str)] = &[
         tr::message::linux::stop_tray_gone,
     ),
     (
-        "This copy of Cap isn't running from an AppImage",
+        "This copy of Permanent Share isn't running from an AppImage",
         tr::message::linux::update_appimage_only,
     ),
     (
-        "Update Cap through your Arch package manager or install the latest Arch package from cap.so/download.",
+        "Update Permanent Share through your Arch package manager or install the latest Arch package from cap.so/download.",
         tr::message::linux::update_arch,
     ),
     (
-        "Launch the original Cap AppImage to use automatic updates. An extracted AppImage cannot update itself.",
+        "Launch the original Permanent Share AppImage to use automatic updates. An extracted AppImage cannot update itself.",
         tr::message::linux::update_extracted_appimage,
     ),
     (
@@ -219,11 +219,11 @@ const EXACT: &[(&str, fn() -> &'static str)] = &[
         tr::message::linux::update_package_kind,
     ),
     (
-        "Update Cap through your RPM package manager or install the latest RPM from cap.so/download.",
+        "Update Permanent Share through your RPM package manager or install the latest RPM from cap.so/download.",
         tr::message::linux::update_rpm,
     ),
     (
-        "Automatic updates are unavailable for this Cap installation. Update it through your package manager or cap.so/download.",
+        "Automatic updates are unavailable for this Permanent Share installation. Update it through your package manager or cap.so/download.",
         tr::message::linux::update_unknown_install,
     ),
 ];
@@ -323,14 +323,14 @@ const WRAPPED: &[Wrapped] = &[
         translate: |error| tr::message::recording::control_task_failed(error),
     },
     Wrapped {
-        prefix: "Restart could not hide Cap windows: ",
+        prefix: "Restart could not hide Permanent Share windows: ",
         suffix: "",
         nested: true,
         translate: |error| tr::message::recording::restart_hide_failed(error),
     },
     Wrapped {
         prefix: "Low storage. Your recording files are preserved at ",
-        suffix: ". Free up space, then recover the recording in Cap.",
+        suffix: ". Free up space, then recover the recording in Permanent Share.",
         nested: false,
         translate: |path| tr::message::recording::low_storage_preserved(path),
     },

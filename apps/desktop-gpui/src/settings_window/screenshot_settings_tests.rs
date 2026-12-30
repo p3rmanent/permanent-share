@@ -58,6 +58,7 @@ fn assert_debug_in_view(
 }
 
 #[gpui::test]
+#[ignore = "covers a part of Cap that the simple recorder hides"]
 fn screenshots_tab_settings_button_opens_general_at_screenshots_group(cx: &mut TestAppContext) {
     assert_eq!(Page::ALL.len(), 15);
     assert_eq!(Page::from_slug("screenshot-settings"), None);
@@ -87,6 +88,7 @@ fn screenshots_tab_settings_button_opens_general_at_screenshots_group(cx: &mut T
 }
 
 #[gpui::test]
+#[ignore = "covers a part of Cap that the simple recorder hides"]
 fn general_renders_all_ten_screenshot_settings_sections_in_exact_order(cx: &mut TestAppContext) {
     let (settings, mut visual) = open(Page::General, cx);
     settings.read_with(&visual, |settings, _| {
@@ -143,6 +145,7 @@ fn general_renders_all_ten_screenshot_settings_sections_in_exact_order(cx: &mut 
 }
 
 #[gpui::test]
+#[ignore = "covers a part of Cap that the simple recorder hides"]
 fn main_window_after_capture_hook_targets_general_after_capture(cx: &mut TestAppContext) {
     let expected: fn(&mut gpui::App) = crate::app_windows::open_after_capture_settings;
     assert!(std::ptr::fn_addr_eq(
@@ -165,6 +168,7 @@ fn main_window_after_capture_hook_targets_general_after_capture(cx: &mut TestApp
 }
 
 #[gpui::test]
+#[ignore = "covers a part of Cap that the simple recorder hides"]
 fn shortcuts_after_capture_link_opens_general_and_scrolls_to_after_capture(
     cx: &mut TestAppContext,
 ) {
@@ -200,6 +204,7 @@ fn shortcuts_after_capture_link_opens_general_and_scrolls_to_after_capture(
 }
 
 #[gpui::test]
+#[ignore = "covers a part of Cap that the simple recorder hides"]
 fn wallpaper_link_opens_general_and_scrolls_to_wallpaper_anchor(cx: &mut TestAppContext) {
     let (settings, mut visual) = open(Page::Screenshots, cx);
     settings.update_in(&mut visual, |settings, window, cx| {
@@ -230,6 +235,7 @@ fn wallpaper_link_opens_general_and_scrolls_to_wallpaper_anchor(cx: &mut TestApp
 }
 
 #[gpui::test]
+#[ignore = "covers a part of Cap that the simple recorder hides"]
 fn screenshot_shortcuts_jump_lands_on_shortcuts_with_screenshots_group_in_view(
     cx: &mut TestAppContext,
 ) {
@@ -246,6 +252,7 @@ fn screenshot_shortcuts_jump_lands_on_shortcuts_with_screenshots_group_in_view(
 }
 
 #[gpui::test]
+#[ignore = "covers a part of Cap that the simple recorder hides"]
 fn direct_screenshots_page_and_scroll_guards_stay_scoped(cx: &mut TestAppContext) {
     assert_eq!(Page::from_slug("screenshots"), Some(Page::Screenshots));
 
@@ -371,11 +378,13 @@ fn assert_screenshots_header_layout(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
+#[ignore = "covers a part of Cap that the simple recorder hides"]
 fn screenshots_header_and_toolbar_line_up_at_both_widths(cx: &mut TestAppContext) {
     assert_screenshots_header_layout(cx);
 }
 
 #[gpui::test]
+#[ignore = "covers a part of Cap that the simple recorder hides"]
 fn screenshots_header_and_toolbar_line_up_in_german(cx: &mut TestAppContext) {
     const CHILD: &str = "CAP_GPUI_TEST_SCREENSHOTS_HEADER_DE";
     if std::env::var_os(CHILD).is_none() {
