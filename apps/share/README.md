@@ -9,7 +9,7 @@ This folder is the website: the watch page, the library, sign-in, trimming, tran
 | Website | Vercel, Frankfurt |
 | Video files, conversion, playback | [Cap Infra](https://cap.so), through its API |
 | Database | Neon Postgres |
-| Transcripts | AssemblyAI |
+| Transcripts and automatic titles | AssemblyAI, on its EU servers |
 
 How the parts talk to each other is in [docs/CONTRACT.md](docs/CONTRACT.md).
 
@@ -32,7 +32,7 @@ Put the settings in `.env.local`, which git ignores:
 | `DATABASE_URL_UNPOOLED` | Neon address, direct. Only for the scripts |
 | `CAP_SECRET_KEY` | Cap Infra key |
 | `CAP_WEBHOOK_SECRET` | Signs Cap Infra's messages to us. `bun run create-webhook` makes it |
-| `ASSEMBLY_API_KEY` | AssemblyAI key |
+| `ASSEMBLY_API_KEY` | AssemblyAI key. Titles use its LLM Gateway, which the free tier does not include. Without access, videos keep the name the app gave them |
 | `CRON_SECRET` | Long random text. Vercel sends it with the scheduled checks |
 | `SITE_URL` | `http://localhost:3000` here, your own address live |
 | `SIGN_IN_DOMAIN` | The only email domain Google sign-in accepts. Without it Google sign-in is off |

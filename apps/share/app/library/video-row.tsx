@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { RenameDialog } from "@/components/rename-dialog";
 import { Person } from "@/components/ui/avatar";
 import { CopyButton } from "@/components/ui/copy-button";
 import { FolderIcon } from "@/components/ui/folder-icon";
@@ -13,7 +14,7 @@ import ui from "@/components/ui/ui.module.css";
 import { duration, shortDate } from "@/lib/format";
 import type { Folder, LibraryVideo } from "@/lib/library";
 import { trimMessage } from "@/lib/trim-rules";
-import { moveVideoTo, removeVideo, renameVideoTo } from "./actions";
+import { moveVideoTo, removeVideo } from "./actions";
 import styles from "./library.module.css";
 
 const NEW_FOLDER = "new";
@@ -209,26 +210,7 @@ export function VideoRow({
 					</Menu>
 				</div>
 				{open === "rename" && (
-					<FormDialog
-						title="Rename video"
-						submit="Save"
-						onSubmit={(data) =>
-							renameVideoTo(video.id, String(data.get("title") ?? ""))
-						}
-						onClose={close}
-					>
-						<label className={ui.label}>
-							Title
-							<input
-								name="title"
-								className={ui.input}
-								defaultValue={video.title}
-								maxLength={200}
-								autoComplete="off"
-								required
-							/>
-						</label>
-					</FormDialog>
+					<RenameDialog id={video.id} title={video.title} onClose={close} />
 				)}
 				{open === "move" && (
 					<FormDialog

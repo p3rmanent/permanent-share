@@ -10,6 +10,7 @@ import {
 import { brand } from "@/lib/brand";
 import { type CapVideoStatus, capApi } from "@/lib/cap";
 import { sql } from "@/lib/db";
+import { untitledAssets, writeTitle } from "@/lib/titles";
 import { keyTerms, type Word } from "@/lib/transcripts-text";
 
 const MOST_ATTEMPTS = 8;
@@ -177,7 +178,7 @@ async function save(assetId: string, result: AssemblyTranscript) {
 		.filter((word) => word.text.trim())
 		.map(({ text, start, end }) => ({ text, start, end }));
 	const empty = words.length === 0;
-	await sql`
+	const saved = await sql`
 		UPDATE transcripts t SET
 			status = ${empty ? "empty" : "ready"},
 			language = ${empty ? null : result.language_code},
@@ -187,7 +188,13 @@ async function save(assetId: string, result: AssemblyTranscript) {
 		FROM assets a JOIN videos v ON v.id = a.video_id
 		WHERE t.asset_id = ${assetId} AND t.status = 'processing'
 			AND t.provider_id = ${result.id}
-			AND a.id = t.asset_id AND a.status = 'ready' AND v.deleted_at IS NULL`;
+			AND a.id = t.asset_id AND a.status = 'ready' AND v.deleted_at IS NULL
+		RETURNING t.asset_id`;
+	if (saved.length > 0 && !empty) {
+		await writeTitle(assetId).catch((error) =>
+			console.error(`Title for ${assetId}: ${messageOf(error)}`),
+		);
+	}
 	await forget(assetId, result.id);
 }
 
@@ -259,6 +266,7 @@ export async function sweepTranscripts() {
 	for (const { assetId, providerId } of kept) {
 		jobs.push(() => forget(assetId, providerId));
 	}
+	for (const id of await untitledAssets()) jobs.push(() => writeTitle(id));
 	const results = await Promise.allSettled(jobs.map((job) => job()));
 	let failed = 0;
 	for (const result of results) {

@@ -4,6 +4,9 @@ import type { Word } from "@/lib/transcripts-text";
 
 const ORIGIN =
 	process.env.ASSEMBLY_API_ORIGIN ?? "https://api.eu.assemblyai.com";
+const MODEL_ORIGIN =
+	process.env.ASSEMBLY_MODEL_ORIGIN ?? "https://llmgw.eu.assemblyai.com";
+const MODEL = "claude-haiku-5-5";
 export const SIGNATURE_HEADER = "x-permanent-share-signature";
 
 // Without this list, strongly accented English is sometimes detected as another
@@ -20,11 +23,11 @@ export type AssemblyTranscript = {
 };
 
 export class AssemblyError extends Error {
-	constructor(
-		readonly status: number,
-		message: string,
-	) {
+	readonly status: number;
+
+	constructor(status: number, message: string) {
 		super(`AssemblyAI answered ${status}: ${message}`);
+		this.status = status;
 	}
 }
 
@@ -59,6 +62,37 @@ async function assembly<T>(
 		);
 	}
 	return json;
+}
+
+export async function askModel(instructions: string, message: string) {
+	const response = await fetch(`${MODEL_ORIGIN}/v1/chat/completions`, {
+		method: "POST",
+		headers: { Authorization: apiKey(), "Content-Type": "application/json" },
+		body: JSON.stringify({
+			model: MODEL,
+			max_tokens: 1000,
+			messages: [
+				{ role: "system", content: instructions },
+				{ role: "user", content: message },
+			],
+		}),
+		cache: "no-store",
+		signal: AbortSignal.timeout(30_000),
+	});
+	const json = (await response.json().catch(() => null)) as {
+		choices?: { message?: { content?: unknown } }[];
+		message?: string;
+		metadata?: { errors?: string[] };
+	} | null;
+	if (!response.ok || !json) {
+		throw new AssemblyError(
+			response.status,
+			[json?.message ?? "no details", ...(json?.metadata?.errors ?? [])]
+				.join(", ")
+				.slice(0, 300),
+		);
+	}
+	return json.choices?.[0]?.message?.content;
 }
 
 const signatureFor = (assetId: string) =>

@@ -103,8 +103,9 @@ export async function createVideo(input: {
 	source: "app" | "cli" | "web";
 }) {
 	const [row] = await sql<{ id: string }>`
-		INSERT INTO videos (id, owner_id, title, client_key, source)
-		VALUES (${newVideoId()}, ${input.ownerId}, ${input.title}, ${input.clientKey}, ${input.source})
+		INSERT INTO videos (id, owner_id, title, client_key, source, titled_by)
+		VALUES (${newVideoId()}, ${input.ownerId}, ${input.title}, ${input.clientKey}, ${input.source},
+			${input.source === "app" ? "app" : "person"})
 		ON CONFLICT (owner_id, client_key) DO UPDATE SET client_key = excluded.client_key
 		RETURNING id`;
 	if (!row) throw new Error("The video was not created");
@@ -323,7 +324,7 @@ export async function deleteVideo(id: string) {
 }
 
 export async function renameVideo(id: string, title: string) {
-	await sql`UPDATE videos SET title = ${title} WHERE id = ${id}`;
+	await sql`UPDATE videos SET title = ${title}, titled_by = 'person' WHERE id = ${id}`;
 	refreshWatchPage(id);
 }
 

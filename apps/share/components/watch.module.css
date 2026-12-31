@@ -68,15 +68,26 @@
 	padding-top: 20px;
 }
 
-.title {
+.heading {
 	max-width: 40ch;
-	margin: 0;
 	font-size: 24px;
 	font-weight: 550;
 	line-height: 30px;
 	letter-spacing: -0.5px;
 	overflow-wrap: anywhere;
 	text-wrap: balance;
+}
+
+.title {
+	display: inline;
+	margin: 0;
+	font: inherit;
+}
+
+.rename {
+	display: inline-grid;
+	margin: 0 0 3px 6px;
+	vertical-align: middle;
 }
 
 .meta {

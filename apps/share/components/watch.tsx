@@ -8,8 +8,10 @@ import {
 	useState,
 } from "react";
 import { Player, type PlayerHandle } from "@/components/player";
+import { RenameDialog } from "@/components/rename-dialog";
 import { Person } from "@/components/ui/avatar";
 import { CopyButton } from "@/components/ui/copy-button";
+import ui from "@/components/ui/ui.module.css";
 import { Transcript, useTranscript } from "@/components/watch-transcript";
 import { brand } from "@/lib/brand";
 import type { PublicVideo } from "@/lib/public-video";
@@ -28,6 +30,8 @@ type Props = {
 
 const LONG_WAIT = 3 * 60_000;
 
+const TITLE_CHECKS = 8;
+
 const nextCheck = (waited: number) =>
 	waited < 2 * 60_000 ? 2000 : waited < 15 * 60_000 ? 5000 : 30_000;
 
@@ -39,11 +43,20 @@ async function fetchState(id: string): Promise<PublicVideo | null> {
 	return response.json().catch(() => null);
 }
 
+async function fetchSignedIn(): Promise<boolean> {
+	const response = await fetch("/api/me").catch(() => null);
+	const answer = response?.ok ? await response.json().catch(() => null) : null;
+	return answer?.signedIn === true;
+}
+
 export function Watch({ id, url, initial, owner, date, talk }: Props) {
 	const [video, setVideo] = useState(initial);
 	const [slow, setSlow] = useState(false);
 	const [line, setLine] = useState(-1);
 	const [finished, setFinished] = useState(false);
+	const [signedIn, setSignedIn] = useState(false);
+	const [renaming, setRenaming] = useState(false);
+	const written = useRef(false);
 	const player = useRef<PlayerHandle>(null);
 	const stage = useRef<HTMLDivElement>(null);
 	const waiting = video.state === "waiting" || video.state === "processing";
@@ -77,6 +90,25 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 			document.removeEventListener("visibilitychange", checkNow);
 		};
 	}, [id, waiting]);
+
+	useEffect(() => {
+		fetchSignedIn().then(setSignedIn);
+	}, []);
+
+	const transcriptStatus = transcript?.status;
+	useEffect(() => {
+		if (transcriptStatus === "working" || transcriptStatus === "none") {
+			written.current = true;
+		}
+		if (transcriptStatus !== "ready" || !written.current) return;
+		let checks = 0;
+		const timer = setInterval(async () => {
+			if (++checks >= TITLE_CHECKS) clearInterval(timer);
+			const next = await fetchState(id);
+			if (next?.title) setVideo((now) => ({ ...now, title: next.title }));
+		}, 3000);
+		return () => clearInterval(timer);
+	}, [id, transcriptStatus]);
 
 	useEffect(() => {
 		if (video.title) document.title = `${video.title} · ${brand.company}`;
@@ -154,7 +186,40 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 			</div>
 			<div className={styles.about}>
 				<div>
-					<h1 className={styles.title}>{video.title}</h1>
+					<div className={styles.heading}>
+						<h1 className={styles.title}>{video.title}</h1>
+						{signedIn && (
+							<button
+								type="button"
+								className={`${ui.icon} ${styles.rename}`}
+								aria-label="Rename video"
+								title="Rename"
+								onClick={() => setRenaming(true)}
+							>
+								<svg
+									width="16"
+									height="16"
+									viewBox="0 0 16 16"
+									fill="none"
+									stroke="currentColor"
+									strokeWidth="1.5"
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M10.5 3.5 12.5 5.5 5.5 12.5 3 13 3.5 10.5Z" />
+								</svg>
+							</button>
+						)}
+					</div>
+					{renaming && (
+						<RenameDialog
+							id={id}
+							title={video.title ?? ""}
+							onRenamed={(title) => setVideo((now) => ({ ...now, title }))}
+							onClose={() => setRenaming(false)}
+						/>
+					)}
 					<p className={styles.meta}>
 						<Person name={owner} />
 						<span aria-hidden="true">·</span>
