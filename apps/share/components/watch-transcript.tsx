@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useEffect, useId, useState } from "react";
-import { clock } from "@/components/player";
+import { clock } from "@/components/cap-player/CapPlayer";
 import type { TranscriptLine, TranscriptView } from "@/lib/transcript-view";
 import styles from "./watch.module.css";
 

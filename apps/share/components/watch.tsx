@@ -9,6 +9,7 @@ import {
 } from "react";
 import { Player, type PlayerHandle } from "@/components/player";
 import { Person } from "@/components/ui/avatar";
+import { CopyButton } from "@/components/ui/copy-button";
 import { Transcript, useTranscript } from "@/components/watch-transcript";
 import type { PublicVideo } from "@/lib/public-video";
 import { lineAt } from "@/lib/transcript-view";
@@ -17,6 +18,7 @@ import { WatchNotice } from "./watch-notice";
 
 type Props = {
 	id: string;
+	url: string;
 	initial: PublicVideo;
 	owner: string;
 	date: { iso: string; text: string };
@@ -36,7 +38,7 @@ async function fetchState(id: string): Promise<PublicVideo | null> {
 	return response.json().catch(() => null);
 }
 
-export function Watch({ id, initial, owner, date, talk }: Props) {
+export function Watch({ id, url, initial, owner, date, talk }: Props) {
 	const [video, setVideo] = useState(initial);
 	const [slow, setSlow] = useState(false);
 	const [line, setLine] = useState(-1);
@@ -127,7 +129,6 @@ export function Watch({ id, initial, owner, date, talk }: Props) {
 						hlsUrl={video.hlsUrl}
 						mp4Url={video.mp4Url}
 						posterUrl={video.posterUrl}
-						durationSeconds={video.durationSeconds}
 						captionsUrl={lines ? `/api/videos/${id}/captions.vtt` : null}
 						autoStart={initial.state !== "ready"}
 						onTime={onTime}
@@ -145,7 +146,7 @@ export function Watch({ id, initial, owner, date, talk }: Props) {
 						<p className={styles.waitingText}>
 							{slow
 								? `This is taking longer than usual. You can keep this page open, or ask ${owner} about it.`
-								: "The video starts here by itself. No need to refresh."}
+								: "The video appears here by itself. No need to refresh."}
 						</p>
 					</output>
 				)}
@@ -159,11 +160,14 @@ export function Watch({ id, initial, owner, date, talk }: Props) {
 						<time dateTime={date.iso}>{date.text}</time>
 					</p>
 				</div>
-				{talk && finished && (
-					<a className={styles.talk} href={talk.href}>
-						{talk.label}
-					</a>
-				)}
+				<div className={styles.actions}>
+					<CopyButton text={url} label="Copy link" />
+					{talk && finished && (
+						<a className={styles.talk} href={talk.href}>
+							{talk.label}
+						</a>
+					)}
+				</div>
 			</div>
 			{lines && <Transcript lines={lines} current={line} onJump={jump} />}
 			{transcript?.status === "working" && (

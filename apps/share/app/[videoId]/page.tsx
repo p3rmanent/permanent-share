@@ -78,6 +78,7 @@ export default async function WatchPage({ params }: Props) {
 		<Shell>
 			<Watch
 				id={video.id}
+				url={video.url}
 				initial={view}
 				owner={video.ownerName}
 				date={{
