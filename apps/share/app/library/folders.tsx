@@ -1,13 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { FormDialog } from "@/components/ui/form-dialog";
+import { Icon } from "@/components/ui/icon";
 import { Field, Input } from "@/components/ui/input";
-import ui from "@/components/ui/ui.module.css";
+import { Menu, MenuItem } from "@/components/ui/menu";
 import type { Folder } from "@/lib/library";
 import { addFolder, removeFolder, renameFolderTo } from "./actions";
-import styles from "./library.module.css";
 
 const name = (data: FormData) => String(data.get("name") ?? "");
 
@@ -29,9 +30,10 @@ export function NewFolder() {
 	const [open, setOpen] = useState(false);
 	return (
 		<>
-			<button type="button" className={ui.chip} onClick={() => setOpen(true)}>
+			<Button variant="tertiary" size="lg" onClick={() => setOpen(true)}>
+				<Icon name="plus" />
 				New folder
-			</button>
+			</Button>
 			{open && (
 				<FormDialog
 					title="New folder"
@@ -49,23 +51,21 @@ export function NewFolder() {
 export function FolderActions({ folder }: { folder: Folder }) {
 	const router = useRouter();
 	const [open, setOpen] = useState<"rename" | "delete" | null>(null);
-	const close = () => setOpen(null);
+	const menu = useRef<HTMLSpanElement>(null);
+	const close = () => {
+		setOpen(null);
+		menu.current?.querySelector("button")?.focus();
+	};
 	return (
-		<div className={styles.folderActions}>
-			<button
-				type="button"
-				className={ui.plain}
-				onClick={() => setOpen("rename")}
-			>
-				Rename folder
-			</button>
-			<button
-				type="button"
-				className={ui.plain}
-				onClick={() => setOpen("delete")}
-			>
-				Delete folder
-			</button>
+		<>
+			<span ref={menu} className="flex">
+				<Menu label={`More for the folder ${folder.name}`} align="start">
+					<MenuItem onSelect={() => setOpen("rename")}>Rename folder</MenuItem>
+					<MenuItem danger onSelect={() => setOpen("delete")}>
+						Delete folder
+					</MenuItem>
+				</Menu>
+			</span>
 			{open === "rename" && (
 				<FormDialog
 					title="Rename folder"
@@ -93,6 +93,6 @@ export function FolderActions({ folder }: { folder: Folder }) {
 					</p>
 				</FormDialog>
 			)}
-		</div>
+		</>
 	);
 }

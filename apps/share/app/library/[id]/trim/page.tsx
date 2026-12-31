@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
-import ui from "@/components/ui/ui.module.css";
+import { Button } from "@/components/ui/button";
 import { isVideoId } from "@/lib/ids";
 import { pageUser } from "@/lib/page-user";
 import { latestTrim } from "@/lib/trim";
 import { trimMessage } from "@/lib/trim-rules";
 import { completeAddresses, getVideo } from "@/lib/videos";
-import styles from "./trim.module.css";
 import { Trimmer } from "./trimmer";
 
 export const metadata = { title: "Trim" };
@@ -31,8 +30,8 @@ export default async function TrimPage({
 	return (
 		<>
 			<SiteHeader user={user} current="library" />
-			<main className={styles.main}>
-				<h1>Trim “{video.title}”</h1>
+			<main className="max-w-238 px-4 pb-20 md:px-9">
+				<h1 className="mb-4 wrap-anywhere">Trim “{video.title}”</h1>
 				{asset?.mp4Url && asset.durationSeconds ? (
 					<Trimmer
 						key={asset.id}
@@ -51,10 +50,12 @@ export default async function TrimPage({
 					/>
 				) : (
 					<>
-						<p className={ui.muted}>{trimMessage("not_ready")}</p>
-						<Link href="/library" className={ui.button}>
-							Back to the library
-						</Link>
+						<p className="mb-4 text-muted-foreground">
+							{trimMessage("not_ready")}
+						</p>
+						<Button variant="tertiary" size="lg" asChild>
+							<Link href="/library">Back to the library</Link>
+						</Button>
 					</>
 				)}
 			</main>
