@@ -1,0 +1,16 @@
+server {
+	listen 80;
+	server_tokens off;
+	access_log off;
+	root /files;
+
+	location / {
+		secure_link $arg_md5,$arg_expires;
+		secure_link_md5 "$secure_link_expires$uri ${DOWNLOADS_SECRET}";
+		if ($secure_link = "") { return 403; }
+		if ($secure_link = "0") { return 410; }
+		limit_except GET { deny all; }
+		add_header Cache-Control "private, no-store";
+		add_header X-Content-Type-Options nosniff;
+	}
+}

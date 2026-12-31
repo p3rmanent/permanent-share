@@ -1,22 +1,28 @@
 import "server-only";
-import { brand } from "@/lib/brand";
-import type { Release } from "@/lib/releases";
+import { isRelease, signedLink } from "@/lib/releases";
 
-export async function latestDownload() {
-	const page = `${brand.source}/releases/latest`;
+const LINK_SECONDS = 600;
+
+export function downloadLink(file: string) {
+	const base = process.env.DOWNLOADS_URL;
+	const secret = process.env.DOWNLOADS_SECRET;
+	if (!base || !secret) return null;
+	const expires = Math.floor(Date.now() / 1000) + LINK_SECONDS;
+	return signedLink(base, secret, file, expires);
+}
+
+export async function latestRelease() {
+	const link = downloadLink("update.json");
+	if (!link) return null;
 	try {
-		const response = await fetch(`${page}/download/update.json`, {
-			next: { revalidate: 300 },
+		const response = await fetch(link, {
+			cache: "no-store",
 			signal: AbortSignal.timeout(5000),
 		});
-		if (!response.ok) return { href: page, version: null };
-		const { version } = (await response.json()) as Release;
-		if (!/^\d+\.\d+\.\d+$/.test(version)) return { href: page, version: null };
-		return {
-			href: `${brand.source}/releases/download/v${version}/Permanent-Share-${version}.dmg`,
-			version,
-		};
+		if (!response.ok) return null;
+		const release: unknown = await response.json();
+		return isRelease(release) ? release : null;
 	} catch {
-		return { href: page, version: null };
+		return null;
 	}
 }

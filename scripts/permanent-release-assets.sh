@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes the files of a GitHub Release from the signed app: the first-install
+# Makes the release files from the signed app: the first-install
 # .dmg, the updater archive with its signature, and the update.json our site reads.
 set -euo pipefail
 
@@ -10,7 +10,6 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 bundle="$repo_root/apps/desktop-gpui/target/$target/release/bundle"
 app="$bundle/macos/Permanent Share.app"
 out="$bundle/permanent"
-repository="${PERMANENT_SHARE_SOURCE:?}"
 
 [[ -z "$notes_file" ]] || notes_file="$(cd "$(dirname "$notes_file")" && pwd)/$(basename "$notes_file")"
 cd "$repo_root/apps/desktop-gpui"
@@ -33,14 +32,15 @@ ln -s /Applications "$out/dmg/Applications"
 hdiutil create -quiet -volname "Permanent Share" -srcfolder "$out/dmg" -format UDZO "$dmg"
 rm -rf "$out/dmg"
 
-VERSION="$version" ARCHIVE="$archive" NOTES_FILE="$notes_file" REPOSITORY="$repository" \
+VERSION="$version" ARCHIVE="$archive" NOTES_FILE="$notes_file" DMG="$dmg" \
 	node -e '
 const fs = require("node:fs");
 const path = require("node:path");
-const { VERSION, ARCHIVE, NOTES_FILE, REPOSITORY } = process.env;
+const { VERSION, ARCHIVE, NOTES_FILE, DMG } = process.env;
 const release = {
 	version: VERSION,
-	url: `${REPOSITORY}/releases/download/v${VERSION}/${path.basename(ARCHIVE)}`,
+	archive: path.basename(ARCHIVE),
+	dmg: path.basename(DMG),
 	signature: fs.readFileSync(`${ARCHIVE}.sig`, "utf8").trim(),
 	notes: NOTES_FILE ? fs.readFileSync(NOTES_FILE, "utf8").trim() : "",
 };

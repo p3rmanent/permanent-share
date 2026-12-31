@@ -38,7 +38,8 @@ Put the settings in `.env.local`, which git ignores:
 | `SIGN_IN_DOMAIN` | The only email domain Google sign-in accepts. Without it Google sign-in is off |
 | `NEXT_PUBLIC_COMPANY_NAME`, `NEXT_PUBLIC_COMPANY_URL` | Name in page titles and the header, and where the header links |
 | `NEXT_PUBLIC_LOGO_SVG` | Logo as one `<svg viewBox="0 0 w h">…</svg>`. Uses the text colour |
-| `NEXT_PUBLIC_SOURCE_URL` | Repository with the code you run. The Source link, downloads and updates use it |
+| `NEXT_PUBLIC_SOURCE_URL` | Repository with the code you run. The Source link uses it |
+| `DOWNLOADS_URL`, `DOWNLOADS_SECRET` | Address and shared secret of the server with the built Mac app, see [downloads](downloads). Without them there is no download |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in, see below |
 | `TALK_TO_US_URL`, `TALK_TO_US_LABEL` | Optional link on the watch page |
 

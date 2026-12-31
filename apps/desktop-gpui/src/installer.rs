@@ -10,12 +10,17 @@ use minisign_verify::{PublicKey, Signature, StreamVerifier};
 use semver::Version;
 use serde::Deserialize;
 
-use crate::store::{DEFAULT_SERVER_URL, UpdateChannel};
+use crate::{
+    auth::normalize_server_url,
+    store::{AuthSnapshot, DEFAULT_SERVER_URL, UpdateChannel},
+};
 
 const UPDATER_PUBLIC_KEY: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE1NzRFRDg0MEU4Q0JGRjkKUldUNXY0d09oTzEwcGRkeEh3azJOeklwNEpOTlcxYzlQQ0YyRDNVQjUrVFpkb0JKTWhUMktpYWYK";
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(15);
 const METADATA_TIMEOUT: Duration = Duration::from_secs(20);
 const CHUNK_TIMEOUT: Duration = Duration::from_secs(60);
+
+const SIGN_IN_FIRST: &str = "Sign in to get updates";
 
 const STAGING_SLUG: &str = "cap";
 
@@ -131,6 +136,12 @@ fn endpoint(platform: &str, channel: UpdateChannel, current: &Version) -> String
     }
 }
 
+fn update_token(auth: AuthSnapshot) -> Option<String> {
+    (normalize_server_url(&auth.server_url) == normalize_server_url(DEFAULT_SERVER_URL))
+        .then_some(auth.token)
+        .flatten()
+}
+
 fn client() -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
         .user_agent(concat!("PermanentShare/", env!("CARGO_PKG_VERSION")))
@@ -144,8 +155,10 @@ pub(crate) async fn fetch_release(
     current: &Version,
 ) -> Result<Option<Release>, String> {
     let platform = update_platform()?;
+    let token = update_token(crate::store::auth_snapshot()).ok_or(SIGN_IN_FIRST)?;
     let response = client()?
         .get(endpoint(&platform, channel, current))
+        .bearer_auth(token)
         .timeout(METADATA_TIMEOUT)
         .send()
         .await
@@ -153,6 +166,9 @@ pub(crate) async fn fetch_release(
 
     if response.status() == reqwest::StatusCode::NO_CONTENT {
         return Ok(None);
+    }
+    if response.status() == reqwest::StatusCode::UNAUTHORIZED {
+        return Err(SIGN_IN_FIRST.to_string());
     }
 
     let body = response
@@ -709,6 +725,21 @@ mod tests {
             )
             .is_err()
         );
+    }
+
+    #[test]
+    fn the_sign_in_is_only_sent_to_the_site_it_belongs_to() {
+        let signed_in = |server_url: &str| AuthSnapshot {
+            server_url: server_url.to_string(),
+            token: Some("token".to_string()),
+            ..Default::default()
+        };
+        assert_eq!(
+            update_token(signed_in(DEFAULT_SERVER_URL)).as_deref(),
+            Some("token")
+        );
+        assert_eq!(update_token(signed_in("https://elsewhere.example")), None);
+        assert_eq!(update_token(AuthSnapshot::default()), None);
     }
 
     #[test]

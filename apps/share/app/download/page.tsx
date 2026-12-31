@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/lib/brand";
-import { latestDownload } from "@/lib/latest-release";
+import { latestRelease } from "@/lib/latest-release";
 import { pageUser } from "@/lib/page-user";
 import {
 	BlockedPicture,
@@ -48,7 +48,7 @@ const permissions = [
 
 export default async function DownloadPage() {
 	await pageUser("/download");
-	const { href, version } = await latestDownload();
+	const version = (await latestRelease())?.version;
 	return (
 		<Shell>
 			<main className="mx-auto w-full max-w-220 px-4 pt-2 font-medium text-muted-foreground md:px-9 md:pt-4">
@@ -61,7 +61,7 @@ export default async function DownloadPage() {
 					{version ? (
 						<>
 							<Button asChild size="lg" className="mt-2.5 mb-1">
-								<a href={href}>Download for Mac</a>
+								<a href="/download/mac">Download for Mac</a>
 							</Button>
 							<p>
 								Version {version}. For Macs with Apple silicon (M1 or later).

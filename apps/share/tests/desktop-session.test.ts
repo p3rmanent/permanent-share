@@ -4,7 +4,7 @@ import {
 	desktopCallback,
 	parseDesktopRequest,
 } from "../lib/desktop-session.ts";
-import { isNewer } from "../lib/releases.ts";
+import { isNewer, isRelease, signedLink } from "../lib/releases.ts";
 
 const state = "abcdefghijklmnopqrstuvwxyz012345";
 
@@ -39,4 +39,33 @@ test("only a higher version is an update", () => {
 	assert.equal(isNewer("1.0.0", "1.0.0"), false);
 	assert.equal(isNewer("0.9.0", "1.0.0"), false);
 	assert.equal(isNewer("latest", "1.0.0"), false);
+});
+
+test("a release may only name plain files", () => {
+	const release = {
+		version: "1.0.1",
+		archive: "App-1.0.1.app.tar.gz",
+		dmg: "App-1.0.1.dmg",
+		signature: "c2ln",
+	};
+	assert.equal(isRelease(release), true);
+	assert.equal(isRelease({ ...release, dmg: "../secret" }), false);
+	assert.equal(isRelease({ ...release, archive: "//example.com/a" }), false);
+	assert.equal(isRelease({ ...release, version: "latest" }), false);
+	assert.equal(isRelease(null), false);
+});
+
+test("a download link depends on the file, the time and the secret", () => {
+	const link = (file: string, secret: string, expires: number) =>
+		new URL(signedLink("https://example.com", secret, file, expires));
+	const first = link("a.dmg", "one", 1000);
+	assert.equal(first.pathname, "/a.dmg");
+	assert.equal(first.searchParams.get("expires"), "1000");
+	const signatures = [
+		first,
+		link("b.dmg", "one", 1000),
+		link("a.dmg", "two", 1000),
+		link("a.dmg", "one", 1001),
+	].map((url) => url.searchParams.get("md5"));
+	assert.equal(new Set(signatures).size, 4);
 });

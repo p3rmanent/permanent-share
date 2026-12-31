@@ -1,6 +1,9 @@
+import { createHash } from "node:crypto";
+
 export type Release = {
 	version: string;
-	url: string;
+	archive: string;
+	dmg: string;
 	signature: string;
 	notes?: string;
 };
@@ -17,4 +20,31 @@ export function isNewer(candidate: string, current: string) {
 		if (value !== other) return value > other;
 	}
 	return false;
+}
+
+const fileName = /^[A-Za-z0-9][A-Za-z0-9.-]*$/;
+
+export function isRelease(value: unknown): value is Release {
+	const release = value as Release | null;
+	return Boolean(
+		release &&
+			parts(release.version) &&
+			fileName.test(release.archive) &&
+			fileName.test(release.dmg) &&
+			typeof release.signature === "string",
+	);
+}
+
+export function signedLink(
+	base: string,
+	secret: string,
+	file: string,
+	expires: number,
+) {
+	const url = new URL(`/${file}`, base);
+	const md5 = createHash("md5")
+		.update(`${expires}${url.pathname} ${secret}`)
+		.digest("base64url");
+	url.search = `md5=${md5}&expires=${expires}`;
+	return url.href;
 }

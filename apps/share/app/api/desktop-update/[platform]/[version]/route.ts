@@ -1,23 +1,24 @@
-import { brand } from "@/lib/brand";
-import { isNewer, type Release } from "@/lib/releases";
+import { requestUser } from "@/lib/auth";
+import { downloadLink, latestRelease } from "@/lib/latest-release";
+import { isNewer } from "@/lib/releases";
 
 export async function GET(
-	_request: Request,
+	request: Request,
 	context: { params: Promise<{ platform: string; version: string }> },
 ) {
+	if (!(await requestUser(request))) {
+		return Response.json({ error: "Sign in first" }, { status: 401 });
+	}
 	const { platform, version } = await context.params;
 	if (platform !== "darwin-aarch64") return new Response(null, { status: 204 });
-	const response = await fetch(
-		`${brand.source}/releases/latest/download/update.json`,
-		{ next: { revalidate: 60 }, signal: AbortSignal.timeout(8000) },
-	).catch(() => null);
-	if (!response?.ok) return new Response(null, { status: 204 });
-	const release = (await response.json()) as Release;
-	if (
-		!isNewer(release.version, version) ||
-		!release.url.startsWith(`${brand.source}/releases/download/`)
-	) {
+	const release = await latestRelease();
+	const url = release && downloadLink(release.archive);
+	if (!release || !url || !isNewer(release.version, version)) {
 		return new Response(null, { status: 204 });
 	}
-	return Response.json(release);
+	const { signature, notes } = release;
+	return Response.json(
+		{ version: release.version, url, signature, notes },
+		{ headers: { "Cache-Control": "private, no-store" } },
+	);
 }

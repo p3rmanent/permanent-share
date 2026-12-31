@@ -1,0 +1,25 @@
+services:
+  files:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    mem_limit: 128m
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      NGINX_ENVSUBST_FILTER: ^DOWNLOADS_
+      DOWNLOADS_SECRET: ${DOWNLOADS_SECRET:?}
+    volumes:
+      - ./files:/files:ro
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    networks: [proxy]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${DOWNLOADS_NETWORK:?}
+      traefik.http.routers.share-downloads.rule: Host(`${DOWNLOADS_HOST:?}`)
+      traefik.http.routers.share-downloads.entrypoints: https
+      traefik.http.routers.share-downloads.tls.certresolver: letsencrypt
+      traefik.http.services.share-downloads.loadbalancer.server.port: "80"
+
+networks:
+  proxy:
+    external: true
+    name: ${DOWNLOADS_NETWORK:?}

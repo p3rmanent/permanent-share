@@ -51,9 +51,9 @@ Cap Infra connections sometimes stall. Use short timeouts and retry.
 | `GET /api/videos/:id/captions.vtt` | WebVTT made by us. `404` until the transcript is ready |
 | `GET /api/videos/:id/transcript` | `{ status, language, lines: [{ start, end, text }] }`, times in seconds. `status` is `none`, `working`, `ready`, `empty` or `failed`. No sign-in, and only for a video that is not deleted |
 | `GET /api/me` | `{ signedIn: true, name, email, pictureUrl }` of the signed-in person's own account, or only `{ signedIn: false }`. Pages for viewers are cached, so they use it in the browser for the account menu and the title field |
-| `GET /api/desktop-update/<platform>/<version>` | `204` when up to date, or `{ version, url, signature, notes }` |
+| `GET /api/desktop-update/<platform>/<version>` | Needs the app's sign-in, else `401`. `204` when up to date, or `{ version, url, signature, notes }`. `url` works for ten minutes |
 
-The update route reads `update.json`, a file attached to our latest GitHub Release: `{ version, url, signature, notes }`. `url` must start with `<NEXT_PUBLIC_SOURCE_URL>/releases/download/`, `version` is `x.y.z`, and the platform is `darwin-aarch64`.
+The update route and the download page read `update.json` on the private download server: `{ version, archive, dmg, signature, notes }`. `archive` and `dmg` are file names on that server, `version` is `x.y.z`, and the platform is `darwin-aarch64`.
 
 ## Styles
 
