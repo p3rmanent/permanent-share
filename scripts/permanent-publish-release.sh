@@ -8,5 +8,6 @@ server="${PERMANENT_SHARE_DOWNLOADS:?Set it to user@host:/path/to/files}"
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 from="${2:-$repo_root/apps/desktop-gpui/target/$target/release/bundle/permanent}"
 
-rsync --archive --chmod=F644 --include='*.dmg' --include='*.app.tar.gz' --exclude='*' "$from/" "$server/"
-rsync --chmod=F644 "$from/update.json" "$server/update.json"
+chmod 644 "$from"/*.dmg "$from"/*.app.tar.gz "$from/update.json"
+rsync --times --perms "$from"/*.dmg "$from"/*.app.tar.gz "$server/"
+rsync --times --perms "$from/update.json" "$server/update.json"
