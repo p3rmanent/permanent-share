@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { after } from "next/server";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Icon } from "@/components/ui/icon";
+import { Input } from "@/components/ui/input";
 import { RefreshWhile } from "@/components/ui/refresh-while";
-import ui from "@/components/ui/ui.module.css";
+import { ChipCount, chip } from "@/components/ui/tabs";
 import { stopStuckTrims } from "@/lib/care";
 import { type LibraryVideo, listFolders, listVideos } from "@/lib/library";
 import { syncAsset } from "@/lib/videos";
 import { FolderActions, NewFolder } from "./folders";
-import styles from "./library.module.css";
 import { VideoRow } from "./video-row";
+import { VideoTable } from "./video-table";
 
 type Query = Record<string, string | string[] | undefined>;
 
@@ -69,39 +73,43 @@ function Empty({
 }) {
 	if (query) {
 		return (
-			<div className={styles.empty}>
-				<h2>Nothing found for “{query}”</h2>
-				<p>Search looks at titles and at what was said in the videos.</p>
-				<Link href={path} className={ui.button}>
-					Show all videos
-				</Link>
-			</div>
+			<EmptyState
+				title={`Nothing found for “${query}”`}
+				action={
+					<Button variant="tertiary" asChild>
+						<Link href={path}>Show all videos</Link>
+					</Button>
+				}
+			>
+				Search looks at titles and at what was said in the videos.
+			</EmptyState>
 		);
 	}
 	if (folder) {
 		return (
-			<div className={styles.empty}>
-				<h2>This folder is empty</h2>
-				<p>Move a video here from its menu in the library.</p>
-			</div>
+			<EmptyState title="This folder is empty">
+				Move a video here from its menu in the library.
+			</EmptyState>
 		);
 	}
 	if (recorder) {
 		return (
-			<div className={styles.empty}>
-				<h2>No videos yet</h2>
-				<p>Videos that {recorder} records appear here.</p>
-			</div>
+			<EmptyState title="No videos yet">
+				Videos that {recorder} records appear here.
+			</EmptyState>
 		);
 	}
 	return (
-		<div className={styles.empty}>
-			<h2>No videos yet</h2>
-			<p>Record with the Mac app. Your video appears here when you stop.</p>
-			<Link href="/download" className={ui.primary}>
-				Get the Mac app
-			</Link>
-		</div>
+		<EmptyState
+			title="No videos yet"
+			action={
+				<Button asChild>
+					<Link href="/download">Get the Mac app</Link>
+				</Button>
+			}
+		>
+			Record with the Mac app. Your video appears here when you stop.
+		</EmptyState>
 	);
 }
 
@@ -139,13 +147,16 @@ export async function VideoList({
 
 	return (
 		<>
-			{!owner && <h1 className={ui.hidden}>{folder?.name ?? "Library"}</h1>}
-			<div className={styles.bar}>
-				<nav aria-label="Folders" className={styles.folders}>
+			{!owner && <h1 className="sr-only">{folder?.name ?? "Library"}</h1>}
+			<div className="flex w-full items-center gap-x-3 gap-y-2 max-sm:flex-wrap md:pr-9">
+				<nav
+					aria-label="Folders"
+					className="flex min-w-0 flex-1 items-center gap-3 overflow-x-auto scrollbar-none py-1 pr-1 pl-4 max-sm:basis-full md:pl-9"
+				>
 					<Link
 						href={address(path, { query, folderId: "" })}
 						aria-current={folderId ? undefined : "page"}
-						className={ui.chip}
+						className={chip}
 					>
 						All
 					</Link>
@@ -154,29 +165,37 @@ export async function VideoList({
 							key={id}
 							href={address(path, { query, folderId: id })}
 							aria-current={id === folderId ? "page" : undefined}
-							className={ui.chip}
+							className={chip}
 						>
-							{name} {id !== folderId && <span>{count}</span>}
+							<span className="max-w-50 truncate">{name}</span>
+							<ChipCount>{count}</ChipCount>
 						</Link>
 					))}
 					{!owner && (
 						<>
-							<span className={styles.divider} aria-hidden="true" />
-							<NewFolder />
 							{folder && <FolderActions folder={folder} />}
+							<span
+								className="h-5 w-px shrink-0 bg-border-subtle"
+								aria-hidden="true"
+							/>
+							<NewFolder />
 						</>
 					)}
 				</nav>
-				<search className={styles.search}>
-					<form action={path}>
+				<search className="w-55 shrink-0 max-md:pr-4 max-sm:w-full max-sm:pl-4">
+					<form action={path} className="relative">
 						{folder && <input type="hidden" name="folder" value={folder.id} />}
-						<input
+						<Icon
+							name="search"
+							className="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-muted-foreground"
+						/>
+						<Input
 							key={query}
 							type="search"
 							name="q"
 							defaultValue={query}
 							maxLength={100}
-							className={ui.input}
+							className="h-8 rounded-full pr-3 pl-8"
 							aria-label={searchLabel}
 							placeholder={searchLabel}
 						/>
@@ -184,56 +203,41 @@ export async function VideoList({
 				</search>
 			</div>
 			{videos.length === 0 ? (
-				<Empty
-					path={path}
-					query={query}
-					folder={folder?.name}
-					recorder={ownerId === userId ? undefined : owner?.name}
-				/>
+				<div className="mt-9 px-4 md:px-9">
+					<Empty
+						path={path}
+						query={query}
+						folder={folder?.name}
+						recorder={ownerId === userId ? undefined : owner?.name}
+					/>
+				</div>
 			) : (
-				<table className={styles.table}>
-					<thead>
-						<tr>
-							<th>Video</th>
-							<th className={styles.statusCell}>Status</th>
-							<th className={styles.wide}>Folder</th>
-							<th className={styles.wide}>Recorded by</th>
-							<th className={styles.number}>Length</th>
-							<th className={`${styles.number} ${styles.wide}`}>Date</th>
-							<th className={styles.last}>
-								<span className={ui.hidden}>Actions</span>
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{videos.map((video) => (
-							<VideoRow
-								key={video.id}
-								video={video}
-								folders={folders}
-								userId={userId}
-							/>
-						))}
-					</tbody>
-				</table>
+				<VideoTable>
+					{videos.map((video) => (
+						<VideoRow
+							key={video.id}
+							video={video}
+							folders={folders}
+							userId={userId}
+						/>
+					))}
+				</VideoTable>
 			)}
 			{(page > 1 || more) && (
-				<nav aria-label="Pages" className={styles.pages}>
+				<nav aria-label="Pages" className="mt-8 flex justify-center gap-2">
 					{page > 1 && (
-						<Link
-							href={address(path, { ...filter, page: page - 1 })}
-							className={ui.button}
-						>
-							Newer
-						</Link>
+						<Button variant="tertiary" size="lg" asChild>
+							<Link href={address(path, { ...filter, page: page - 1 })}>
+								Newer
+							</Link>
+						</Button>
 					)}
 					{more && (
-						<Link
-							href={address(path, { ...filter, page: page + 1 })}
-							className={ui.button}
-						>
-							Older
-						</Link>
+						<Button variant="tertiary" size="lg" asChild>
+							<Link href={address(path, { ...filter, page: page + 1 })}>
+								Older
+							</Link>
+						</Button>
 					)}
 				</nav>
 			)}

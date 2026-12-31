@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { AccountMenu } from "@/components/account-menu";
 import { ThemeSwitch } from "@/components/theme-switch";
+import { NavTab, NavTabs } from "@/components/ui/tabs";
 import type { User } from "@/lib/auth";
-import styles from "./site-header.module.css";
 
 export function SiteHeader({
 	user,
@@ -13,23 +13,19 @@ export function SiteHeader({
 }) {
 	const { name, email, pictureUrl } = user;
 	return (
-		<header className={styles.header}>
-			<nav aria-label="Main" className={styles.nav}>
-				<Link
-					href="/library"
-					aria-current={current === "library" ? "page" : undefined}
-				>
-					Library
-				</Link>
-				<Link
-					href="/people/me"
-					aria-current={current === "mine" ? "page" : undefined}
-				>
-					My videos
-				</Link>
-				<Link href="/download">Mac app</Link>
-			</nav>
-			<div className={styles.tools}>
+		<header className="flex w-full items-center justify-between gap-4 bg-surface pt-7 pr-5 pb-8.5 pl-4 md:pl-9">
+			<NavTabs aria-label="Main">
+				<NavTab active={current === "library"}>
+					<Link href="/library">Library</Link>
+				</NavTab>
+				<NavTab active={current === "mine"}>
+					<Link href="/people/me">My videos</Link>
+				</NavTab>
+				<NavTab>
+					<Link href="/download">Mac app</Link>
+				</NavTab>
+			</NavTabs>
+			<div className="flex items-center gap-1.5">
 				<ThemeSwitch />
 				<AccountMenu account={{ name, email, pictureUrl }} />
 			</div>

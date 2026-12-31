@@ -9,11 +9,11 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
-import ui from "@/components/ui/ui.module.css";
+import { cn } from "@/lib/cn";
 import { duration as clock, preciseTime } from "@/lib/format";
 import { checkRange, MIN_TRIM_SECONDS, trimMessage } from "@/lib/trim-rules";
-import styles from "./trim.module.css";
 
 type Status = {
 	status: "uploading" | "processing" | "ready" | "failed";
@@ -187,19 +187,19 @@ export function Trimmer({
 
 	if (status?.status === "ready") {
 		return (
-			<div className={styles.done} aria-live="polite">
+			<div className="grid gap-3" aria-live="polite">
 				<h2>The link now plays the trimmed video</h2>
-				<p className={ui.muted}>
+				<p className="text-muted-foreground">
 					The part you cut off is deleted and can't be opened any more.
 				</p>
-				<div className={styles.row}>
-					<Link href={`/${id}`} className={ui.primary}>
-						Watch it
-					</Link>
+				<div className="flex flex-wrap items-center gap-2">
+					<Button size="lg" asChild>
+						<Link href={`/${id}`}>Watch it</Link>
+					</Button>
 					<CopyButton text={url} label="Copy link" />
-					<Link href="/library" className={ui.plain}>
-						Back to the library
-					</Link>
+					<Button variant="quaternary" size="lg" asChild>
+						<Link href="/library">Back to the library</Link>
+					</Button>
 				</div>
 			</div>
 		);
@@ -216,7 +216,10 @@ export function Trimmer({
 			aria-valuenow={Math.round(value * 10) / 10}
 			aria-valuetext={preciseTime(value)}
 			aria-disabled={working}
-			className={edge === "start" ? styles.start : styles.end}
+			className={cn(
+				"absolute inset-y-0 w-7 cursor-ew-resize touch-none bg-primary after:absolute after:inset-x-[13px] after:inset-y-3.5 after:bg-primary-foreground",
+				edge === "start" ? "-ml-7 rounded-l-sm" : "rounded-r-sm",
+			)}
 			style={{ left: percent(value) }}
 			onPointerDown={drag(edge)}
 			onPointerMove={drag(edge)}
@@ -225,12 +228,12 @@ export function Trimmer({
 	);
 
 	return (
-		<div className={styles.editor}>
+		<div className="grid gap-5">
 			{/* biome-ignore lint/a11y/useMediaCaption: this is the owner's editing preview, captions are on the watch page */}
 			<video
 				ref={video}
 				src={source}
-				className={styles.video}
+				className="block max-h-[50vh] w-full rounded-lg bg-black"
 				playsInline
 				preload="auto"
 				onClick={working ? undefined : toggle}
@@ -240,56 +243,65 @@ export function Trimmer({
 					setProblem("The preview did not load. Reload the page to try again.")
 				}
 			/>
-			<fieldset className={styles.controls} disabled={working}>
-				<legend className={ui.hidden}>Part to keep</legend>
-				<div className={styles.track} ref={track} data-off={working}>
+			<fieldset className="grid min-w-0 gap-4" disabled={working}>
+				<legend className="sr-only">Part to keep</legend>
+				<div
+					ref={track}
+					className={cn(
+						"relative mx-7 h-11 rounded-sm bg-secondary",
+						working && "pointer-events-none opacity-50",
+					)}
+				>
 					<div
-						className={styles.kept}
+						className="absolute inset-0 border-y-3 border-primary bg-secondary"
 						style={{ left: percent(start), right: percent(duration - end) }}
 					/>
-					<div className={styles.now} style={{ left: percent(position) }} />
+					<div
+						className="absolute inset-y-0 -ml-px w-0.5 bg-foreground-solid"
+						style={{ left: percent(position) }}
+					/>
 					{handle("start", start)}
 					{handle("end", end)}
 				</div>
-				<div className={styles.row}>
-					<button type="button" className={ui.button} onClick={toggle}>
+				<div className="flex flex-wrap items-center gap-2">
+					<Button variant="tertiary" size="lg" onClick={toggle}>
 						{playing ? "Pause" : "Play the part you keep"}
-					</button>
-					<button
-						type="button"
-						className={ui.plain}
+					</Button>
+					<Button
+						variant="quaternary"
+						size="lg"
 						onClick={() => move("start", video.current?.currentTime ?? 0)}
 					>
 						Start here
-					</button>
-					<button
-						type="button"
-						className={ui.plain}
+					</Button>
+					<Button
+						variant="quaternary"
+						size="lg"
 						onClick={() => move("end", video.current?.currentTime ?? duration)}
 					>
 						End here
-					</button>
-					<p className={styles.times}>
+					</Button>
+					<p className="ml-auto text-muted-foreground tabular-nums">
 						{preciseTime(start)} to {preciseTime(end)}, keeps{" "}
 						{clock(end - start)} of {clock(duration)}
 					</p>
 				</div>
 			</fieldset>
 			{status?.status === "failed" && !problem && (
-				<p role="alert" className={ui.error}>
+				<p role="alert" className="font-medium text-destructive">
 					Not trimmed. The full video still plays. {status.error}
 				</p>
 			)}
 			{problem && (
-				<p role="alert" className={ui.error}>
+				<p role="alert" className="font-medium text-destructive">
 					{problem}
 				</p>
 			)}
 			{checked === "too_long" && (
-				<p className={ui.error}>{trimMessage(checked)}</p>
+				<p className="font-medium text-destructive">{trimMessage(checked)}</p>
 			)}
 			{working ? (
-				<div className={styles.working} aria-live="polite">
+				<div className="grid gap-3" aria-live="polite">
 					<p>
 						{status.status === "uploading"
 							? "Cutting the video. You can leave this page."
@@ -300,29 +312,31 @@ export function Trimmer({
 						value={
 							status.status === "uploading" ? (status.progress ?? 0) : undefined
 						}
+						className="h-2 w-full appearance-none overflow-hidden rounded-full bg-primary/20 indeterminate:animate-pulse indeterminate:bg-primary/40 [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:bg-primary"
 						aria-label="Trimming"
 					/>
-					<p className={ui.muted}>The link plays the full video until then.</p>
+					<p className="text-muted-foreground">
+						The link plays the full video until then.
+					</p>
 				</div>
 			) : (
-				<div className={styles.row}>
-					<button
-						type="button"
-						className={ui.primary}
+				<div className="flex flex-wrap items-center gap-2">
+					<Button
+						size="lg"
 						disabled={saving || typeof checked === "string"}
 						onClick={save}
 					>
 						{saving ? "One moment…" : "Save trimmed video"}
-					</button>
-					<Link href="/library" className={ui.plain}>
-						Cancel
-					</Link>
-					<p className={styles.times}>
+					</Button>
+					<Button variant="quaternary" size="lg" asChild>
+						<Link href="/library">Cancel</Link>
+					</Button>
+					<p className="ml-auto text-muted-foreground tabular-nums">
 						Saving deletes the rest for good. The link stays the same.
 					</p>
 				</div>
 			)}
-			<p className={styles.help}>
+			<p className="text-muted-foreground [@media(hover:none)]:hidden">
 				Keyboard: space plays, I sets the start, O sets the end. On a handle,
 				arrows move 0.1 second, with Shift 1 second.
 			</p>

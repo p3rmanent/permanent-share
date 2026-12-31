@@ -17,13 +17,14 @@ export function HeadCell({
 	className,
 	children,
 	first = false,
+	end = false,
 	...props
-}: ComponentProps<"th"> & { first?: boolean }) {
+}: ComponentProps<"th"> & { first?: boolean; end?: boolean }) {
 	return (
 		<th className={cn("h-9 p-0 font-medium", className)} {...props}>
 			<div className="flex h-full items-center gap-2 whitespace-nowrap pr-2 text-muted-foreground">
 				{!first && <span className="h-5 w-px shrink-0 bg-border-subtle" />}
-				{children}
+				{end ? <span className="ml-auto">{children}</span> : children}
 			</div>
 		</th>
 	);
