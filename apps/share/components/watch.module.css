@@ -76,13 +76,8 @@
 	color: var(--muted);
 }
 
-.note:not(:empty)::before {
-	content: "·";
-	margin-right: 6px;
-}
-
-.note[data-done] {
-	animation: leave 300ms 2s ease-out forwards;
+.problem {
+	color: var(--danger);
 }
 
 .actions {
@@ -139,12 +134,6 @@
 
 	30% {
 		opacity: 1;
-	}
-}
-
-@keyframes leave {
-	to {
-		opacity: 0;
 	}
 }
 

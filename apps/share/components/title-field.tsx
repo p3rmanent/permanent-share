@@ -6,24 +6,20 @@ import styles from "./title-field.module.css";
 
 const SAVE_AFTER = 700;
 
-const NOTES = {
-	saving: "Saving…",
-	saved: "Saved",
-	failed: "Not saved. Check the connection and try again.",
-};
+const FAILED = "Not saved. Check the connection and try again.";
 
 export function TitleField({
 	id,
 	title,
 	editable,
 	onRenamed,
-	onNote,
+	onProblem,
 }: {
 	id: string;
 	title: string;
 	editable: boolean;
 	onRenamed: (title: string) => void;
-	onNote: (note: string | null) => void;
+	onProblem: (problem: string | null) => void;
 }) {
 	const [draft, setDraft] = useState<string | null>(null);
 	const saved = useRef(title);
@@ -38,24 +34,23 @@ export function TitleField({
 		if (!name || name === saved.current) return;
 		const before = saved.current;
 		saved.current = name;
-		onNote(NOTES.saving);
 		const result = await renameVideoTo(id, name).catch(() => ({
-			error: NOTES.failed,
+			error: FAILED,
 		}));
 		if (saved.current !== name) return;
 		if (result.error) {
 			saved.current = before;
-			onNote(result.error);
+			onProblem(result.error);
 			return;
 		}
+		onProblem(null);
 		onRenamed(name);
-		onNote(NOTES.saved);
 	};
 
 	const change = (value: string) => {
 		const line = value.replace(/\s*\n\s*/g, " ");
 		setDraft(line);
-		onNote(null);
+		onProblem(null);
 		clearTimeout(timer.current);
 		timer.current = setTimeout(() => save(line), SAVE_AFTER);
 	};

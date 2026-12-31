@@ -54,7 +54,7 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 	const [line, setLine] = useState(-1);
 	const [finished, setFinished] = useState(false);
 	const [signedIn, setSignedIn] = useState(false);
-	const [note, setNote] = useState<string | null>(null);
+	const [problem, setProblem] = useState<string | null>(null);
 	const renamed = useRef(false);
 	const written = useRef(false);
 	const player = useRef<PlayerHandle>(null);
@@ -192,7 +192,7 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 						id={id}
 						title={video.title ?? ""}
 						editable={signedIn}
-						onNote={setNote}
+						onProblem={setProblem}
 						onRenamed={(title) => {
 							renamed.current = true;
 							setVideo((now) => ({ ...now, title }));
@@ -202,12 +202,11 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 						<Person name={owner} />
 						<span aria-hidden="true">·</span>
 						<time dateTime={date.iso}>{date.text}</time>
-						<output
-							className={styles.note}
-							data-done={note === "Saved" || undefined}
-						>
-							{note}
-						</output>
+						{problem && (
+							<span role="alert" className={styles.problem}>
+								{problem}
+							</span>
+						)}
 					</p>
 				</div>
 				<div className={styles.actions}>
