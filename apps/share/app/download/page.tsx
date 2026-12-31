@@ -3,14 +3,13 @@ import { Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { brand } from "@/lib/brand";
 import { latestDownload } from "@/lib/latest-release";
+import { pageUser } from "@/lib/page-user";
 import {
 	BlockedPicture,
 	DragPicture,
 	OpenAnywayPicture,
 	SettingsPicture,
 } from "./pictures";
-
-export const revalidate = 300;
 
 export const metadata: Metadata = {
 	title: "Get the Mac app",
@@ -48,6 +47,7 @@ const permissions = [
 ];
 
 export default async function DownloadPage() {
+	await pageUser("/download");
 	const { href, version } = await latestDownload();
 	return (
 		<Shell>
@@ -58,13 +58,20 @@ export default async function DownloadPage() {
 						Record your screen and get a link to share. The first install takes
 						four steps.
 					</p>
-					<Button asChild size="lg" className="mt-2.5 mb-1">
-						<a href={href}>Download for Mac</a>
-					</Button>
-					<p>
-						{version ? `Version ${version}. ` : ""}For Macs with Apple silicon
-						(M1 or later).
-					</p>
+					{version ? (
+						<>
+							<Button asChild size="lg" className="mt-2.5 mb-1">
+								<a href={href}>Download for Mac</a>
+							</Button>
+							<p>
+								Version {version}. For Macs with Apple silicon (M1 or later).
+							</p>
+						</>
+					) : (
+						<p className="mt-2.5 text-foreground">
+							The download is not available right now.
+						</p>
+					)}
 				</header>
 				<ol>
 					{steps.map(({ title, text, picture }, index) => (

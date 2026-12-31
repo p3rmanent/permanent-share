@@ -1,12 +1,11 @@
-name: Permanent Share release
+name: Permanent Share build check
 
-# A tag such as v1.0.1 builds, signs and publishes that version. The branch
-# release-check and a manual run build the same files and publish nothing.
-# Needs the variable SITE_URL, the signing secrets, and APP_ICONS_1 to _3: a
-# base64 .tar.xz of apps/desktop-gpui/icons and assets, cut in three.
+# Checks that the Mac app builds. It never signs, stores or publishes an app:
+# releases are packaged on the maintainer's Mac. Needs the variable SITE_URL, and
+# APP_ICONS_1 to _3: a base64 .tar.xz of apps/desktop-gpui/icons and assets, cut
+# in three.
 on:
   push:
-    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
     branches: ["release-check"]
   workflow_dispatch:
 
@@ -14,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: permanent-release-${{ github.ref }}
+  group: permanent-build-${{ github.ref }}
   cancel-in-progress: false
 
 env:
@@ -28,18 +27,9 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 180
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
-
-      - name: Check the version
-        run: |
-          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' apps/desktop-gpui/Cargo.toml | head -1)"
-          echo "VERSION=$version" >> "$GITHUB_ENV"
-          if [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_REF_NAME" != "v$version" ]]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in apps/desktop-gpui/Cargo.toml"
-            exit 1
-          fi
 
       - uses: ./.github/actions/setup-js
 
@@ -69,58 +59,3 @@ jobs:
         run: |
           scripts/build-desktop-binaries.sh "$TARGET"
           scripts/build-gpui-binary.sh release "$TARGET"
-
-      - name: Load the signing files
-        env:
-          SIGNING_P12: ${{ secrets.SIGNING_P12 }}
-          SIGNING_P12_PASSWORD: ${{ secrets.SIGNING_P12_PASSWORD }}
-          UPDATER_KEY: ${{ secrets.UPDATER_KEY }}
-          UPDATER_PASSWORD: ${{ secrets.UPDATER_PASSWORD }}
-        run: |
-          umask 077
-          dir="$RUNNER_TEMP/signing"
-          mkdir -p "$dir"
-          printf '%s' "$SIGNING_P12" | base64 --decode > "$dir/signing.p12"
-          printf '%s' "$UPDATER_KEY" > "$dir/updater.key"
-          printf '%s' "$UPDATER_PASSWORD" > "$dir/updater-password.txt"
-          openssl rand -hex 24 | tr -d '\n' > "$dir/keychain-password.txt"
-          keychain="$dir/permanent-share.keychain-db"
-          security create-keychain -p "$(cat "$dir/keychain-password.txt")" "$keychain"
-          security set-keychain-settings -lut 7200 "$keychain"
-          security unlock-keychain -p "$(cat "$dir/keychain-password.txt")" "$keychain"
-          security import "$dir/signing.p12" -k "$keychain" -P "$SIGNING_P12_PASSWORD" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple: -s \
-            -k "$(cat "$dir/keychain-password.txt")" "$keychain" > /dev/null
-          rm "$dir/signing.p12"
-          echo "PERMANENT_SIGNING_DIR=$dir" >> "$GITHUB_ENV"
-
-      - name: Package and sign
-        run: scripts/permanent-package-macos.sh "$TARGET"
-
-      - name: Make the release files
-        run: |
-          git log -1 --format=%B "$GITHUB_SHA" | head -1 > "$RUNNER_TEMP/notes.txt"
-          scripts/permanent-release-assets.sh "$TARGET" "$RUNNER_TEMP/notes.txt"
-
-      - name: Keep the files of a check run
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: Permanent-Share-${{ env.VERSION }}
-          path: apps/desktop-gpui/target/${{ env.TARGET }}/release/bundle/permanent/*
-          retention-days: 3
-
-      - name: Publish the release
-        if: ${{ startsWith(github.ref, 'refs/tags/') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
-            --title "Permanent Share $VERSION" --notes-file "$RUNNER_TEMP/notes.txt" \
-            apps/desktop-gpui/target/"$TARGET"/release/bundle/permanent/*
-
-      - name: Remove the signing files
-        if: always()
-        run: |
-          security delete-keychain "$RUNNER_TEMP/signing/permanent-share.keychain-db" || true
-          rm -rf "$RUNNER_TEMP/signing"
