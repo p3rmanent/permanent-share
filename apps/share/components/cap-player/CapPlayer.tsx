@@ -1320,7 +1320,7 @@ export const CapPlayer = ({
 				<button
 					ref={replayRef}
 					type="button"
-					className={`${styles.start} ${styles.replay}`}
+					className={styles.start}
 					data-action="toggle"
 					aria-label="Replay"
 				>
