@@ -7,6 +7,10 @@
 	margin: 0 0 4px;
 }
 
+.main > button {
+	margin-top: 12px;
+}
+
 .main h2 {
 	margin: 0;
 }
