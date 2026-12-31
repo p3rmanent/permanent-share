@@ -175,14 +175,11 @@ export const pickPlaybackMode = (
 ): PlaybackMode => {
 	if (source.hls) {
 		const native = playsHlsItself(video);
-		const classic = "MediaSource" in window;
-		const mse = classic || "ManagedMediaSource" in window;
-		// Safari on a Mac runs hls.js, which can hold one segment before play.
-		// iPhone and iPad keep their own HLS player.
-		const hlsJs = isApple() ? classic && !navigator.maxTouchPoints : mse;
-		if (hlsJs) return "mse";
-		if (native) return "native";
+		const mse = "MediaSource" in window || "ManagedMediaSource" in window;
+		// In Safari 26 on a Mac, hls.js played the sound over a black picture.
+		if (native && isApple()) return "native";
 		if (mse) return "mse";
+		if (native) return "native";
 	}
 	return source.mp4 ? "file" : "none";
 };
