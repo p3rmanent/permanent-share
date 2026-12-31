@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { saveName } from "@/app/settings/actions";
 import { FormDialog } from "@/components/ui/form-dialog";
+import { Field, Input } from "@/components/ui/input";
 import ui from "@/components/ui/ui.module.css";
 
 export function EditName({ name }: { name: string }) {
@@ -19,18 +20,18 @@ export function EditName({ name }: { name: string }) {
 					onSubmit={(data) => saveName(String(data.get("name") ?? ""))}
 					onClose={() => setOpen(false)}
 				>
-					<label className={ui.label}>
-						Name
-						<input
+					<Field label="Name">
+						<Input
 							name="name"
-							className={ui.input}
 							defaultValue={name}
 							maxLength={100}
 							autoComplete="name"
 							required
 						/>
-					</label>
-					<p className={ui.muted}>Everyone who opens your videos sees it.</p>
+					</Field>
+					<p className="font-medium text-muted-foreground">
+						Everyone who opens your videos sees it.
+					</p>
 				</FormDialog>
 			)}
 		</>

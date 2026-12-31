@@ -2,6 +2,10 @@
 
 This repo is public. Commit only technical documentation: how to run, build, deploy and use the code, and how its parts talk to each other. Keep out plans, briefs, reports, meeting or status notes, costs, and names of people, customers or internal products. The same goes for comments, test data, commit messages and release notes.
 
+## Interface
+
+Every button, input, menu, pop-up, table and tab comes from `components/ui`. Style with Tailwind classes and the tokens in `app/globals.css`; add a missing variant to the shared component instead of styling one page. `components/cap-player` keeps its own controls.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

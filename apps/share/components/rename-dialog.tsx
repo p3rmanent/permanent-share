@@ -2,7 +2,7 @@
 
 import { renameVideoTo } from "@/app/library/actions";
 import { FormDialog } from "@/components/ui/form-dialog";
-import ui from "@/components/ui/ui.module.css";
+import { Field, Input } from "@/components/ui/input";
 
 export function RenameDialog({
 	id,
@@ -20,18 +20,16 @@ export function RenameDialog({
 			onSubmit={(data) => renameVideoTo(id, String(data.get("title") ?? ""))}
 			onClose={onClose}
 		>
-			<label className={ui.label}>
-				Title
-				<input
+			<Field label="Title">
+				<Input
 					name="title"
-					className={ui.input}
 					defaultValue={title}
 					maxLength={200}
 					autoComplete="off"
 					onFocus={(event) => event.currentTarget.select()}
 					required
 				/>
-			</label>
+			</Field>
 		</FormDialog>
 	);
 }

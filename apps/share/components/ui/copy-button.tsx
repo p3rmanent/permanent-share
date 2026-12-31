@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ui from "./ui.module.css";
+import { Button, type ButtonProps } from "./button";
 
 async function copy(text: string) {
 	try {
@@ -26,11 +26,13 @@ export function CopyButton({
 	text,
 	label,
 	describe,
+	variant = "tertiary",
+	size = "lg",
 }: {
 	text: string;
 	label: string;
 	describe?: string;
-}) {
+} & Pick<ButtonProps, "variant" | "size">) {
 	const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
 	useEffect(() => {
@@ -41,9 +43,9 @@ export function CopyButton({
 
 	return (
 		<>
-			<button
-				type="button"
-				className={ui.button}
+			<Button
+				variant={variant}
+				size={size}
 				aria-label={describe}
 				onClick={() =>
 					copy(text).then((copied) => setState(copied ? "copied" : "failed"))
@@ -54,8 +56,8 @@ export function CopyButton({
 					: state === "failed"
 						? "Not copied"
 						: label}
-			</button>
-			<span className={ui.hidden} aria-live="polite">
+			</Button>
+			<span className="sr-only" aria-live="polite">
 				{state === "copied" ? "Copied" : ""}
 			</span>
 		</>

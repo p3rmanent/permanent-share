@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useTransition } from "react";
 import { signOut } from "@/app/settings/actions";
 import { Avatar } from "@/components/ui/avatar";
-import { Menu } from "@/components/ui/menu";
-import ui from "@/components/ui/ui.module.css";
+import { Button } from "@/components/ui/button";
+import { Menu, MenuItem, MenuLabel, MenuSeparator } from "@/components/ui/menu";
 import { type Account, useViewer } from "@/lib/viewer";
 import styles from "./account-menu.module.css";
 
@@ -21,32 +21,28 @@ export function AccountMenu({ account }: { account: Account }) {
 	return (
 		<Menu
 			label="Account"
-			icon={<Avatar name={account.name} pictureUrl={account.pictureUrl} you />}
+			className="min-w-56"
+			trigger={
+				<Button variant="icon" size="icon-lg">
+					<Avatar name={account.name} pictureUrl={account.pictureUrl} you />
+				</Button>
+			}
 		>
-			<p className={styles.who}>
-				<strong>{account.name}</strong>
-				{account.email}
-			</p>
+			<MenuLabel className="max-w-64 wrap-anywhere">
+				{account.name}
+				<span className="block text-muted-foreground">{account.email}</span>
+			</MenuLabel>
+			<MenuSeparator />
 			{pages.map(([href, label]) => (
-				<Link
-					key={href}
-					href={href}
-					prefetch={false}
-					role="menuitem"
-					className={ui.item}
-				>
-					{label}
-				</Link>
+				<MenuItem key={href} asChild>
+					<Link href={href} prefetch={false}>
+						{label}
+					</Link>
+				</MenuItem>
 			))}
-			<button
-				type="button"
-				role="menuitem"
-				className={ui.item}
-				disabled={pending}
-				onClick={() => start(signOut)}
-			>
+			<MenuItem disabled={pending} onSelect={() => start(signOut)}>
 				Sign out
-			</button>
+			</MenuItem>
 		</Menu>
 	);
 }

@@ -8,7 +8,7 @@ import { Person } from "@/components/ui/avatar";
 import { CopyButton } from "@/components/ui/copy-button";
 import { FolderIcon } from "@/components/ui/folder-icon";
 import { FormDialog } from "@/components/ui/form-dialog";
-import { Menu } from "@/components/ui/menu";
+import { Menu, MenuItem } from "@/components/ui/menu";
 import { Status, type StatusKind } from "@/components/ui/status";
 import ui from "@/components/ui/ui.module.css";
 import { duration, shortDate } from "@/lib/format";
@@ -179,41 +179,22 @@ export function VideoRow({
 						text={video.url}
 						label="Copy link"
 						describe={`Copy link to ${video.title}`}
+						variant="quaternary"
+						size="sm"
 					/>
 					<Menu label={`More for ${video.title}`}>
-						<button
-							type="button"
-							role="menuitem"
-							className={ui.item}
-							onClick={() => setOpen("rename")}
-						>
-							Rename
-						</button>
-						<button
-							type="button"
-							role="menuitem"
-							className={ui.item}
-							onClick={() => setOpen("move")}
-						>
-							Move to folder
-						</button>
+						<MenuItem onSelect={() => setOpen("rename")}>Rename</MenuItem>
+						<MenuItem onSelect={() => setOpen("move")}>Move to folder</MenuItem>
 						{video.state === "ready" && (
-							<Link
-								role="menuitem"
-								className={ui.item}
-								href={`/library/${video.id}/trim`}
-							>
-								{trimming ? "See trimming" : "Trim"}
-							</Link>
+							<MenuItem asChild>
+								<Link href={`/library/${video.id}/trim`}>
+									{trimming ? "See trimming" : "Trim"}
+								</Link>
+							</MenuItem>
 						)}
-						<button
-							type="button"
-							role="menuitem"
-							className={ui.itemDanger}
-							onClick={() => setOpen("delete")}
-						>
+						<MenuItem danger onSelect={() => setOpen("delete")}>
 							Delete
-						</button>
+						</MenuItem>
 					</Menu>
 				</div>
 				{open === "rename" && (

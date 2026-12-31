@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FormDialog } from "@/components/ui/form-dialog";
+import { Field, Input } from "@/components/ui/input";
 import ui from "@/components/ui/ui.module.css";
 import type { Folder } from "@/lib/library";
 import { addFolder, removeFolder, renameFolderTo } from "./actions";
@@ -12,17 +13,15 @@ const name = (data: FormData) => String(data.get("name") ?? "");
 
 export function NameField({ initial = "" }: { initial?: string }) {
 	return (
-		<label className={ui.label}>
-			Name
-			<input
+		<Field label="Name">
+			<Input
 				name="name"
-				className={ui.input}
 				defaultValue={initial}
 				maxLength={80}
 				autoComplete="off"
 				required
 			/>
-		</label>
+		</Field>
 	);
 }
 
@@ -89,7 +88,7 @@ export function FolderActions({ folder }: { folder: Folder }) {
 					}}
 					onClose={close}
 				>
-					<p className={ui.muted}>
+					<p className="font-medium text-muted-foreground">
 						The videos in it stay in the library, without a folder.
 					</p>
 				</FormDialog>
