@@ -17,7 +17,7 @@ export const viewport: Viewport = {
 
 // Runs before the first paint, so a dark page never flashes white.
 const applyTheme =
-	'try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}';
+	'(()=>{const m=matchMedia("(prefers-color-scheme:dark)"),a=()=>{let t;try{t=localStorage.getItem("theme")}catch{}if(t==="dark"||(t==="system"&&m.matches))document.documentElement.dataset.theme="dark";else delete document.documentElement.dataset.theme};a();m.addEventListener("change",a)})()';
 
 export default function RootLayout({
 	children,
