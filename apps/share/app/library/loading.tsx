@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Cell, Row } from "@/components/ui/table";
-import { edgeCell, medium, VideoTable, wide } from "./video-table";
+import { edgeCell, medium, VideoTable, wide, widest } from "./video-table";
 
 const ROWS = ["a", "b", "c", "d", "e", "f", "g", "h"];
 
@@ -35,7 +35,7 @@ export default function Loading() {
 							<Cell className={medium}>
 								<Skeleton className="h-4 w-3/4" />
 							</Cell>
-							<Cell className={wide}>
+							<Cell className={widest}>
 								<Skeleton className="h-4 w-3/4" />
 							</Cell>
 							<Cell className={wide}>

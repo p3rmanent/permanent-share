@@ -3,9 +3,6 @@ import { cn } from "@/lib/cn";
 
 export function Skeleton({ className, ...props }: ComponentProps<"div">) {
 	return (
-		<div
-			className={cn("animate-pulse rounded-md bg-secondary", className)}
-			{...props}
-		/>
+		<div className={cn("animate-skeleton rounded-md", className)} {...props} />
 	);
 }

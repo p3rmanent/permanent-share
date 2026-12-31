@@ -209,6 +209,17 @@
 	}
 }
 
+@utility animate-skeleton {
+	background: linear-gradient(
+		to right,
+		var(--color-input),
+		var(--color-surface),
+		var(--color-input)
+	);
+	background-size: 300% 100%;
+	animation: skeleton 2s linear infinite;
+}
+
 @utility bg-stripes {
 	background: repeating-linear-gradient(
 		-45deg,
@@ -217,7 +228,21 @@
 	);
 }
 
+@keyframes skeleton {
+	from {
+		background-position: 150% 0;
+	}
+
+	to {
+		background-position: -150% 0;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+	.animate-skeleton {
+		animation: none;
+	}
+
 	.animate-in,
 	.animate-out {
 		animation-duration: 1ms;
@@ -229,40 +254,6 @@
 	--shadow-chip-active:
 		0 0 0 2px rgb(0 0 0 / 0.1), 0 0 2px rgb(0 0 0 / 0.1), 0 0 1px
 		rgb(0 0 0 / 0.1);
-	--bg: var(--color-surface);
-	--surface: var(--color-secondary);
-	--overlay: var(--color-popover);
-	--text: var(--color-foreground);
-	--dim: var(--color-foreground);
-	--muted: var(--color-muted-foreground);
-	--faint: var(--color-subtle-foreground);
-	--line: var(--color-border);
-	--divider: var(--color-border);
-	--hover: var(--color-hover);
-	--hover-soft: var(--color-row-hover);
-	--accent: var(--color-primary-soft);
-	--accent-hover: var(--color-primary);
-	--accent-text: var(--color-primary-foreground);
-	--action: var(--color-info);
-	--action-hover: var(--color-info-soft);
-	--danger: var(--color-destructive);
-	--field: var(--color-input);
-	--field-focus: var(--color-input);
-	--focus-ring: 0 0 0 2px var(--color-focus-halo);
-	--chip: var(--color-raised);
-	--shadow-popup: var(--shadow-popover);
-	--track-loaded: var(--color-subtle-foreground);
-	--track: var(--color-track);
-	--radius: 10px;
-	--row: 36px;
-	--edge: 36px;
-	--font: var(--font-sans);
-}
-
-@media (max-width: 767px) {
-	:root {
-		--edge: 16px;
-	}
 }
 
 [data-theme="dark"] {

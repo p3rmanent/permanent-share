@@ -18,7 +18,7 @@ import { duration, shortDate } from "@/lib/format";
 import type { Folder, LibraryVideo } from "@/lib/library";
 import { trimMessage } from "@/lib/trim-rules";
 import { moveVideoTo, removeVideo } from "./actions";
-import { edgeCell, medium, wide } from "./video-table";
+import { edgeCell, medium, wide, widest } from "./video-table";
 
 const NO_FOLDER = "none";
 const NEW_FOLDER = "new";
@@ -160,7 +160,7 @@ export function VideoRow({
 			<Cell className={medium} title={status.help}>
 				<Status kind={status.kind} label={status.label} />
 			</Cell>
-			<Cell className={wide}>
+			<Cell className={widest}>
 				{video.folderName && (
 					<span className="flex min-w-0 items-center gap-1.5">
 						<FolderIcon name={video.folderName} />

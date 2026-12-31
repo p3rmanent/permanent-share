@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { HeadCell, Table } from "@/components/ui/table";
 
 // The title has no width of its own, so it takes what the others leave.
+export const widest = "max-xl:hidden";
 export const wide = "max-lg:hidden";
 export const medium = "max-sm:hidden";
 export const edgeCell = "pl-4 md:pl-9";
@@ -14,8 +15,8 @@ export function VideoTable({ children }: { children: ReactNode }) {
 					<HeadCell first className={edgeCell}>
 						Video
 					</HeadCell>
-					<HeadCell className={`w-40 ${medium}`}>Status</HeadCell>
-					<HeadCell className={`w-40 ${wide}`}>Folder</HeadCell>
+					<HeadCell className={`w-36 ${medium}`}>Status</HeadCell>
+					<HeadCell className={`w-40 ${widest}`}>Folder</HeadCell>
 					<HeadCell className={`w-40 ${wide}`}>Recorded by</HeadCell>
 					<HeadCell end className={`w-20 ${medium}`}>
 						Length
