@@ -8,7 +8,6 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Menu, MenuItem, MenuLabel, MenuSeparator } from "@/components/ui/menu";
 import { type Account, useViewer } from "@/lib/viewer";
-import styles from "./account-menu.module.css";
 
 const pages = [
 	["/people/me", "My videos"],
@@ -20,11 +19,18 @@ export function AccountMenu({ account }: { account: Account }) {
 	const [pending, start] = useTransition();
 	return (
 		<Menu
-			label="Account"
+			label={`Account of ${account.name}`}
 			className="min-w-56"
 			trigger={
-				<Button variant="icon" size="icon-lg">
+				<Button
+					variant="quaternary"
+					size="lg"
+					className="rounded-2xl px-2 text-foreground data-[state=open]:bg-hover md:pr-3 pointer-coarse:px-3"
+				>
 					<Avatar name={account.name} pictureUrl={account.pictureUrl} you />
+					<span className="max-w-40 truncate max-md:hidden">
+						{account.name}
+					</span>
 				</Button>
 			}
 		>
@@ -56,7 +62,7 @@ export function ViewerAccount() {
 		<Link
 			href={`/login?next=${encodeURIComponent(path)}`}
 			prefetch={false}
-			className={styles.signIn}
+			className="font-medium text-muted-foreground no-underline transition-colors duration-100 hover:text-foreground"
 		>
 			Sign in
 		</Link>

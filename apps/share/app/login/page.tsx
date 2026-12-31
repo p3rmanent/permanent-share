@@ -1,11 +1,11 @@
 import { redirect } from "next/navigation";
-import { LogoMark } from "@/components/logo";
-import ui from "@/components/ui/ui.module.css";
+import { Button } from "@/components/ui/button";
 import { currentUser } from "@/lib/auth";
 import { brand } from "@/lib/brand";
 import { signInDomain } from "@/lib/google";
 import { googleProvider } from "@/lib/google-provider";
 import { safeNext } from "@/lib/next-path";
+import { SignInCard } from "./card";
 import { RememberReturn } from "./remember-return";
 
 export const metadata = { title: "Sign in" };
@@ -37,41 +37,40 @@ export default async function Login({
 			? known[search.error]
 			: null;
 	const connecting = next.startsWith("/connect?");
+	const google = googleProvider();
 	return (
-		<main className={ui.panel}>
-			<LogoMark size={32} />
-			<h1>{connecting ? "Sign in to connect your Mac" : brand.name}</h1>
-			{problem && (
-				<p role="alert" className={ui.error}>
-					{problem}
+		<SignInCard
+			title={connecting ? "Sign in to connect your Mac" : "Sign in"}
+			problem={problem}
+			action={
+				google && (
+					<Button variant="tertiary" size="lg" asChild>
+						<a href={`/api/auth/google?next=${encodeURIComponent(next)}`}>
+							Continue with Google
+						</a>
+					</Button>
+				)
+			}
+		>
+			{google ? (
+				<p>
+					{brand.name} is for people at {brand.company}, with your{" "}
+					{signInDomain()} account.
 				</p>
-			)}
-			{googleProvider() ? (
-				<>
-					<p className={ui.muted}>
-						For people at {brand.company}, with your {signInDomain()} account.
-					</p>
-					<a
-						href={`/api/auth/google?next=${encodeURIComponent(next)}`}
-						className={ui.primary}
-					>
-						Continue with Google
-					</a>
-				</>
 			) : (
 				<>
-					<p className={ui.muted}>
+					<p>
 						You sign in with a private link. Ask the person who runs{" "}
 						{brand.name} for one, then open it in this browser.
 						{connecting && " Then click Sign in again in the Mac app."}
 					</p>
-					<p className={ui.muted}>
+					<p>
 						Each link works once and expires after a while. If yours no longer
 						works, ask for a new one.
 					</p>
 					{!connecting && <RememberReturn path={next} />}
 				</>
 			)}
-		</main>
+		</SignInCard>
 	);
 }

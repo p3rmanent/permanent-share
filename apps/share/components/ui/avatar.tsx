@@ -5,13 +5,11 @@ export function Avatar({
 	name,
 	pictureUrl = null,
 	you = false,
-	large = false,
 	className,
 }: {
 	name: string;
 	pictureUrl?: string | null;
 	you?: boolean;
-	large?: boolean;
 	className?: string;
 }) {
 	return (
@@ -20,7 +18,6 @@ export function Avatar({
 			className={cn(
 				"relative inline-flex size-5 shrink-0 items-center justify-center overflow-clip rounded-full bg-linear-to-b from-[#e5e5e5] to-[#b2b2b2] text-xs font-semibold text-white",
 				you && "from-[#666666] to-[#333333]",
-				large && "size-14 text-2xl",
 				className,
 			)}
 		>

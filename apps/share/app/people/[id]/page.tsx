@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import library from "@/app/library/library.module.css";
 import {
 	address,
 	readFilter,
 	type Search,
 	VideoList,
 } from "@/app/library/video-list";
-import { EditName } from "@/components/edit-name";
 import { SiteHeader } from "@/components/site-header";
 import { Avatar } from "@/components/ui/avatar";
-import ui from "@/components/ui/ui.module.css";
 import { currentUser } from "@/lib/auth";
 import { pageUser } from "@/lib/page-user";
 import { getPerson } from "@/lib/people";
-import styles from "./person.module.css";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Search };
 
@@ -41,19 +37,17 @@ export default async function PersonPage({ params, searchParams }: Props) {
 	return (
 		<>
 			<SiteHeader user={user} current={mine ? "mine" : undefined} />
-			<main className={library.main}>
-				<header className={styles.person}>
+			<main className="pb-50">
+				<header className="mb-6 flex min-h-8 items-center gap-1.5 px-4 font-medium md:px-9">
 					<Avatar
 						name={person.name}
 						pictureUrl={person.pictureUrl}
 						you={mine}
-						large
 					/>
-					<div className={styles.about}>
+					<div className="flex min-w-0 flex-wrap gap-x-1.5 wrap-anywhere">
 						<h1>{person.name}</h1>
-						<p className={ui.muted}>{person.email}</p>
+						<p className="text-muted-foreground">{person.email}</p>
 					</div>
-					{mine && <EditName name={person.name} />}
 				</header>
 				<VideoList
 					path={`/people/${mine ? "me" : person.id}`}

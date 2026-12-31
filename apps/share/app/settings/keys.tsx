@@ -1,101 +1,112 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
+import {
+	Dialog,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogTitle,
+} from "@/components/ui/dialog";
 import { FormDialog } from "@/components/ui/form-dialog";
-import ui from "@/components/ui/ui.module.css";
+import { Field, Input } from "@/components/ui/input";
+import { SectionHeader, SettingsRow } from "@/components/ui/settings-row";
 import { shortDate } from "@/lib/format";
 import type { AccessKey } from "@/lib/library";
 import { createKey, revokeKey } from "./actions";
-import styles from "./settings.module.css";
 
 export function Keys({ keys }: { keys: AccessKey[] }) {
-	const form = useRef<HTMLFormElement>(null);
+	const created = useRef<string | null>(null);
+	const [creating, setCreating] = useState(false);
 	const [token, setToken] = useState<string | null>(null);
-	const [error, setError] = useState<string | null>(null);
 	const [revoking, setRevoking] = useState<AccessKey | null>(null);
-	const [pending, start] = useTransition();
 	return (
 		<>
-			<form
-				ref={form}
-				className={styles.row}
-				onSubmit={(event) => {
-					event.preventDefault();
-					const label = String(new FormData(event.currentTarget).get("label"));
-					start(async () => {
-						const result = await createKey(label).catch(
-							(): Awaited<ReturnType<typeof createKey>> => ({
-								error: "This did not work. Try again.",
-							}),
-						);
-						setError(result.error ?? null);
-						setToken(result.token ?? null);
-						if (result.token) form.current?.reset();
-					});
-				}}
+			<SectionHeader title="Access keys">
+				A key lets a coding agent or a script share videos as you. Only you see
+				your keys.
+			</SectionHeader>
+			{keys.map((key) => (
+				<SettingsRow
+					key={key.id}
+					label={key.label ?? "Key"}
+					description={`Created ${shortDate(key.createdAt)}, ${
+						key.lastUsedAt
+							? `last used ${shortDate(key.lastUsedAt)}`
+							: "never used"
+					}`}
+				>
+					<Button
+						variant="secondary"
+						size="lg"
+						aria-label={`Revoke ${key.label ?? "key"}`}
+						onClick={() => setRevoking(key)}
+					>
+						Revoke
+					</Button>
+				</SettingsRow>
+			))}
+			<SettingsRow
+				label="New key"
+				description={
+					keys.length === 0
+						? "You have no keys yet"
+						: "Use a separate key for each tool"
+				}
 			>
-				<input
-					name="label"
-					className={ui.input}
-					aria-label="Name of the new key"
-					placeholder="What will use it, such as Claude Code"
-					maxLength={60}
-					autoComplete="off"
-					required
-				/>
-				<button type="submit" className={ui.button} disabled={pending}>
+				<Button variant="secondary" size="lg" onClick={() => setCreating(true)}>
 					Create key
-				</button>
-			</form>
-			{error && (
-				<p role="alert" className={ui.error}>
-					{error}
-				</p>
+				</Button>
+			</SettingsRow>
+			{creating && (
+				<FormDialog
+					title="New access key"
+					submit="Create key"
+					onSubmit={async (data) => {
+						const result = await createKey(String(data.get("label") ?? ""));
+						created.current = result.token ?? null;
+						return result;
+					}}
+					onClose={() => {
+						setCreating(false);
+						setToken(created.current);
+						created.current = null;
+					}}
+				>
+					<Field label="Name">
+						<Input
+							name="label"
+							placeholder="What will use it, such as Claude Code"
+							maxLength={60}
+							autoComplete="off"
+							required
+						/>
+					</Field>
+				</FormDialog>
 			)}
-			{token && (
-				<div className={styles.token} aria-live="polite">
-					<p>Copy this key now. It is not shown again.</p>
-					<code>{token}</code>
-					<div className={styles.tokenButtons}>
-						<CopyButton text={token} label="Copy key" />
-						<button
-							type="button"
-							className={ui.plain}
-							onClick={() => setToken(null)}
-						>
-							Done
-						</button>
-					</div>
-				</div>
-			)}
-			{keys.length === 0 ? (
-				<p className={ui.muted}>You have no keys.</p>
-			) : (
-				<ul className={styles.keys}>
-					{keys.map((key) => (
-						<li key={key.id}>
-							<div>
-								<strong>{key.label ?? "Key"}</strong>
-								<p className={ui.muted}>
-									Created {shortDate(key.createdAt)},{" "}
-									{key.lastUsedAt
-										? `last used ${shortDate(key.lastUsedAt)}`
-										: "never used"}
-								</p>
-							</div>
-							<button
-								type="button"
-								className={ui.danger}
-								aria-label={`Revoke ${key.label ?? "key"}`}
-								onClick={() => setRevoking(key)}
-							>
-								Revoke
-							</button>
-						</li>
-					))}
-				</ul>
-			)}
+			<Dialog
+				open={token !== null}
+				onOpenChange={(open) => !open && setToken(null)}
+			>
+				<DialogContent onInteractOutside={(event) => event.preventDefault()}>
+					<DialogTitle>Copy this key now</DialogTitle>
+					<DialogDescription>It is not shown again.</DialogDescription>
+					<code className="rounded-sm bg-input px-2 py-2 wrap-anywhere">
+						{token}
+					</code>
+					<DialogFooter>
+						<DialogClose asChild>
+							<Button variant="quaternary" size="lg">
+								Done
+							</Button>
+						</DialogClose>
+						<CopyButton text={token ?? ""} label="Copy key" variant="primary" />
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
 			{revoking && (
 				<FormDialog
 					title={`Revoke “${revoking.label ?? "key"}”?`}
@@ -104,7 +115,7 @@ export function Keys({ keys }: { keys: AccessKey[] }) {
 					onSubmit={() => revokeKey(revoking.id)}
 					onClose={() => setRevoking(null)}
 				>
-					<p className={ui.muted}>
+					<p className="font-medium text-muted-foreground">
 						Whatever uses this key is signed out at once. Its videos stay.
 					</p>
 				</FormDialog>

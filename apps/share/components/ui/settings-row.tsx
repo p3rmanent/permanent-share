@@ -20,22 +20,33 @@ export function SectionHeader({
 export function SettingsRow({
 	label,
 	description,
+	error,
+	errorId,
 	children,
 }: {
 	label: ReactNode;
 	description?: ReactNode;
+	error?: ReactNode;
+	errorId?: string;
 	children?: ReactNode;
 }) {
 	return (
 		<div className="flex w-full min-w-0 items-center justify-between gap-6 max-md:flex-col max-md:items-start max-md:gap-3">
-			<div className="flex min-w-0 flex-col gap-1 font-medium">
+			<div className="flex min-w-0 flex-col gap-1 font-medium wrap-anywhere">
 				<span className="text-foreground">{label}</span>
 				{description && (
 					<span className="text-muted-foreground">{description}</span>
 				)}
+				{error && (
+					<span id={errorId} role="alert" className="text-destructive">
+						{error}
+					</span>
+				)}
 			</div>
 			{children && (
-				<div className="flex shrink-0 items-center gap-2">{children}</div>
+				<div className="flex shrink-0 items-center gap-2 max-md:w-full">
+					{children}
+				</div>
 			)}
 		</div>
 	);
