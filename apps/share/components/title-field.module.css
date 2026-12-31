@@ -1,0 +1,59 @@
+.title {
+	position: relative;
+	display: grid;
+	width: fit-content;
+	max-width: min(100%, 41ch);
+	margin: 0;
+	font-size: 24px;
+	font-weight: 550;
+	line-height: 30px;
+	letter-spacing: -0.5px;
+}
+
+.title span,
+.title textarea {
+	grid-area: 1 / 1;
+	min-width: 0;
+	font: inherit;
+	letter-spacing: inherit;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.title[data-editable] {
+	min-width: 120px;
+}
+
+.title[data-editable] span {
+	visibility: hidden;
+	padding-right: 2px;
+}
+
+.title textarea {
+	box-sizing: content-box;
+	width: 100%;
+	height: 100%;
+	margin: -4px -8px;
+	padding: 4px 8px;
+	overflow: hidden;
+	resize: none;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+	caret-color: var(--action);
+	cursor: text;
+	transition:
+		background-color 100ms,
+		box-shadow 100ms;
+}
+
+.title textarea:hover {
+	background: var(--field);
+}
+
+.title textarea:focus {
+	outline: none;
+	background: var(--field-focus);
+	box-shadow: var(--focus-ring);
+}

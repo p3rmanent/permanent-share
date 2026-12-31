@@ -8,10 +8,9 @@ import {
 	useState,
 } from "react";
 import { Player, type PlayerHandle } from "@/components/player";
-import { RenameDialog } from "@/components/rename-dialog";
+import { TitleField } from "@/components/title-field";
 import { Person } from "@/components/ui/avatar";
 import { CopyButton } from "@/components/ui/copy-button";
-import ui from "@/components/ui/ui.module.css";
 import { Transcript, useTranscript } from "@/components/watch-transcript";
 import { brand } from "@/lib/brand";
 import type { PublicVideo } from "@/lib/public-video";
@@ -49,8 +48,9 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 	const [slow, setSlow] = useState(false);
 	const [line, setLine] = useState(-1);
 	const [finished, setFinished] = useState(false);
-	const [renaming, setRenaming] = useState(false);
 	const signedIn = useViewer()?.signedIn === true;
+	const [problem, setProblem] = useState<string | null>(null);
+	const renamed = useRef(false);
 	const written = useRef(false);
 	const player = useRef<PlayerHandle>(null);
 	const stage = useRef<HTMLDivElement>(null);
@@ -96,7 +96,9 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 		const timer = setInterval(async () => {
 			if (++checks >= TITLE_CHECKS) clearInterval(timer);
 			const next = await fetchState(id);
-			if (next?.title) setVideo((now) => ({ ...now, title: next.title }));
+			if (next?.title && !renamed.current) {
+				setVideo((now) => ({ ...now, title: next.title }));
+			}
 		}, 3000);
 		return () => clearInterval(timer);
 	}, [id, transcriptStatus]);
@@ -177,44 +179,25 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 			</div>
 			<div className={styles.about}>
 				<div>
-					<div className={styles.heading}>
-						<h1 className={styles.title}>{video.title}</h1>
-						{signedIn && (
-							<button
-								type="button"
-								className={`${ui.icon} ${styles.rename}`}
-								aria-label="Rename video"
-								title="Rename"
-								onClick={() => setRenaming(true)}
-							>
-								<svg
-									width="16"
-									height="16"
-									viewBox="0 0 16 16"
-									fill="none"
-									stroke="currentColor"
-									strokeWidth="1.5"
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									aria-hidden="true"
-								>
-									<path d="M10.5 3.5 12.5 5.5 5.5 12.5 3 13 3.5 10.5Z" />
-								</svg>
-							</button>
-						)}
-					</div>
-					{renaming && (
-						<RenameDialog
-							id={id}
-							title={video.title ?? ""}
-							onRenamed={(title) => setVideo((now) => ({ ...now, title }))}
-							onClose={() => setRenaming(false)}
-						/>
-					)}
+					<TitleField
+						id={id}
+						title={video.title ?? ""}
+						editable={signedIn}
+						onProblem={setProblem}
+						onRenamed={(title) => {
+							renamed.current = true;
+							setVideo((now) => ({ ...now, title }));
+						}}
+					/>
 					<p className={styles.meta}>
 						<Person name={owner} />
 						<span aria-hidden="true">·</span>
 						<time dateTime={date.iso}>{date.text}</time>
+						{problem && (
+							<span role="alert" className={styles.problem}>
+								{problem}
+							</span>
+						)}
 					</p>
 				</div>
 				<div className={styles.actions}>
