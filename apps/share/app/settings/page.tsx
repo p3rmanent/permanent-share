@@ -1,3 +1,4 @@
+import { EditName } from "@/components/edit-name";
 import { SiteHeader } from "@/components/site-header";
 import ui from "@/components/ui/ui.module.css";
 import { brand } from "@/lib/brand";
@@ -14,12 +15,13 @@ export default async function Settings() {
 	const [keys, terms] = await Promise.all([listKeys(user.id), listTerms()]);
 	return (
 		<>
-			<SiteHeader current="settings" />
+			<SiteHeader user={user} />
 			<main className={styles.main}>
 				<h1>Settings</h1>
 				<p className={ui.muted}>
 					Signed in as {user.name}, {user.email}
 				</p>
+				<EditName name={user.name} />
 				<section>
 					<h2>Word list for transcripts</h2>
 					<p className={ui.muted}>

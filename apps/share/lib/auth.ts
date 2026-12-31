@@ -101,7 +101,8 @@ export async function claimState(state: string) {
 
 export async function userForGoogle(person: GooglePerson) {
 	const [known] = await sql<{ id: string; blocked: boolean }>`
-		UPDATE users SET name = ${person.name}, picture_url = ${person.pictureUrl}
+		UPDATE users SET name = CASE WHEN name_edited THEN name ELSE ${person.name} END,
+			picture_url = ${person.pictureUrl}
 		WHERE google_sub = ${person.sub}
 		RETURNING id, blocked_at IS NOT NULL AS blocked`;
 	if (known) return known.blocked ? "blocked" : { id: known.id };
@@ -109,7 +110,8 @@ export async function userForGoogle(person: GooglePerson) {
 		INSERT INTO users AS u (id, email, name, picture_url, google_sub)
 		VALUES (${newId()}, ${person.email}, ${person.name}, ${person.pictureUrl}, ${person.sub})
 		ON CONFLICT (email) DO UPDATE SET google_sub = excluded.google_sub,
-			name = excluded.name, picture_url = excluded.picture_url
+			name = CASE WHEN u.name_edited THEN u.name ELSE excluded.name END,
+			picture_url = excluded.picture_url
 		WHERE u.google_sub IS NULL
 		RETURNING id, blocked_at IS NOT NULL AS blocked`;
 	if (!row) return "other_account";

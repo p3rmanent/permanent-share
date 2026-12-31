@@ -1,0 +1,23 @@
+.who {
+	display: grid;
+	max-width: 260px;
+	margin: 0 0 4px;
+	padding: 4px 8px 8px;
+	border-bottom: 1px solid var(--divider);
+	color: var(--muted);
+	overflow-wrap: anywhere;
+}
+
+.who strong {
+	color: var(--text);
+}
+
+.signIn {
+	color: var(--muted);
+	text-decoration: none;
+	transition: color 100ms;
+}
+
+.signIn:hover {
+	color: var(--text);
+}

@@ -12,9 +12,11 @@ const STEPS: Record<string, (index: number, count: number) => number> = {
 
 export function Menu({
 	label,
+	icon,
 	children,
 }: {
 	label: string;
+	icon?: ReactNode;
 	children: ReactNode;
 }) {
 	const [open, setOpen] = useState(false);
@@ -44,14 +46,16 @@ export function Menu({
 				aria-label={label}
 				onClick={() => setOpen(!open)}
 			>
-				<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-					<path
-						d="M3 8h.01M8 8h.01M13 8h.01"
-						stroke="currentColor"
-						strokeWidth="2"
-						strokeLinecap="round"
-					/>
-				</svg>
+				{icon ?? (
+					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+						<path
+							d="M3 8h.01M8 8h.01M13 8h.01"
+							stroke="currentColor"
+							strokeWidth="2"
+							strokeLinecap="round"
+						/>
+					</svg>
+				)}
 			</button>
 			{open && (
 				<div

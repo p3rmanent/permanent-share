@@ -113,6 +113,7 @@ export function VideoRow({
 }) {
 	const [open, setOpen] = useState<"rename" | "move" | "delete" | null>(null);
 	const close = () => setOpen(null);
+	const mine = video.ownerId === userId;
 	const status = statusOf(video);
 	const note = trimNote(video);
 	const trimming =
@@ -155,7 +156,13 @@ export function VideoRow({
 				)}
 			</td>
 			<td className={styles.wide}>
-				<Person name={video.ownerName} you={video.ownerId === userId} />
+				<Link
+					href={`/people/${mine ? "me" : video.ownerId}`}
+					prefetch={false}
+					className={styles.owner}
+				>
+					<Person name={video.ownerName} you={mine} />
+				</Link>
 			</td>
 			<td className={styles.number}>
 				{video.durationSeconds === null ? "—" : duration(video.durationSeconds)}

@@ -282,12 +282,14 @@
 }
 
 .avatar {
+	position: relative;
 	display: inline-flex;
 	flex: none;
 	align-items: center;
 	justify-content: center;
 	width: 20px;
 	height: 20px;
+	overflow: hidden;
 	border-radius: 50%;
 	background: var(--avatar);
 	color: var(--avatar-text);
@@ -299,6 +301,16 @@
 .avatar[data-you] {
 	background: var(--avatar-you);
 	color: var(--avatar-you-text);
+}
+
+.avatar[data-large] {
+	width: 48px;
+	height: 48px;
+	font-size: 20px;
+}
+
+.avatar img {
+	object-fit: cover;
 }
 
 .person {

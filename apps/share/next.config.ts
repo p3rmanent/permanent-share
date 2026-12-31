@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const privatePages = [
 	"/library/:path*",
+	"/people/:path*",
 	"/settings",
 	"/login",
 	"/welcome",

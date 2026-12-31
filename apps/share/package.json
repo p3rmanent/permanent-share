@@ -14,7 +14,7 @@
 		"person": "node scripts/person.mjs",
 		"export": "node scripts/export.mjs",
 		"check-credit": "node --env-file=.env.local scripts/check-credit.mjs",
-		"test:site": "SITE_TEST=1 node --env-file=.env.local --test --test-concurrency=1 --experimental-strip-types tests/site.test.ts tests/care.test.ts tests/titles.test.ts"
+		"test:site": "SITE_TEST=1 node --env-file=.env.local --test --test-concurrency=1 --experimental-strip-types tests/site.test.ts tests/care.test.ts tests/titles.test.ts tests/people.test.ts"
 	},
 	"engines": {
 		"node": ">=22"

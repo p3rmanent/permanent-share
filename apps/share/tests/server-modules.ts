@@ -7,6 +7,7 @@ const empty = "data:text/javascript,";
 const stand: Record<string, string> = {
 	"server-only": empty,
 	"next/cache": `${empty}export const revalidatePath = (path) => globalThis.refreshed.push(path)`,
+	"next/headers": `${empty}export const cookies = async () => new Map()`,
 	"next/server": `${empty}export const after = (work) => globalThis.afterWork.push(work)`,
 	"@/lib/on-ready": `${empty}export const onAssetReady = async (asset) => globalThis.readyAssets.push(asset.id)`,
 };

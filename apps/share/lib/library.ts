@@ -52,6 +52,7 @@ const likePattern = (text: string) =>
 export async function listVideos(filter: {
 	query: string;
 	folderId: string | null;
+	ownerId: string | null;
 	page: number;
 }) {
 	const pattern = filter.query ? likePattern(filter.query) : null;
@@ -84,6 +85,7 @@ export async function listVideos(filter: {
 		) t ON true
 		LEFT JOIN transcripts s ON s.asset_id = v.current_asset_id
 		WHERE v.deleted_at IS NULL
+			AND (${filter.ownerId}::text IS NULL OR v.owner_id = ${filter.ownerId})
 			AND (${filter.folderId}::text IS NULL OR v.folder_id = ${filter.folderId})
 			AND (${pattern}::text IS NULL OR v.title ILIKE ${pattern} OR s.text ILIKE ${pattern})
 		ORDER BY v.created_at DESC, v.id
@@ -100,9 +102,10 @@ export async function listVideos(filter: {
 	return { videos, more: rows.length > PAGE_SIZE };
 }
 
-export const listFolders = () => sql<Folder>`
+export const listFolders = (ownerId: string | null) => sql<Folder>`
 	SELECT f.id, f.name, count(v.id)::int AS videos
 	FROM folders f LEFT JOIN videos v ON v.folder_id = f.id AND v.deleted_at IS NULL
+		AND (${ownerId}::text IS NULL OR v.owner_id = ${ownerId})
 	GROUP BY f.id ORDER BY lower(f.name)`;
 
 export async function createFolder(name: string, userId: string) {

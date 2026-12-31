@@ -19,7 +19,7 @@ export default async function TrimPage({
 }) {
 	const { id } = await params;
 	if (!isVideoId(id)) notFound();
-	await pageUser(`/library/${id}/trim`);
+	const user = await pageUser(`/library/${id}/trim`);
 	let video = await getVideo(id);
 	if (video?.asset && video.state === "ready" && !video.asset.mp4Url) {
 		await completeAddresses(video.asset.id).catch(() => {});
@@ -30,7 +30,7 @@ export default async function TrimPage({
 	const trim = await latestTrim(id);
 	return (
 		<>
-			<SiteHeader current="library" />
+			<SiteHeader user={user} current="library" />
 			<main className={styles.main}>
 				<h1>Trim “{video.title}”</h1>
 				{asset?.mp4Url && asset.durationSeconds ? (

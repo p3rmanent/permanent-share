@@ -1,9 +1,17 @@
 import Link from "next/link";
-import { signOut } from "@/app/settings/actions";
+import { AccountMenu } from "@/components/account-menu";
 import { ThemeSwitch } from "@/components/theme-switch";
+import type { User } from "@/lib/auth";
 import styles from "./site-header.module.css";
 
-export function SiteHeader({ current }: { current: "library" | "settings" }) {
+export function SiteHeader({
+	user,
+	current,
+}: {
+	user: User;
+	current?: "library" | "mine";
+}) {
+	const { name, email, pictureUrl } = user;
 	return (
 		<header className={styles.header}>
 			<nav aria-label="Main" className={styles.nav}>
@@ -14,17 +22,17 @@ export function SiteHeader({ current }: { current: "library" | "settings" }) {
 					Library
 				</Link>
 				<Link
-					href="/settings"
-					aria-current={current === "settings" ? "page" : undefined}
+					href="/people/me"
+					aria-current={current === "mine" ? "page" : undefined}
 				>
-					Settings
+					My videos
 				</Link>
 				<Link href="/download">Mac app</Link>
-				<form action={signOut}>
-					<button type="submit">Sign out</button>
-				</form>
 			</nav>
-			<ThemeSwitch />
+			<div className={styles.tools}>
+				<ThemeSwitch />
+				<AccountMenu account={{ name, email, pictureUrl }} />
+			</div>
 		</header>
 	);
 }

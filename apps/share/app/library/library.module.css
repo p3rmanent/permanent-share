@@ -121,6 +121,21 @@
 	background: var(--hover);
 }
 
+.owner {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	margin-left: -4px;
+	padding: 4px 6px 4px 4px;
+	border-radius: 6px;
+	text-decoration: none;
+	transition: background-color 100ms;
+}
+
+.owner:hover {
+	background: var(--hover);
+}
+
 .poster {
 	position: relative;
 	flex: none;

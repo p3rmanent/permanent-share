@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSession, currentUser, endWebSession } from "@/lib/auth";
 import * as library from "@/lib/library";
+import { renamePerson } from "@/lib/people";
 
 export type KeyResult = { error?: string; token?: string };
 
@@ -14,6 +15,16 @@ const text = (value: unknown, limit: number) =>
 	typeof value === "string"
 		? value.replace(/\s+/g, " ").trim().slice(0, limit)
 		: "";
+
+export async function saveName(value: string): Promise<KeyResult> {
+	const user = await currentUser();
+	if (!user) return SIGNED_OUT;
+	const name = text(value, 100);
+	if (!name) return { error: "Write your name." };
+	await renamePerson(user.id, name);
+	refresh();
+	return {};
+}
 
 export async function createKey(label: string): Promise<KeyResult> {
 	const user = await currentUser();

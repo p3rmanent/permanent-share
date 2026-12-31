@@ -13,7 +13,7 @@ export default function ErrorPage({
 }) {
 	useEffect(() => console.error(error), [error]);
 	return (
-		<Shell>
+		<Shell account={false}>
 			<Notice
 				title="Something went wrong on our side"
 				action={

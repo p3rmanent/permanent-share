@@ -224,6 +224,67 @@ test("the app API only reaches a person's own videos", { skip }, async () => {
 	await db("DELETE FROM videos WHERE id = $1", [video]);
 });
 
+test("profiles and account details need sign-in", { skip }, async () => {
+	const { session } = await signIn("good");
+	const [user] = await db("SELECT id, name FROM users WHERE email = $1", [
+		EMAIL,
+	]);
+	const other = newId();
+	const theirs = "test-google-three@example.org";
+	await db("INSERT INTO users (id, email, name) VALUES ($1, $2, 'Three')", [
+		other,
+		theirs,
+	]);
+	const videos = [
+		{ id: newVideoId(), owner: user?.id, title: "Recorded by me" },
+		{ id: newVideoId(), owner: other, title: "Recorded by Three" },
+	];
+	for (const { id, owner, title } of videos) {
+		await db("INSERT INTO videos (id, owner_id, title) VALUES ($1, $2, $3)", [
+			id,
+			owner,
+			title,
+		]);
+	}
+
+	const stranger = await go("/api/me");
+	assert.deepEqual(await stranger.json(), { signedIn: false });
+	const me = await go("/api/me", { cookie: session });
+	assert.equal(me.headers.get("cache-control"), "no-store");
+	assert.deepEqual(await me.json(), {
+		signedIn: true,
+		name: user?.name,
+		email: EMAIL,
+		pictureUrl: null,
+	});
+
+	for (const id of ["me", other, "nobody"]) {
+		const answer = await go(`/people/${id}`);
+		assert.equal(answer.status, 307, id);
+		assert.equal(
+			answer.headers.get("location"),
+			`/login?next=${encodeURIComponent(`/people/${id}`)}`,
+		);
+		const body = await answer.text();
+		assert.ok(!body.includes("Three") && !body.includes("example.org"), id);
+	}
+	const watch = await (await go(`/${videos[1]?.id}`)).text();
+	assert.ok(watch.includes("Three"));
+	assert.ok(!watch.includes(theirs) && !watch.includes(other));
+
+	const mine = await (await go("/people/me", { cookie: session })).text();
+	assert.ok(mine.includes("Recorded by me") && mine.includes(EMAIL));
+	assert.ok(!mine.includes("Recorded by Three"));
+	const profile = await go(`/people/${other}`, { cookie: session });
+	const page = await profile.text();
+	assert.ok(page.includes("Recorded by Three") && page.includes(theirs));
+	assert.ok(!page.includes("Recorded by me") && !page.includes("Edit name"));
+	assert.equal((await go("/people/nobody", { cookie: session })).status, 404);
+	await db("DELETE FROM videos WHERE id = ANY($1)", [
+		videos.map(({ id }) => id),
+	]);
+});
+
 test("webhooks need a valid signature and may repeat", { skip }, async () => {
 	const id = `evt_test_${newId()}`;
 	const body = JSON.stringify({

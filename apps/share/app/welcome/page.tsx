@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { LogoMark } from "@/components/logo";
 import ui from "@/components/ui/ui.module.css";
+import { returnPath } from "@/lib/return-path";
 import { signIn } from "./actions";
 
 export default function Welcome() {
@@ -41,7 +42,9 @@ export default function Welcome() {
 					disabled={pending}
 					onClick={() =>
 						start(async () => {
-							const problem = await signIn(token.current).catch(() => null);
+							const problem = await signIn(token.current, returnPath()).catch(
+								() => null,
+							);
 							setError(
 								problem === null
 									? "The connection failed. Open the link again."

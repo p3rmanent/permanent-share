@@ -1,9 +1,16 @@
 import type { ReactNode } from "react";
+import { ViewerAccount } from "@/components/account-menu";
 import { LogoMark } from "@/components/logo";
 import { brand } from "@/lib/brand";
 import styles from "./shell.module.css";
 
-export function Shell({ children }: { children: ReactNode }) {
+export function Shell({
+	children,
+	account = true,
+}: {
+	children: ReactNode;
+	account?: boolean;
+}) {
 	return (
 		<div className={styles.shell}>
 			<header className={styles.header}>
@@ -11,6 +18,7 @@ export function Shell({ children }: { children: ReactNode }) {
 					<LogoMark size={24} />
 					{brand.company.toUpperCase()}
 				</a>
+				{account && <ViewerAccount />}
 			</header>
 			{children}
 			<footer className={styles.footer}>

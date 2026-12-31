@@ -6,6 +6,7 @@ import { brand } from "@/lib/brand";
 import { signInDomain } from "@/lib/google";
 import { googleProvider } from "@/lib/google-provider";
 import { safeNext } from "@/lib/next-path";
+import { RememberReturn } from "./remember-return";
 
 export const metadata = { title: "Sign in" };
 
@@ -58,10 +59,18 @@ export default async function Login({
 					</a>
 				</>
 			) : (
-				<p className={ui.muted}>
-					Open your private sign-in link in this browser.
-					{connecting && " Then click Sign in again in the Mac app."}
-				</p>
+				<>
+					<p className={ui.muted}>
+						You sign in with a private link. Ask the person who runs{" "}
+						{brand.name} for one, then open it in this browser.
+						{connecting && " Then click Sign in again in the Mac app."}
+					</p>
+					<p className={ui.muted}>
+						Each link works once and expires after a while. If yours no longer
+						works, ask for a new one.
+					</p>
+					{!connecting && <RememberReturn path={next} />}
+				</>
 			)}
 		</main>
 	);

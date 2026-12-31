@@ -77,7 +77,7 @@ bun run sign-in-link name@example.com "First Last"
 2. Create an OAuth client of type **Web application** with the redirect address `https://share.example.com/api/auth/callback/google`.
 3. Add its two values to Vercel as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then deploy.
 
-The button appears by itself. Anyone who used a private link before keeps their videos, because the address is the same.
+The button appears by itself. Until then the sign-in page asks people to get a private link. Anyone who used a private link before keeps their videos, because the address is the same.
 
 ## Block someone
 

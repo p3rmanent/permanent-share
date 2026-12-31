@@ -16,6 +16,7 @@ import { Transcript, useTranscript } from "@/components/watch-transcript";
 import { brand } from "@/lib/brand";
 import type { PublicVideo } from "@/lib/public-video";
 import { lineAt } from "@/lib/transcript-view";
+import { useViewer } from "@/lib/viewer";
 import styles from "./watch.module.css";
 import { WatchNotice } from "./watch-notice";
 
@@ -43,19 +44,13 @@ async function fetchState(id: string): Promise<PublicVideo | null> {
 	return response.json().catch(() => null);
 }
 
-async function fetchSignedIn(): Promise<boolean> {
-	const response = await fetch("/api/me").catch(() => null);
-	const answer = response?.ok ? await response.json().catch(() => null) : null;
-	return answer?.signedIn === true;
-}
-
 export function Watch({ id, url, initial, owner, date, talk }: Props) {
 	const [video, setVideo] = useState(initial);
 	const [slow, setSlow] = useState(false);
 	const [line, setLine] = useState(-1);
 	const [finished, setFinished] = useState(false);
-	const [signedIn, setSignedIn] = useState(false);
 	const [renaming, setRenaming] = useState(false);
+	const signedIn = useViewer()?.signedIn === true;
 	const written = useRef(false);
 	const player = useRef<PlayerHandle>(null);
 	const stage = useRef<HTMLDivElement>(null);
@@ -90,10 +85,6 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 			document.removeEventListener("visibilitychange", checkNow);
 		};
 	}, [id, waiting]);
-
-	useEffect(() => {
-		fetchSignedIn().then(setSignedIn);
-	}, []);
 
 	const transcriptStatus = transcript?.status;
 	useEffect(() => {

@@ -50,7 +50,7 @@ Cap Infra connections sometimes stall. Use short timeouts and retry.
 | `GET /api/videos/:id/state` | `{ state, title, hlsUrl, mp4Url, posterUrl, width, height, durationSeconds }`. No sign-in. Addresses only when `ready` |
 | `GET /api/videos/:id/captions.vtt` | WebVTT made by us. `404` until the transcript is ready |
 | `GET /api/videos/:id/transcript` | `{ status, language, lines: [{ start, end, text }] }`, times in seconds. `status` is `none`, `working`, `ready`, `empty` or `failed`. No sign-in, and only for a video that is not deleted |
-| `GET /api/me` | `{ signedIn }` for the browser session. The watch page uses it to show the rename button |
+| `GET /api/me` | `{ signedIn: true, name, email, pictureUrl }` of the signed-in person's own account, or only `{ signedIn: false }`. Pages for viewers are cached, so they use it in the browser for the account menu and the rename button |
 | `GET /api/desktop-update/<platform>/<version>` | `204` when up to date, or `{ version, url, signature, notes }` |
 
 The update route reads `update.json`, a file attached to our latest GitHub Release: `{ version, url, signature, notes }`. `url` must start with `<NEXT_PUBLIC_SOURCE_URL>/releases/download/`, `version` is `x.y.z`, and the platform is `darwin-aarch64`.
@@ -68,6 +68,7 @@ Shared style names live in `app/globals.css`: `--bg --surface --text --muted --l
 - `cap_deletions` holds everything that has to go at Cap Infra. Never call its delete directly: use `queueCapDeletion`. `lib/care.ts` runs every hour at `/api/cron/care` and repeats whatever did not finish.
 - `lib/transcripts.ts`: one row per asset. AssemblyAI calls `/api/webhooks/assembly`, signed per asset. A missed call is caught when someone opens the transcript, and by `/api/cron/transcripts` every hour. Not more often: each run wakes the free database, which has a monthly limit on awake time. That sweep also starts transcripts that never started, retries failures and removes the text of deleted videos. AssemblyAI's copy is deleted once ours is saved.
 - `lib/titles.ts`: once a transcript is saved, a language model at AssemblyAI writes the title from it. `videos.titled_by` says who chose the title: `app`, `ai` or `person`. A title from a person is never replaced. Renaming on the site or with `PATCH`, and every upload from the command line tool, counts as a person. After a trim the title is written again. The hourly transcript check repeats titles that failed.
+- `lib/people.ts`: profiles. `/people/me` is your own profile with your videos, `/people/<user id>` a colleague's. Both need sign-in, because they show the email address. `users.name_edited` marks a name the person chose; Google sign-in then only updates the picture. The watch page shows a new name after about a minute.
 - Pages for viewers read our database only. Checks with Cap Infra happen after the answer is sent.
 
 ## Environment
