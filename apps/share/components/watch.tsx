@@ -10,9 +10,11 @@ import {
 import { Player, type PlayerHandle } from "@/components/player";
 import { TitleField } from "@/components/title-field";
 import { Person } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Transcript, useTranscript } from "@/components/watch-transcript";
 import { brand } from "@/lib/brand";
+import { cn } from "@/lib/cn";
 import type { PublicVideo } from "@/lib/public-video";
 import { lineAt } from "@/lib/transcript-view";
 import { useViewer } from "@/lib/viewer";
@@ -145,8 +147,11 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 		video.width && video.height ? video.width / video.height : 16 / 9;
 
 	return (
-		<main className={styles.page} style={{ "--ratio": ratio } as CSSProperties}>
-			<div ref={stage} className={styles.stage}>
+		<main
+			className="mx-auto w-full sm:w-[min(100%-32px,max(560px,(100dvh-232px)*var(--ratio)))] md:w-[min(100%-72px,max(560px,(100dvh-232px)*var(--ratio)))]"
+			style={{ "--ratio": ratio } as CSSProperties}
+		>
+			<div ref={stage} className="scroll-mt-4">
 				{ready ? (
 					<Player
 						key={video.hlsUrl ?? video.mp4Url}
@@ -162,14 +167,17 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 						onUnplayable={onUnplayable}
 					/>
 				) : (
-					<output className={styles.waiting}>
-						<span className={styles.pulse} aria-hidden="true">
-							<i />
-							<i />
-							<i />
+					<output className="flex aspect-(--ratio) max-h-[calc(100dvh-120px)] w-full flex-col items-center justify-center rounded-xl bg-card p-6 text-center font-medium max-sm:min-h-55 max-sm:rounded-none">
+						<span
+							className={cn(styles.pulse, "mb-3.5 flex gap-1")}
+							aria-hidden="true"
+						>
+							<i className="size-1.5 rounded-full bg-focus-core" />
+							<i className="size-1.5 rounded-full bg-focus-core" />
+							<i className="size-1.5 rounded-full bg-focus-core" />
 						</span>
-						<p className={styles.waitingTitle}>Almost ready</p>
-						<p className={styles.waitingText}>
+						<p>Almost ready</p>
+						<p className="mt-0.5 max-w-[40ch] text-balance text-muted-foreground">
 							{slow
 								? `This is taking longer than usual. You can keep this page open, or ask ${owner} about it.`
 								: "The video appears here by itself. No need to refresh."}
@@ -177,8 +185,8 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 					</output>
 				)}
 			</div>
-			<div className={styles.about}>
-				<div>
+			<div className="flex items-start justify-between gap-6 pt-5 max-sm:flex-col max-sm:gap-4 max-sm:px-4 max-sm:pt-4">
+				<div className="min-w-0">
 					<TitleField
 						id={id}
 						title={video.title ?? ""}
@@ -189,23 +197,23 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 							setVideo((now) => ({ ...now, title }));
 						}}
 					/>
-					<p className={styles.meta}>
+					<p className="mt-2 flex flex-wrap items-center gap-x-1.5 font-medium text-muted-foreground">
 						<Person name={owner} />
 						<span aria-hidden="true">·</span>
 						<time dateTime={date.iso}>{date.text}</time>
 						{problem && (
-							<span role="alert" className={styles.problem}>
+							<span role="alert" className="text-destructive">
 								{problem}
 							</span>
 						)}
 					</p>
 				</div>
-				<div className={styles.actions}>
+				<div className="flex shrink-0 flex-wrap gap-2">
 					<CopyButton text={url} label="Copy link" />
 					{talk && finished && (
-						<a className={styles.talk} href={talk.href}>
-							{talk.label}
-						</a>
+						<Button asChild size="lg" className="animate-in fade-in">
+							<a href={talk.href}>{talk.label}</a>
+						</Button>
 					)}
 				</div>
 			</div>

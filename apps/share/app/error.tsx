@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { Notice, Shell } from "@/components/shell";
-import styles from "@/components/shell.module.css";
+import { Button } from "@/components/ui/button";
 
 export default function ErrorPage({
 	error,
@@ -17,13 +17,9 @@ export default function ErrorPage({
 			<Notice
 				title="Something went wrong on our side"
 				action={
-					<button
-						type="button"
-						className={styles.action}
-						onClick={() => retry()}
-					>
+					<Button size="lg" onClick={() => retry()}>
 						Try again
-					</button>
+					</Button>
 				}
 			>
 				Your link is fine. Try again in a moment.
