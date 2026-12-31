@@ -50,7 +50,7 @@ Cap Infra connections sometimes stall. Use short timeouts and retry.
 | `GET /api/videos/:id/state` | `{ state, title, hlsUrl, mp4Url, posterUrl, width, height, durationSeconds }`. No sign-in. Addresses only when `ready` |
 | `GET /api/videos/:id/captions.vtt` | WebVTT made by us. `404` until the transcript is ready |
 | `GET /api/videos/:id/transcript` | `{ status, language, lines: [{ start, end, text }] }`, times in seconds. `status` is `none`, `working`, `ready`, `empty` or `failed`. No sign-in, and only for a video that is not deleted |
-| `GET /api/me` | `{ signedIn }` for the browser session. The watch page uses it to show the rename button |
+| `GET /api/me` | `{ signedIn }` for the browser session. The watch page uses it to let people edit the title |
 | `GET /api/desktop-update/<platform>/<version>` | `204` when up to date, or `{ version, url, signature, notes }` |
 
 The update route reads `update.json`, a file attached to our latest GitHub Release: `{ version, url, signature, notes }`. `url` must start with `<NEXT_PUBLIC_SOURCE_URL>/releases/download/`, `version` is `x.y.z`, and the platform is `darwin-aarch64`.
