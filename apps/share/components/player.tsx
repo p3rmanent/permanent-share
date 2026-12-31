@@ -9,7 +9,7 @@ import {
 	useState,
 } from "react";
 import { CapPlayer } from "@/components/cap-player/CapPlayer";
-import styles from "./player.module.css";
+import { Button } from "@/components/ui/button";
 
 export type PlayerHandle = { jumpTo: (seconds: number) => void };
 
@@ -136,7 +136,7 @@ export function Player({
 	return (
 		<section
 			ref={frame}
-			className={styles.player}
+			className="relative overflow-hidden rounded-xl bg-black shadow-sm max-sm:rounded-none max-sm:shadow-none [&>div:not(:fullscreen)]:max-h-[calc(100dvh-120px)]"
 			aria-label={`Video player: ${title}`}
 		>
 			<CapPlayer
@@ -157,18 +157,23 @@ export function Player({
 				}}
 			/>
 			{failed && (
-				<div className={styles.failed} role="alert">
-					<p>The video stopped loading. Your connection may have dropped.</p>
-					<button
-						type="button"
-						className={styles.retry}
+				<div
+					role="alert"
+					data-theme="dark"
+					className="absolute inset-0 z-3 flex flex-col items-center justify-center gap-3 bg-background p-6 text-center font-medium text-foreground"
+				>
+					<p className="max-w-[34ch] text-balance">
+						The video stopped loading. Your connection may have dropped.
+					</p>
+					<Button
+						size="lg"
 						onClick={() => {
 							setFailed(false);
 							setTry({ attempt: attempt + 1, startAt: resumeAt.current });
 						}}
 					>
 						Try again
-					</button>
+					</Button>
 				</div>
 			)}
 		</section>

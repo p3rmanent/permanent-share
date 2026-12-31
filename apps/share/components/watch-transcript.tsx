@@ -9,6 +9,7 @@ import {
 	useState,
 } from "react";
 import { clock } from "@/components/cap-player/CapPlayer";
+import { cn } from "@/lib/cn";
 import type { TranscriptLine, TranscriptView } from "@/lib/transcript-view";
 import styles from "./watch-transcript.module.css";
 
@@ -60,11 +61,13 @@ const Line = memo(function Line({
 		<li>
 			<button
 				type="button"
-				className={styles.line}
+				className="grid w-full grid-cols-[48px_1fr] rounded-sm px-2 py-1.5 text-left font-medium text-foreground transition-[background-color] duration-100 hover:bg-hover active:bg-pressed aria-[current]:bg-raised aria-[current]:shadow-chip pointer-coarse:py-3"
 				aria-current={current || undefined}
 				onClick={() => onJump(line.start)}
 			>
-				<span className={styles.stamp}>{clock(line.start)}</span>
+				<span className="text-muted-foreground tabular-nums">
+					{clock(line.start)}
+				</span>
 				<span>{line.text}</span>
 			</button>
 		</li>
@@ -81,14 +84,23 @@ const WORDS = [
 function Writing() {
 	let order = 0;
 	return (
-		<div className={styles.writing} aria-hidden="true">
+		<div aria-hidden="true">
 			{WORDS.map((words) => (
-				<div key={words.join()} className={styles.row}>
-					<i className={styles.time} />
-					<div className={styles.words}>
+				<div
+					key={words.join()}
+					className="grid grid-cols-[48px_1fr] items-start px-2 py-1.5"
+				>
+					<i className="my-1.5 h-2 w-6.5 rounded-full bg-foreground-solid opacity-10" />
+					<div
+						className={cn(
+							styles.words,
+							"flex flex-wrap gap-x-2 overflow-hidden",
+						)}
+					>
 						{words.map((width) => (
 							<i
 								key={width}
+								className="my-1.5 h-2 rounded-full bg-foreground-solid"
 								style={{ width, "--order": order++ } as CSSProperties}
 							/>
 						))}
@@ -117,18 +129,21 @@ export function Transcript({
 
 	return (
 		<section
-			className={styles.card}
-			data-fresh={watched.current || undefined}
+			className="mt-7 rounded-md bg-card p-3 max-sm:mx-4 max-sm:mt-6"
 			aria-labelledby={heading}
 		>
-			<header className={styles.header}>
+			<header className="mb-2 flex min-h-5 items-center justify-between gap-x-4 gap-y-1.5 px-2 font-medium max-sm:flex-wrap">
 				<h2 id={heading}>Transcript</h2>
 				{working && (
-					<output className={styles.status}>
-						<span className={styles.wave} aria-hidden="true">
+					<output className="flex items-center gap-2.5 text-muted-foreground">
+						<span
+							className={cn(styles.wave, "flex h-4.5 items-center gap-0.5")}
+							aria-hidden="true"
+						>
 							{BARS.map((height, index) => (
 								<i
 									key={height}
+									className="w-0.5 rounded-full bg-foreground-solid"
 									style={{ height, "--order": index } as CSSProperties}
 								/>
 							))}
@@ -140,7 +155,7 @@ export function Transcript({
 			{working ? (
 				<Writing />
 			) : (
-				<ol className={styles.lines}>
+				<ol className={cn(watched.current && styles.arrive)}>
 					{transcript.lines.map((line, index) => (
 						<Line
 							key={line.start}

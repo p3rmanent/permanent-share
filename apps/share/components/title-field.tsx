@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { renameVideoTo } from "@/app/library/actions";
-import styles from "./title-field.module.css";
+import { cn } from "@/lib/cn";
+
+const heading =
+	"relative grid w-fit max-w-[min(100%,41ch)] text-2xl font-medium text-foreground";
+
+const layer =
+	"col-start-1 row-start-1 min-w-0 whitespace-pre-wrap wrap-anywhere";
 
 const SAVE_AFTER = 700;
 
@@ -57,21 +63,27 @@ export function TitleField({
 
 	if (!editable) {
 		return (
-			<h1 className={styles.title}>
-				<span>{title}</span>
+			<h1 className={heading}>
+				<span className={layer}>{title}</span>
 			</h1>
 		);
 	}
 
 	return (
-		<h1 className={styles.title} data-editable="">
-			<span aria-hidden="true">{text || " "}</span>
+		<h1 className={cn(heading, "min-w-30")}>
+			<span aria-hidden="true" className={cn(layer, "invisible pr-0.5")}>
+				{text || " "}
+			</span>
 			<textarea
 				aria-label="Title"
 				rows={1}
 				maxLength={200}
 				autoComplete="off"
 				value={text}
+				className={cn(
+					layer,
+					"-mx-2 -my-1 h-[calc(100%+8px)] w-[calc(100%+16px)] cursor-text resize-none overflow-hidden rounded-sm bg-transparent px-2 py-1 caret-info outline-none transition-[background-color] duration-100 selection:bg-info/20 hover:bg-input focus:bg-input pointer-coarse:text-2xl!",
+				)}
 				onFocus={() => {
 					if (draft !== null) return;
 					saved.current = title;
