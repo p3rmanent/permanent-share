@@ -4,7 +4,7 @@ This repo is public. Commit only technical documentation: how to run, build, dep
 
 ## Interface
 
-Every button, input, menu, pop-up, table and tab comes from `components/ui`. Style with Tailwind classes and the tokens in `app/globals.css`; add a missing variant to the shared component instead of styling one page. `components/cap-player` keeps its own controls.
+Every button, input, menu, pop-up, table and tab comes from `components/ui`. Style with Tailwind classes and the tokens in `app/globals.css`; add a missing variant to the shared component instead of styling one page. Controls that sit side by side have the same height: give them the same `size`, from `components/ui/height.ts`. `components/cap-player` keeps its own controls.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

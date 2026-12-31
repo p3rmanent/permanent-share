@@ -201,6 +201,15 @@
 	box-shadow: var(--shadow-chip-active);
 }
 
+@utility focus-field {
+	&:focus-visible {
+		outline: none;
+		box-shadow:
+			0 0 0 0.5px var(--color-focus-core),
+			0 0 0 2px var(--color-focus-halo);
+	}
+}
+
 @utility scrollbar-none {
 	scrollbar-width: none;
 

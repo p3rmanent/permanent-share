@@ -1,15 +1,21 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { type Height, height } from "./height";
 
 const field =
-	"w-full min-w-0 rounded-sm bg-input px-2 text-base font-medium text-foreground caret-info transition-[background-color] duration-100 selection:bg-info/20 placeholder:text-placeholder hover:bg-input-hover focus-visible:bg-input aria-invalid:bg-destructive-muted disabled:pointer-events-none disabled:text-muted-foreground";
+	"focus-field w-full min-w-0 rounded-md bg-input px-1.5 text-base font-medium text-foreground caret-info transition-[background-color] duration-100 selection:bg-info/20 placeholder:text-placeholder hover:bg-input-hover focus-visible:bg-input aria-invalid:bg-destructive-muted disabled:pointer-events-none disabled:bg-black/4 disabled:text-muted-foreground dark:disabled:bg-white/4";
 
-export function Input({ className, ...props }: ComponentProps<"input">) {
+export function Input({
+	className,
+	size = "default",
+	...props
+}: Omit<ComponentProps<"input">, "size"> & { size?: Height }) {
 	return (
 		<input
 			className={cn(
 				field,
-				"h-9 py-1 read-only:bg-transparent read-only:text-muted-foreground pointer-coarse:h-11 [&[type=search]::-webkit-search-cancel-button]:appearance-none",
+				height[size],
+				"enabled:read-only:bg-transparent enabled:read-only:text-muted-foreground pointer-coarse:px-2.5 [&[type=search]::-webkit-search-cancel-button]:appearance-none",
 				className,
 			)}
 			{...props}

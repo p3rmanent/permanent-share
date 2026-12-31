@@ -2,8 +2,10 @@
 
 import { useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
+import { height } from "@/components/ui/height";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/cn";
 import type { Term } from "@/lib/library";
 import { addWord, removeWord } from "./actions";
 
@@ -42,7 +44,7 @@ export function Words({ terms }: { terms: Term[] }) {
 					autoComplete="off"
 					required
 				/>
-				<Button type="submit" variant="secondary" size="lg" disabled={pending}>
+				<Button type="submit" variant="secondary" disabled={pending}>
 					Add
 				</Button>
 			</form>
@@ -58,7 +60,10 @@ export function Words({ terms }: { terms: Term[] }) {
 					{terms.map(({ id, term }) => (
 						<li
 							key={id}
-							className="inline-flex h-8 max-w-full items-center gap-0.5 rounded-full bg-raised pr-1 pl-3 font-medium shadow-chip pointer-coarse:h-11 pointer-coarse:pr-2"
+							className={cn(
+								height.default,
+								"inline-flex max-w-full items-center gap-0.5 rounded-full bg-raised pr-0.5 pl-2.5 font-medium shadow-chip pointer-coarse:pr-2",
+							)}
 						>
 							<span className="truncate">{term}</span>
 							<Button

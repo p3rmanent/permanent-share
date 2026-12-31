@@ -82,7 +82,7 @@ export function TitleField({
 				value={text}
 				className={cn(
 					layer,
-					"-mx-2 -my-1 h-[calc(100%+8px)] w-[calc(100%+16px)] cursor-text resize-none overflow-hidden rounded-sm bg-transparent px-2 py-1 caret-info outline-none transition-[background-color] duration-100 selection:bg-info/20 hover:bg-input focus:bg-input pointer-coarse:text-2xl!",
+					"-mx-1.5 -my-1 h-[calc(100%+8px)] w-[calc(100%+12px)] cursor-text resize-none overflow-hidden rounded-md bg-transparent px-1.5 py-1 caret-info outline-none transition-[background-color] duration-100 selection:bg-info/20 hover:bg-input focus:bg-input pointer-coarse:text-2xl!",
 				)}
 				onFocus={() => {
 					if (draft !== null) return;

@@ -59,7 +59,15 @@ export function FolderActions({ folder }: { folder: Folder }) {
 	return (
 		<>
 			<span ref={menu} className="flex">
-				<Menu label={`More for the folder ${folder.name}`} align="start">
+				<Menu
+					label={`More for the folder ${folder.name}`}
+					align="start"
+					trigger={
+						<Button variant="icon" size="icon-lg">
+							<Icon name="more" />
+						</Button>
+					}
+				>
 					<MenuItem onSelect={() => setOpen("rename")}>Rename folder</MenuItem>
 					<MenuItem danger onSelect={() => setOpen("delete")}>
 						Delete folder

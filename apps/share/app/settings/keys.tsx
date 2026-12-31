@@ -41,7 +41,6 @@ export function Keys({ keys }: { keys: AccessKey[] }) {
 				>
 					<Button
 						variant="secondary"
-						size="lg"
 						aria-label={`Revoke ${key.label ?? "key"}`}
 						onClick={() => setRevoking(key)}
 					>
@@ -57,7 +56,7 @@ export function Keys({ keys }: { keys: AccessKey[] }) {
 						: "Use a separate key for each tool"
 				}
 			>
-				<Button variant="secondary" size="lg" onClick={() => setCreating(true)}>
+				<Button variant="secondary" onClick={() => setCreating(true)}>
 					Create key
 				</Button>
 			</SettingsRow>

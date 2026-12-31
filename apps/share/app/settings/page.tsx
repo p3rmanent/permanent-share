@@ -50,7 +50,7 @@ export default async function Settings() {
 				<Separator />
 				<SettingsRow label="Sign out" description="Leave this browser">
 					<form action={signOut}>
-						<Button type="submit" variant="secondary" size="lg">
+						<Button type="submit" variant="secondary">
 							Sign out
 						</Button>
 					</form>

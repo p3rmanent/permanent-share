@@ -195,7 +195,8 @@ export async function VideoList({
 							name="q"
 							defaultValue={query}
 							maxLength={100}
-							className="h-8 rounded-full pr-3 pl-8"
+							size="lg"
+							className="pl-8 pointer-coarse:pl-8"
 							aria-label={searchLabel}
 							placeholder={searchLabel}
 						/>

@@ -2,6 +2,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
+import { height } from "./height";
 
 export const buttonVariants = cva(
 	"inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-full text-base font-medium no-underline transition-[background-color,color,transform] duration-100 active:scale-[0.96] disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
@@ -22,12 +23,15 @@ export const buttonVariants = cva(
 				link: "text-foreground underline-offset-4 hover:underline disabled:opacity-50",
 			},
 			size: {
-				sm: "h-6 gap-1.5 px-1.5 pointer-coarse:h-9 pointer-coarse:px-3",
-				default: "h-7 gap-1.5 px-2 pointer-coarse:h-10 pointer-coarse:px-3.5",
-				lg: "h-8 gap-1.5 px-2.5 pointer-coarse:h-11 pointer-coarse:px-4",
-				"icon-sm": "relative size-6 before:absolute before:-inset-2",
-				icon: "size-7 pointer-coarse:size-10",
-				"icon-lg": "size-8 pointer-coarse:size-11",
+				sm: [height.sm, "gap-1.5 px-1.5 pointer-coarse:px-3"],
+				default: [height.default, "gap-1.5 px-2 pointer-coarse:px-3.5"],
+				lg: [height.lg, "gap-1.5 px-2.5 pointer-coarse:px-4"],
+				"icon-sm": [
+					height.sm,
+					"aspect-square relative before:absolute before:-inset-2",
+				],
+				icon: [height.default, "aspect-square"],
+				"icon-lg": [height.lg, "aspect-square"],
 			},
 		},
 		defaultVariants: { variant: "primary", size: "default" },

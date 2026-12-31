@@ -3,6 +3,7 @@
 import * as Primitive from "@radix-ui/react-select";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
+import { height } from "./height";
 import { Icon } from "./icon";
 import { popoverItem, popoverMotion } from "./menu";
 
@@ -25,7 +26,8 @@ export function Select({
 				id={id}
 				aria-label={label}
 				className={cn(
-					"flex h-9 w-full items-center justify-between gap-1 rounded-sm bg-input px-2 text-base font-medium text-foreground transition-[background-color] duration-100 hover:bg-input-hover disabled:text-subtle-foreground data-[placeholder]:text-placeholder pointer-coarse:h-11 [&>span]:truncate",
+					height.default,
+					"focus-field flex w-full items-center justify-between gap-1 rounded-md bg-input px-1.5 text-base font-medium text-foreground transition-[background-color] duration-100 hover:bg-input-hover disabled:text-subtle-foreground data-[placeholder]:text-placeholder pointer-coarse:px-2.5 [&>span]:truncate",
 					className,
 				)}
 			>
