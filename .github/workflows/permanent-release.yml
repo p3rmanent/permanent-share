@@ -2,6 +2,8 @@ name: Permanent Share release
 
 # A tag such as v1.0.1 builds, signs and publishes that version. The branch
 # release-check and a manual run build the same files and publish nothing.
+# Needs the variable SITE_URL, the signing secrets, and APP_ICONS_1 to _3: a
+# base64 .tar.xz of apps/desktop-gpui/icons and assets, cut in three.
 on:
   push:
     tags: ["v[0-9]+.[0-9]+.[0-9]+"]
@@ -17,10 +19,12 @@ concurrency:
 
 env:
   TARGET: aarch64-apple-darwin
+  PERMANENT_SHARE_SITE: ${{ vars.SITE_URL }}
+  PERMANENT_SHARE_SOURCE: ${{ github.server_url }}/${{ github.repository }}
 
 jobs:
   build:
-    if: github.repository == 'p3rmanent/permanent-share'
+    if: vars.SITE_URL != ''
     runs-on: macos-26
     timeout-minutes: 180
     permissions:
@@ -55,6 +59,11 @@ jobs:
 
       - name: Fetch native libraries
         run: node scripts/setup.js
+
+      - name: Put the app icons in place
+        env:
+          ICONS: ${{ secrets.APP_ICONS_1 }}${{ secrets.APP_ICONS_2 }}${{ secrets.APP_ICONS_3 }}
+        run: printf '%s' "$ICONS" | base64 --decode | tar -xJmf -
 
       - name: Build the app
         run: |

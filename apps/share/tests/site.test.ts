@@ -15,11 +15,11 @@ const db = (text: string, values: unknown[] = []) => {
 	assert.ok(sql);
 	return sql.query(text, values);
 };
-const EMAIL = "test-google@permanent.is";
+const EMAIL = "test-google@example.org";
 let google: Awaited<ReturnType<typeof startFakeGoogle>> | null = null;
 
 const forget = () =>
-	db("DELETE FROM users WHERE email LIKE 'test-google%@permanent.is'");
+	db("DELETE FROM users WHERE email LIKE 'test-google%@example.org'");
 
 before(async () => {
 	if (skip) return;
@@ -199,7 +199,7 @@ test("the app API only reaches a person's own videos", { skip }, async () => {
 	const [user] = await db("SELECT id FROM users WHERE email = $1", [EMAIL]);
 	const other = newId();
 	await db(
-		"INSERT INTO users (id, email, name) VALUES ($1, 'test-google-two@permanent.is', 'Two')",
+		"INSERT INTO users (id, email, name) VALUES ($1, 'test-google-two@example.org', 'Two')",
 		[other],
 	);
 	const token = randomBytes(32).toString("base64url");

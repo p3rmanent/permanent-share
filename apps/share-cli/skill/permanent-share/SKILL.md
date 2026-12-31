@@ -1,6 +1,6 @@
 ---
 name: permanent-share
-description: Upload a video file and get a share.prmnt.is link with the permanent-share command line tool. Use when someone wants to share a video, demo, bug or walkthrough as a link.
+description: Upload a video file and get a link anyone can watch with the permanent-share command line tool. Use when someone wants to share a video, demo, bug or walkthrough as a link.
 ---
 
 # Permanent Share
@@ -23,7 +23,7 @@ permanent-share doctor --json
 ```
 
 - Command not found: from the Permanent Share repo, `bun install && bun run cap-setup && apps/share-cli/install.sh`. Ask before you install.
-- `canUpload` is false: ask the person to create a key in the library at https://share.prmnt.is under Settings, and to run `permanent-share key set` in their own terminal.
+- `canUpload` is false: ask the person to create a key in the library of their Permanent Share site, under Settings, and to run `permanent-share key set` in their own terminal.
 
 ## Upload a file
 

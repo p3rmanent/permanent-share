@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { after, before, test } from "node:test";
 import {
 	authorizeUrl,
+	checkClaims,
 	finishSignIn,
 	type Provider,
 	SignInRefused,
@@ -51,10 +52,32 @@ const refusedFor = (reason: string) => (error: unknown) => {
 	return true;
 };
 
-test("a permanent.is account gets in", async () => {
+process.env.SIGN_IN_DOMAIN = "example.org";
+
+test("without a sign-in domain nobody gets in", () => {
+	const claims = {
+		sub: "one",
+		email: "test-google@example.org",
+		email_verified: true,
+		hd: "example.org",
+	};
+	assert.equal(checkClaims(claims).email, claims.email);
+	for (const domain of [undefined, "", " "]) {
+		if (domain === undefined) delete process.env.SIGN_IN_DOMAIN;
+		else process.env.SIGN_IN_DOMAIN = domain;
+		assert.throws(() => checkClaims(claims), SignInRefused);
+		assert.throws(
+			() => checkClaims({ ...claims, email: "eve@", hd: undefined }),
+			SignInRefused,
+		);
+	}
+	process.env.SIGN_IN_DOMAIN = "example.org";
+});
+
+test("a company account gets in", async () => {
 	const { attempt, code } = begin("good");
 	const person = await finishSignIn(provider, attempt, code);
-	assert.equal(person.email, "test-google@permanent.is");
+	assert.equal(person.email, "test-google@example.org");
 	assert.equal(person.sub, "fake-good");
 });
 

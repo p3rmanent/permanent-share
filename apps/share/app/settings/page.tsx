@@ -1,5 +1,6 @@
 import { SiteHeader } from "@/components/site-header";
 import ui from "@/components/ui/ui.module.css";
+import { brand } from "@/lib/brand";
 import { listKeys, listTerms } from "@/lib/library";
 import { pageUser } from "@/lib/page-user";
 import { Keys } from "./keys";
@@ -23,7 +24,7 @@ export default async function Settings() {
 					<h2>Word list for transcripts</h2>
 					<p className={ui.muted}>
 						Names and terms that transcripts should spell correctly. Everyone at
-						Permanent shares this list. It applies to new videos.
+						{brand.company} shares this list. It applies to new videos.
 					</p>
 					<Words terms={terms} />
 				</section>

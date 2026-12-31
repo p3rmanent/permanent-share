@@ -1,6 +1,6 @@
 import "server-only";
 import { brand } from "@/lib/brand";
-import { googleEndpoints, type Provider } from "@/lib/google";
+import { googleEndpoints, type Provider, signInDomain } from "@/lib/google";
 
 export const GOOGLE_COOKIE =
 	process.env.NODE_ENV === "production" ? "__Host-ps_google" : "ps_google";
@@ -8,7 +8,7 @@ export const GOOGLE_COOKIE =
 export function googleProvider(): Provider | null {
 	const clientId = process.env.GOOGLE_CLIENT_ID;
 	const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-	if (!clientId || !clientSecret) return null;
+	if (!clientId || !clientSecret || !signInDomain()) return null;
 	const fake =
 		process.env.NODE_ENV !== "production" && process.env.GOOGLE_FAKE_ISSUER;
 	return {

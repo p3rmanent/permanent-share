@@ -10,9 +10,8 @@ use minisign_verify::{PublicKey, Signature, StreamVerifier};
 use semver::Version;
 use serde::Deserialize;
 
-use crate::store::UpdateChannel;
+use crate::store::{DEFAULT_SERVER_URL, UpdateChannel};
 
-const UPDATE_ENDPOINT: &str = "https://share.prmnt.is/api/desktop-update";
 const UPDATER_PUBLIC_KEY: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE1NzRFRDg0MEU4Q0JGRjkKUldUNXY0d09oTzEwcGRkeEh3azJOeklwNEpOTlcxYzlQQ0YyRDNVQjUrVFpkb0JKTWhUMktpYWYK";
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(15);
 const METADATA_TIMEOUT: Duration = Duration::from_secs(20);
@@ -125,7 +124,7 @@ fn parse_release(body: &[u8]) -> Result<Release, String> {
 }
 
 fn endpoint(platform: &str, channel: UpdateChannel, current: &Version) -> String {
-    let url = format!("{UPDATE_ENDPOINT}/{platform}/{current}");
+    let url = format!("{DEFAULT_SERVER_URL}/api/desktop-update/{platform}/{current}");
     match channel {
         UpdateChannel::Stable => url,
         UpdateChannel::Nightly => format!("{url}?channel=nightly"),
@@ -717,11 +716,13 @@ mod tests {
         let current = Version::parse("0.6.2-nightly.4").unwrap();
         assert_eq!(
             endpoint("darwin-aarch64", UpdateChannel::Stable, &current),
-            "https://share.prmnt.is/api/desktop-update/darwin-aarch64/0.6.2-nightly.4"
+            format!("{DEFAULT_SERVER_URL}/api/desktop-update/darwin-aarch64/0.6.2-nightly.4")
         );
         assert_eq!(
             endpoint("windows-x86_64", UpdateChannel::Nightly, &current),
-            "https://share.prmnt.is/api/desktop-update/windows-x86_64/0.6.2-nightly.4?channel=nightly"
+            format!(
+                "{DEFAULT_SERVER_URL}/api/desktop-update/windows-x86_64/0.6.2-nightly.4?channel=nightly"
+            )
         );
     }
 

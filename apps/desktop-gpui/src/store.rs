@@ -1241,7 +1241,10 @@ pub fn excluded_windows_to_json(windows: &[WindowExclusion]) -> Value {
 
 /// `https://cap.so` -- `default_server_url()` in `general_settings.rs`, which
 /// is also what `clientEnv.VITE_SERVER_URL` resolves to in a release build.
-pub const DEFAULT_SERVER_URL: &str = "https://share.prmnt.is";
+pub const DEFAULT_SERVER_URL: &str = match option_env!("PERMANENT_SHARE_SITE") {
+    Some(url) => url,
+    None => "https://share.example.com",
+};
 
 /// `DEFAULT_FILENAME_TEMPLATE` in `src-tauri/src/recording.rs`, spelled the
 /// same way `general.tsx` spells it.

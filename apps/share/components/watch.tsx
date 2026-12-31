@@ -11,6 +11,7 @@ import { Player, type PlayerHandle } from "@/components/player";
 import { Person } from "@/components/ui/avatar";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Transcript, useTranscript } from "@/components/watch-transcript";
+import { brand } from "@/lib/brand";
 import type { PublicVideo } from "@/lib/public-video";
 import { lineAt } from "@/lib/transcript-view";
 import styles from "./watch.module.css";
@@ -78,7 +79,7 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 	}, [id, waiting]);
 
 	useEffect(() => {
-		if (video.title) document.title = `${video.title} · Permanent`;
+		if (video.title) document.title = `${video.title} · ${brand.company}`;
 	}, [video.title]);
 
 	const onUnplayable = useCallback(async () => {

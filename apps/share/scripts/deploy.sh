@@ -11,4 +11,4 @@ if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/permanent)" ]]; then
 	echo "Deploy only from the latest pushed commit on the permanent branch." >&2
 	exit 1
 fi
-vercel deploy --prod --yes --scope permanent-dev
+vercel deploy --prod --yes

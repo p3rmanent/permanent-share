@@ -39,6 +39,7 @@ const values = {
 	CAP_SECRET_KEY: secrets.CAP_SECRET_KEY,
 	ASSEMBLY_API_KEY: secrets.ASSEMBLY_API_KEY,
 	CAP_WEBHOOK_SECRET: randomBytes(24).toString("hex"),
+	SIGN_IN_DOMAIN: "example.org",
 	SITE_URL: `http://localhost:${port}`,
 };
 if (existsSync(".env.local")) console.log("Replacing .env.local");

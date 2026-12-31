@@ -11,6 +11,10 @@ if [ "$(uname)" != "Darwin" ]; then
 	echo "This installer is for macOS." >&2
 	exit 1
 fi
+if [ -z "${PERMANENT_SHARE_SITE:-}" ]; then
+	echo "Set PERMANENT_SHARE_SITE to the address of your site first." >&2
+	exit 1
+fi
 if [ ! -d "$repo/target/native-deps" ] || [ ! -d "$repo/target/$libraries" ]; then
 	echo "The video libraries are missing. Run 'bun install && bun run cap-setup' in $repo first." >&2
 	exit 1

@@ -4,7 +4,7 @@ The schema is `db/migrations`. Change it only with a new numbered file. This pag
 
 ## Words
 
-- **Video**: our record and our link, `https://share.prmnt.is/<id>`. The ID has 15 characters from `0123456789abcdefghjkmnpqrstvwxyz` and never changes.
+- **Video**: our record and our link, `https://share.example.com/<id>`. The ID has 15 characters from `0123456789abcdefghjkmnpqrstvwxyz` and never changes.
 - **Asset**: one Cap Infra video. A video plays its `current_asset_id`. Trimming adds a new asset, switches to it once it is ready, then deletes the old one at Cap Infra.
 
 ## Signing in
@@ -52,7 +52,7 @@ Cap Infra connections sometimes stall. Use short timeouts and retry.
 | `GET /api/videos/:id/transcript` | `{ status, language, lines: [{ start, end, text }] }`, times in seconds. `status` is `none`, `working`, `ready`, `empty` or `failed`. No sign-in, and only for a video that is not deleted |
 | `GET /api/desktop-update/<platform>/<version>` | `204` when up to date, or `{ version, url, signature, notes }` |
 
-The update route reads `update.json`, a file attached to our latest GitHub Release: `{ version, url, signature, notes }`. `url` must start with `https://github.com/p3rmanent/permanent-share/releases/download/`, `version` is `x.y.z`, and the platform is `darwin-aarch64`.
+The update route reads `update.json`, a file attached to our latest GitHub Release: `{ version, url, signature, notes }`. `url` must start with `<NEXT_PUBLIC_SOURCE_URL>/releases/download/`, `version` is `x.y.z`, and the platform is `darwin-aarch64`.
 
 ## Styles
 

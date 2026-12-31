@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   credit:
-    if: github.repository == 'p3rmanent/permanent-share'
+    if: vars.SITE_URL != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

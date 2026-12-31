@@ -88,8 +88,8 @@ test("WebVTT is well formed and escapes markup", () => {
 
 test("the word list respects the provider's limits", () => {
 	assert.deepEqual(
-		keyTerms(["  Permanent ", "", "one two three four five six seven"]),
-		["Permanent"],
+		keyTerms(["  Acme ", "", "one two three four five six seven"]),
+		["Acme"],
 	);
 	assert.equal(keyTerms(["a b", "c d", "e f"], 4).length, 2);
 });

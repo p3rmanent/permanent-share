@@ -1162,10 +1162,15 @@ mod mac {
             ("Based on Cap, open source".into(), Some("https://github.com/CapSoftware/Cap")),
             (
                 "Our source code".into(),
-                Some("https://github.com/p3rmanent/permanent-share"),
+                Some(SOURCE_URL),
             ),
         ]
     }
+
+    const SOURCE_URL: &str = match option_env!("PERMANENT_SHARE_SOURCE") {
+        Some(url) => url,
+        None => "https://github.com/CapSoftware/Cap",
+    };
 
     const COMMIT_FONT_SIZE: f64 = 10.0;
 

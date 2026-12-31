@@ -55,7 +55,7 @@ test("the GPUI app keeps the identity every existing install updates into", () =
 	assert.equal(gpuiConfig.identifier, "is.prmnt.share");
 	assert.equal(gpuiConfig.plugins.updater.pubkey, shippedUpdaterPubkey);
 	assert.deepEqual(gpuiConfig.plugins.updater.endpoints, [
-		"https://share.prmnt.is/api/desktop-update/{{target}}/{{current_version}}",
+		"https://share.example.com/api/desktop-update/{{target}}/{{current_version}}",
 	]);
 	const installer = readFileSync(
 		new URL("../apps/desktop-gpui/src/installer.rs", import.meta.url),

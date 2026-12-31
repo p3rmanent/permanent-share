@@ -17,10 +17,10 @@ search = "Search"
 yes = "Yes"
 
 [menu.app]
-about = "About Permanent Share"
-hide = "Hide Permanent Share"
+about = "About Cap"
+hide = "Hide Cap"
 hide_others = "Hide Others"
-quit = "Quit Permanent Share"
+quit = "Quit Cap"
 services = "Services"
 settings = "Settings…"
 
@@ -28,7 +28,7 @@ settings = "Settings…"
 licensed = "Licensed under AGPL-3.0"
 website = "Website"
 commit = "Commit"
-version = { text = "Version {version}", context = "About Permanent Share on Linux. {version} is a version number such as 0.7.0." }
+version = { text = "Version {version}", context = "About Cap on Linux. {version} is a version number such as 0.7.0." }
 
 [menu.file]
 new_blank_project = "New Blank Project"
@@ -90,7 +90,7 @@ library = { text = "Library…", context = "Menu bar menu row: opens the library
 open_main_window = "Open main window"
 pause_recording = "Pause recording"
 recording_mode = "Recording mode"
-quit = "Quit Permanent Share"
+quit = "Quit Cap"
 record_area = "Record area"
 record_display = "Record display"
 record_window = "Record window"
@@ -101,12 +101,12 @@ screenshot_display = "Screenshot display"
 screenshot_window = "Screenshot window"
 select_mode = "Select mode"
 settings = "Settings…"
-status_paused = { text = "Paused", context = "Tray icon hover text while a recording is paused, shown as Permanent Share · Paused." }
-status_recording = { text = "Recording", context = "Tray icon hover text while a recording runs, shown as Permanent Share · Recording." }
+status_paused = { text = "Paused", context = "Tray icon hover text while a recording is paused, shown as Cap · Paused." }
+status_recording = { text = "Recording", context = "Tray icon hover text while a recording runs, shown as Cap · Recording." }
 streaming_mode = "Streaming mode"
 take_screenshot = "Take a screenshot"
 upload_logs = "Upload logs"
-version = { text = "Permanent Share v{version}", context = "Disabled row showing the app version, for example Permanent Share v0.6.1." }
+version = { text = "Cap v{version}", context = "Disabled row showing the app version, for example Cap v0.6.1." }
 
 [streaming_mode]
 meeting = { text = "Meeting", context = "Stands in for a hidden meeting or calendar event title in streaming mode, followed by a short code, for example Meeting 7KQ2." }
@@ -156,46 +156,46 @@ quality = { text = "Recording quality", max_px = 171, size = 13 }
 recordings = { text = "Recordings", max_px = 171, size = 13 }
 screenshots = { text = "Screenshots", max_px = 171, size = 13 }
 shortcuts = { text = "Shortcuts", max_px = 171, size = 13 }
-transcription = { text = "Dictionary", context = "Settings sidebar item for the one list of names and terms Permanent Share spells right." }
+transcription = { text = "Dictionary", context = "Settings sidebar item for the one list of names and terms Cap spells right." }
 
 [settings.general.language]
-description = "Choose the language Permanent Share is shown in."
+description = "Choose the language Cap is shown in."
 label = "App language"
 system_default = { text = "System default ({language})", context = "{language} is the system language, written in that language, for example Deutsch." }
 title = "Language"
 
 [settings.general.appearance]
 dark = "Dark"
-description = "Match Permanent Share to your system theme or pick a fixed look."
+description = "Match Cap to your system theme or pick a fixed look."
 light = "Light"
 system = "System"
 title = "Appearance"
 
 [settings.general.app]
-description = "Choose how Permanent Share shows up on your system."
+description = "Choose how Cap shows up on your system."
 title = "App"
 
 [settings.general.app.dock_icon]
-description = "Keep Permanent Share in the dock even when no windows are open."
+description = "Keep Cap in the dock even when no windows are open."
 label = "Always show dock icon"
 
 [settings.general.app.menu_bar_icon]
-description = "Hide it to keep the menu bar tidy. Open Permanent Share again to bring back the main window."
-description_linux = "Hide it to keep the panel tidy. Open Permanent Share again to bring back the main window."
-description_linux_no_tray = "Your desktop shows no tray icons. Open Permanent Share from your apps to bring back the main window."
-description_windows = "Hide it to keep the taskbar tidy. Open Permanent Share again to bring back the main window."
+description = "Hide it to keep the menu bar tidy. Open Cap again to bring back the main window."
+description_linux = "Hide it to keep the panel tidy. Open Cap again to bring back the main window."
+description_linux_no_tray = "Your desktop shows no tray icons. Open Cap from your apps to bring back the main window."
+description_windows = "Hide it to keep the taskbar tidy. Open Cap again to bring back the main window."
 label = "Show menu bar icon"
 label_linux = "Show tray icon"
 label_windows = "Show icon in the taskbar"
 
 [settings.general.app.notifications]
-description = "Show notifications for clipboard copies, saved files, and more. You may need to allow Permanent Share in your system's notification settings."
+description = "Show notifications for clipboard copies, saved files, and more. You may need to allow Cap in your system's notification settings."
 label = "System notifications"
 
 [settings.general.app.open_at_login]
-description = "Start Permanent Share in the background when you log in, so your shortcuts work right away."
-description_linux = "Open Permanent Share when you log in."
-description_linux_tray = { text = "Start Permanent Share in the background when you log in. Open it from its tray icon.", context = "Linux, when a tray shows Permanent Share's icon: a login launch starts without the main window." }
+description = "Start Cap in the background when you log in, so your shortcuts work right away."
+description_linux = "Open Cap when you log in."
+description_linux_tray = { text = "Start Cap in the background when you log in. Open it from its tray icon.", context = "Linux, when a tray shows Cap's icon: a login launch starts without the main window." }
 label = "Open at login"
 
 [settings.general.recording]
@@ -216,7 +216,7 @@ label = "Confirm before recording without a microphone"
 
 [settings.general.recording.studio_sound]
 description = "Clean up microphone audio automatically. You can still turn it off for any recording in the editor."
-label = { text = "Studio Sound on new recordings", context = "Studio Sound is the name of Permanent Share's microphone clean-up feature." }
+label = { text = "Studio Sound on new recordings", context = "Studio Sound is the name of Cap's microphone clean-up feature." }
 
 [settings.general.recording.stereo_mic]
 description = "Keep both channels from a stereo source like Loopback or a mixer. Leave off for a regular microphone."
@@ -228,7 +228,7 @@ label = "Main window when recording starts"
 
 [settings.general.recording.hide_desktop_icons]
 description = "Desktop icons stay visible on your Mac."
-description_windows = "Permanent Share hides the icons on your desktop until you stop recording."
+description_windows = "Cap hides the icons on your desktop until you stop recording."
 label = "Hide desktop icons in recordings"
 
 [settings.general.recording.window_capture]
@@ -240,7 +240,7 @@ description = "Whether the recording window should reopen."
 label = "After deleting a recording"
 
 [settings.general.recording.delete_after_upload]
-description = "Permanent Share removes the local file once it has uploaded successfully."
+description = "Cap removes the local file once it has uploaded successfully."
 label = "Delete Instant recordings after upload"
 
 [settings.general.recording.crash_recovery]
@@ -278,7 +278,7 @@ label = "Play a sound for markers"
 [settings.general.storage]
 choose_folder = "Choose folder"
 default_location = { text = "Default (Application Support)", context = "Shown in place of a folder path when recordings use the default location." }
-description = "Where Permanent Share saves your recordings."
+description = "Where Cap saves your recordings."
 title = "Storage"
 
 [settings.general.project_name]
@@ -302,20 +302,20 @@ time_values = "the recording's time"
 [settings.general.excluded_windows]
 description = "Hide windows from recordings."
 empty = "No windows are currently excluded."
-missing_body = { text = "Camera, settings, or recording windows can appear as black boxes in screen recordings. Missing: {names}.", context = "{names} is a comma-separated list of Permanent Share window titles." }
-missing_title = "Recommended Permanent Share windows are not excluded"
+missing_body = { text = "Camera, settings, or recording windows can appear as black boxes in screen recordings. Missing: {names}.", context = "{names} is a comma-separated list of Cap window titles." }
+missing_title = "Recommended Cap windows are not excluded"
 restore = "Restore"
 title = "Excluded windows"
 
 [settings.general.updates]
-description = "Choose which Permanent Share builds you receive."
+description = "Choose which Cap builds you receive."
 nightly_description = "The newest builds, updated automatically in the background when you're not recording or exporting. May be unstable."
 nightly_switch_back = "Switching back to Stable will return you to the latest stable version, which may be older than your current build."
 stable_description = "Versioned releases (recommended)"
 title = "Updates"
 
 [settings.general.updates.channel]
-description = "Which release channel Permanent Share updates from."
+description = "Which release channel Cap updates from."
 label = "Update channel"
 
 [settings.general.self_host]
@@ -329,11 +329,11 @@ update = "Update"
 title = "Privacy"
 
 [settings.general.privacy.telemetry]
-description = "Permanent Share uses anonymous telemetry to improve reliability and fix bugs. We never collect recording contents, window titles, file paths, or personal information."
+description = "Cap uses anonymous telemetry to improve reliability and fix bugs. We never collect recording contents, window titles, file paths, or personal information."
 label = "Share anonymous telemetry"
 
 [settings.general.privacy.streaming_mode]
-description = "Hides titles, emails, names and thumbnails in Permanent Share while you share your screen. Your files and links do not change."
+description = "Hides titles, emails, names and thumbnails in Cap while you share your screen. Your files and links do not change."
 label = "Streaming mode"
 
 [settings.prompt]
@@ -396,7 +396,7 @@ screenshot_settings = "Screenshot settings"
 title = "Screenshots"
 
 [settings.screenshots.hdr]
-description = "Keep the HDR original alongside the PNG when available. Permanent Share uses the SDR version for editing, copying and sharing."
+description = "Keep the HDR original alongside the PNG when available. Cap uses the SDR version for editing, copying and sharing."
 label = "HDR screenshots"
 
 [settings.quality]
@@ -441,8 +441,8 @@ match_display = { text = "Match display", max_px = 180, size = 12 }
 
 [settings.quality.instant]
 auto_resolution = "Auto resolution"
-auto_resolution_description = "When you start recording, Permanent Share uses recent upload speeds to choose a resolution between 480p and your maximum."
-description = "Permanent Share uploads as you record. For more detail, record in Studio mode and export up to 4K."
+auto_resolution_description = "When you start recording, Cap uses recent upload speeds to choose a resolution between 480p and your maximum."
+description = "Cap uploads as you record. For more detail, record in Studio mode and export up to 4K."
 free_plan = "Record up to 720p on the free plan or up to 4K with Cap Pro."
 max_resolution = "Maximum resolution"
 res_1080p = "Sharp text at a practical upload size."
@@ -500,7 +500,7 @@ conflict = { text = "Already used by {shortcut}.", context = "{shortcut} is the 
 needs_modifier_macos = "Include ⌘, ⌃ or ⌥ so the shortcut doesn't get in the way of typing."
 needs_modifier_other = "Include Ctrl, Alt or Win so the shortcut doesn't get in the way of typing."
 not_set = "Not set"
-recording_description = "Start a recording without opening Permanent Share first."
+recording_description = "Start a recording without opening Cap first."
 recording_hint = "Press the keys you want to use. Esc cancels, Delete removes it."
 recording_title = "Recording"
 replace = { text = "Replace", context = "Button: moves the keys just pressed from the other shortcut to this one." }
@@ -515,7 +515,7 @@ unsupported_key = "That key can't be used in a shortcut. Try a letter, number or
 while_recording_title = "While recording"
 
 [settings.shortcuts.after_screenshot]
-hint = "For every screenshot, from a shortcut or from Permanent Share"
+hint = "For every screenshot, from a shortcut or from Cap"
 title = "After a screenshot"
 
 [settings.shortcuts.after_studio]
@@ -535,19 +535,19 @@ hint = "After the last one closes"
 title = "When you close the editor"
 
 [settings.shortcuts.outcome]
-cancel_show_cap = "Show Permanent Share"
+cancel_show_cap = "Show Cap"
 cancel_show_cap_hint = "Back to the recorder"
 cancel_stay_hidden = "Stay hidden"
-cancel_stay_hidden_hint = "Unless Permanent Share was open"
-editor_close_show_cap = "Show Permanent Share"
+cancel_stay_hidden_hint = "Unless Cap was open"
+editor_close_show_cap = "Show Cap"
 editor_close_show_cap_hint = "Back to the recorder"
 editor_close_stay_hidden = "Stay hidden"
-editor_close_stay_hidden_hint = "Until you open Permanent Share"
+editor_close_stay_hidden_hint = "Until you open Cap"
 instant_copy_link = "Copy link only"
 instant_copy_link_hint = "Nothing opens"
 instant_open_link = "Open link"
 instant_open_link_hint = "In your browser"
-instant_show_cap = "Show Permanent Share"
+instant_show_cap = "Show Cap"
 instant_show_cap_hint = "Back to the recorder"
 saved_to_library = "Saved to library"
 studio_do_nothing = "Do nothing"
@@ -580,7 +580,7 @@ add_marker = "mark this moment in a Studio recording"
 cycle_mode = "switch between Studio, Instant and Screenshot mode"
 instant_copy = "record your selected screen or window in Instant mode, then copy its share link when you stop"
 instant_copy_and_open = "record your selected screen or window in Instant mode, then copy and open its share link when you stop"
-open_picker = "open Permanent Share so you can choose what to record"
+open_picker = "open Cap so you can choose what to record"
 pause = "pause the current recording, or resume it"
 picker_area_instant = "select an area, then record it in Instant mode"
 picker_area_studio = "select an area, then record it in Studio mode"
@@ -601,7 +601,7 @@ screenshot_window_copy = "capture the window under your pointer and copy it to y
 screenshot_window_copy_and_open_editor = "capture the window under your pointer and copy it and open the editor"
 screenshot_window_open_editor = "capture the window under your pointer and open it in the editor"
 screenshot_window_save = "capture the window under your pointer and save it to your library without opening anything"
-start_selected = "start a recording or screenshot in the mode selected in Permanent Share"
+start_selected = "start a recording or screenshot in the mode selected in Cap"
 stop = "stop the current recording"
 studio = "record your selected screen or window in Studio mode"
 studio_open_editor = "record your selected screen or window in Studio mode, then open the editor when you stop"
@@ -612,7 +612,7 @@ add_marker = "Mark this moment in a Studio recording."
 cycle_mode = "Switch between Studio, Instant and Screenshot mode."
 instant_copy = "Record your selected screen or window in Instant mode, then copy its share link when you stop."
 instant_copy_and_open = "Record your selected screen or window in Instant mode, then copy and open its share link when you stop."
-open_picker = "Open Permanent Share so you can choose what to record."
+open_picker = "Open Cap so you can choose what to record."
 pause = "Pause the current recording, or resume it."
 picker_area_instant = "Select an area, then record it in Instant mode."
 picker_area_studio = "Select an area, then record it in Studio mode."
@@ -633,7 +633,7 @@ screenshot_window_copy = "Capture the window under your pointer and copy it to y
 screenshot_window_copy_and_open_editor = "Capture the window under your pointer and copy it and open the editor."
 screenshot_window_open_editor = "Capture the window under your pointer and open it in the editor."
 screenshot_window_save = "Capture the window under your pointer and save it to your library without opening anything."
-start_selected = "Start a recording or screenshot in the mode selected in Permanent Share."
+start_selected = "Start a recording or screenshot in the mode selected in Cap."
 stop = "Stop the current recording."
 studio = "Record your selected screen or window in Studio mode."
 studio_open_editor = "Record your selected screen or window in Studio mode, then open the editor when you stop."
@@ -648,7 +648,7 @@ cloud = "Cloud only"
 conflict = "This agent's existing MCP configuration for 'cap' is incompatible. Check its settings and retry."
 copy_config = "Copy config"
 custom = "Use any MCP client over stdio"
-description = "Choose what each agent can do in Permanent Share. Only allow recording for agents you trust with your screen, camera and microphone."
+description = "Choose what each agent can do in Cap. Only allow recording for agents you trust with your screen, camera and microphone."
 disable = "Disable"
 disabling = "Disabling…"
 edit = "Edit"
@@ -658,9 +658,9 @@ enabling = "Enabling…"
 failed = { text = "Check the agent's settings and retry. {error}", context = "{error} is a technical error from the agent configuration, usually in English." }
 fields = "Fields"
 hide = "Hide"
-instructions = "Add Permanent Share to your client’s MCP settings, then restart it. Merge this entry with any existing servers."
+instructions = "Add Cap to your client’s MCP settings, then restart it. Merge this entry with any existing servers."
 other_agent = "Other agent"
-passed = "Permanent Share’s MCP server responded with the selected tools."
+passed = "Cap’s MCP server responded with the selected tools."
 restart = "Restart your agent after changes. Cloud tools stay available when local access is off. No CLI install needed."
 setup = "Set up"
 test = "Test server"
@@ -670,7 +670,7 @@ title = "Connect your agent"
 [settings.cli]
 command = "Command"
 copy = "Copy"
-description = "Install the Permanent Share command for terminals, agents, scripts, and local automation."
+description = "Install the Cap command for terminals, agents, scripts, and local automation."
 install = "Install CLI"
 installed = "Installed"
 installing = "Installing..."
@@ -693,7 +693,7 @@ muxer_description = "Run the fragmented-MP4 muxer in an isolated subprocess so m
 reliability = "Reliability"
 
 [settings.feedback]
-agent_hint = "Copy for agent includes your message, metrics and instructions for a Permanent Share pull request."
+agent_hint = "Copy for agent includes your message, metrics and instructions for a Cap pull request."
 attach = "Attach diagnostics"
 capture_supported = "Screen capture: supported"
 capture_unsupported = "Screen capture: not supported"
@@ -703,12 +703,12 @@ confirm_logs = "Upload logs and device details?"
 confirm_report = "Upload the full report and logs?"
 copy_agent = "Copy for agent"
 copy_metrics = "Copy metrics"
-cpu = "Permanent Share CPU"
+cpu = "Cap CPU"
 debug_description = "Share redacted logs and device details with support. Logs can still contain personal information."
 debug_title = "Troubleshooting"
 description = "Report a problem or suggest an improvement."
 disk_free = "Free space"
-email_notice = "Permanent Share will email you a copy of your message and diagnostics. The report excludes logs, paths and recordings."
+email_notice = "Cap will email you a copy of your message and diagnostics. The report excludes logs, paths and recordings."
 failed = "Failed"
 frame_time = "UI draw time"
 frozen = "The report is paused for review. Resume to refresh it."
@@ -719,7 +719,7 @@ join_discord = "Join Discord"
 less = "Show less"
 live = "Live"
 logs_title = "App logs"
-memory = "Permanent Share memory"
+memory = "Cap memory"
 no_activity = "No recent operations"
 observed = "Observed"
 pause = "Pause"
@@ -739,14 +739,14 @@ sync_details = "Check audio timing, permissions and recording devices."
 system_loading = "Loading system information..."
 thanks = "Thank you for your feedback!"
 title = "Feedback"
-unclean_exit = "Permanent Share didn’t quit cleanly last time."
+unclean_exit = "Cap didn’t quit cleanly last time."
 upload_interrupted = "The upload was interrupted"
 upload_logs = "Upload logs"
 upload_sent = "Sent. Thank you -- this helps us find the problem."
 uploading = "Uploading..."
 
 [settings.feedback.diagnostic]
-confirm_body = { text = "Permanent Share will take over your screen with a flashing pattern and play loud beeps for about {seconds} seconds per pipeline. Take your headphones off, leave the volume audible, and leave the machine alone until it finishes.", context = "{seconds} is a whole number of seconds." }
+confirm_body = { text = "Cap will take over your screen with a flashing pattern and play loud beeps for about {seconds} seconds per pipeline. Take your headphones off, leave the volume audible, and leave the machine alone until it finishes.", context = "{seconds} is a whole number of seconds." }
 confirm_title = "Run diagnostic?"
 description = "Records a short flashing/beeping test pattern, measures how far the picture and sound drift apart, and snapshots your displays, cameras, microphones, disk space and recording settings. Nothing is sent anywhere until you choose to send it."
 duration_description = "Longer runs are more sensitive to slow drift."
@@ -756,17 +756,17 @@ mic_description = "Also record your microphone and check that it hears the beeps
 mic_label = "Test microphone"
 mode_description = "Which pipeline to test. Both runs the studio leg and then the instant one."
 mode_label = "Recording mode"
-no_cli = "The Permanent Share command-line tool was not found next to this build, so the report will cover your environment only."
-no_cli_sync = "The Permanent Share command-line tool was not found next to this build, so the sync test could not run."
+no_cli = "The Cap command-line tool was not found next to this build, so the report will cover your environment only."
+no_cli_sync = "The Cap command-line tool was not found next to this build, so the sync test could not run."
 run = "Run diagnostic"
 run_again = "Run again"
-send = "Send to Permanent Share"
+send = "Send to Cap"
 sending = "Sending..."
 show_file = "Show file"
 stop_recording_first = "Stop the current recording before running a diagnostic."
 title = "Audio & video sync test"
 try_again = "Try again"
-warning_body = "A fullscreen window flashes black and white while 1kHz beeps play through your speakers, and Permanent Share records it and measures how far the picture and the sound have drifted apart. Leave the machine alone while it runs. Both modes together take a couple of minutes."
+warning_body = "A fullscreen window flashes black and white while 1kHz beeps play through your speakers, and Cap records it and measures how far the picture and the sound have drifted apart. Leave the machine alone while it runs. Both modes together take a couple of minutes."
 warning_title = "The test takes over your screen and makes noise."
 
 [settings.feedback.diagnostic.verdict]
@@ -794,7 +794,7 @@ checking = "Checking…"
 deactivate = "Deactivate license"
 deactivate_failed = "Couldn't deactivate your license. Check your connection and try again."
 deactivating = "Deactivating..."
-description = "Your Permanent Share plan and desktop license, in one place."
+description = "Your Cap plan and desktop license, in one place."
 desktop_description = "Your desktop license covers commercial recording and editing. Cap Pro adds cloud sharing and collaboration features."
 desktop_name = "Desktop license"
 expires = "Expires"
@@ -819,8 +819,8 @@ view_pricing = "View plans & pricing ↗"
 
 [settings.integrations]
 configure = "Configure"
-description = "Configure integrations to extend Permanent Share's functionality and connect with third-party services."
-google_drive_description = "Connect Google Drive for new shareable link uploads. Permanent Share stores new videos in a private Permanent Share folder in your Drive and continues serving them through Permanent Share after normal access checks."
+description = "Configure integrations to extend Cap's functionality and connect with third-party services."
+google_drive_description = "Connect Google Drive for new shareable link uploads. Cap stores new videos in a private Cap folder in your Drive and continues serving them through Cap after normal access checks."
 managed = "Managed by your organization"
 managed_by = { text = "Managed by your organization: {organization}", context = "{organization} is the name of the user's organization." }
 request_timed_out = "The request timed out"
@@ -838,7 +838,7 @@ deleted = "S3 configuration deleted successfully"
 endpoint = "Endpoint"
 fetch_failed = "Failed to fetch S3 config"
 guide = "Storage config guide"
-guide_intro = { text = "It should take under 10 minutes to set up and connect your storage bucket to Permanent Share. View the\u00A0{guide}\u00A0to get started.", context = "{guide} is the link text settings.integrations.s3.guide. Keep the non-breaking spaces around it." }
+guide_intro = { text = "It should take under 10 minutes to set up and connect your storage bucket to Cap. View the\u00A0{guide}\u00A0to get started.", context = "{guide} is the link text settings.integrations.s3.guide. Keep the non-breaking spaces around it." }
 other_provider = "Other S3-Compatible"
 provider = "Storage provider"
 region = "Region"
@@ -861,7 +861,7 @@ cached = { text = "Cached {time}", context = "{time} is a date and time such as 
 connect = "Connect Google Drive"
 connect_failed = "Failed to start Google Drive connection"
 connected_inactive = "Connected but not active"
-connection_description = "Google Drive stores new uploads in a private Permanent Share folder in your Drive. Existing Permanent Share-hosted and S3 videos keep using their current storage."
+connection_description = "Google Drive stores new uploads in a private Cap folder in your Drive. Existing Cap-hosted and S3 videos keep using their current storage."
 connection_title = "Connection"
 disconnect = "Disconnect"
 disconnect_failed = "Failed to disconnect Google Drive"
@@ -890,14 +890,14 @@ working_for = { text = "Google Drive connection is working for {email}", context
 
 [settings.automations]
 action_no_effect = "This action has no effect for the selected trigger."
-action_unsupported = "Permanent Share doesn't run this action yet, so it is skipped."
+action_unsupported = "Cap doesn't run this action yet, so it is skipped."
 add_action = "Add action"
 add_condition = "Add condition"
 auto_name_empty = { text = "{trigger} automation", context = "{trigger} is a settings.automations.trigger.*.noun." }
 browse = "Browse"
 check_compatibility = "Check compatibility"
-compatibility_checked = "Compatibility checked: every action in this automation runs in Permanent Share. No actions were run."
-compatibility_unsupported = "Compatibility checked: text recognition doesn't run in Permanent Share yet and will be skipped. The other actions run. No actions were run."
+compatibility_checked = "Compatibility checked: every action in this automation runs in Cap. No actions were run."
+compatibility_unsupported = "Compatibility checked: text recognition doesn't run in Cap yet and will be skipped. The other actions run. No actions were run."
 condition_never_matches = "This condition never matches for the selected trigger."
 copy_link = "Copy link to clipboard"
 dangerous = "This automation runs commands or sends network requests with your permissions. Only use values you trust."
@@ -905,7 +905,7 @@ delete = "Delete"
 delete_guarded = "Deletes the recording only once the step above succeeds and its file is checked, and keeps the editor closed so it can. Otherwise everything is kept."
 delete_needs_copy = "Nothing will be deleted. Put an Export with profile to a folder you choose, or a Save to location, right above this step."
 notify_needs_setting = "Shows only while System notifications is on in General settings."
-description = "Rules are shared with the Permanent Share CLI. Permanent Share runs enabled rules automatically."
+description = "Rules are shared with the Cap CLI. Cap runs enabled rules automatically."
 empty_description = "Pick a template below to get started in one click, or build your own from scratch."
 empty_title = "No automations yet"
 enabled = "Enabled"
@@ -1016,22 +1016,22 @@ runs = "Runs for every recording deleted."
 
 [settings.automations.trigger.meeting_started]
 label = "Meeting started"
-runs = "Runs when Permanent Share Notes starts recording a new meeting."
+runs = "Runs when Cap Notes starts recording a new meeting."
 
 [settings.automations.trigger.meeting_ended]
 label = "Meeting ended"
-runs = "Runs after Permanent Share saves the meeting transcript."
+runs = "Runs after Cap saves the meeting transcript."
 
 [settings.automations.trigger.meeting_summary_ready]
 label = "Meeting summary ready"
-runs = "Runs when Permanent Share saves the first summary for a new meeting."
+runs = "Runs when Cap saves the first summary for a new meeting."
 
 [settings.automations.meeting]
 send_test = "Send sample data"
 test_ok = "The endpoint accepted the sample meeting."
 test_failed = "The test failed. Check the URL, token and receiver."
 url = "Webhook URL (POST)"
-description = "Permanent Share sends the event and meeting ID as JSON. Choose what else to send. The summary can include details from your notes."
+description = "Cap sends the event and meeting ID as JSON. Choose what else to send. The summary can include details from your notes."
 title = "Meeting title"
 date = "Date and time"
 attendees = "Attendees (names or emails)"
@@ -1128,7 +1128,7 @@ description = "Snap a screenshot and it's right there, ready to paste."
 name = "Auto-copy new screenshots to clipboard"
 
 [settings.automations.template.ocr_screenshot]
-description = "Permanent Share reads the text in your screenshot and copies it for you."
+description = "Cap reads the text in your screenshot and copies it for you."
 name = "Pull the text out of screenshots"
 
 [settings.automations.template.save_screenshot]
@@ -1168,17 +1168,17 @@ visible_body = "No shortcut or tray icon is available to stop this recording. Th
 visible_action = "Record with the bar"
 controls = "Floating recording controls"
 checking = "Checking recording controls…"
-kde = "Use Permanent Share’s KWin script to pause and stop on screen. KDE will keep the bar out of recordings."
-gnome = "Install and enable Permanent Share’s GNOME Shell extension to pause and stop on screen without recording the bar. You may need to sign out once."
-xfce = "Pause and stop on screen without recording the bar. Permanent Share will use Xfce’s built-in compositor."
+kde = "Use Cap’s KWin script to pause and stop on screen. KDE will keep the bar out of recordings."
+gnome = "Install and enable Cap’s GNOME Shell extension to pause and stop on screen without recording the bar. You may need to sign out once."
+xfce = "Pause and stop on screen without recording the bar. Cap will use Xfce’s built-in compositor."
 enable = "Enable controls"
 fallback = "Use other controls"
 login_title = "Finish setup after sign-in"
 login = "Sign out of GNOME and back in to use the bar. You can still record now without it."
 failed_title = "Controls unavailable"
-failed = "Permanent Share couldn’t keep the bar out of the recording. You can continue with the usual controls."
-lost = "Permanent Share lost the recording controls and stopped recording."
-setting = "Show the bar on supported desktops. Permanent Share will ask before enabling an extension."
+failed = "Cap couldn’t keep the bar out of the recording. You can continue with the usual controls."
+lost = "Cap lost the recording controls and stopped recording."
+setting = "Show the bar on supported desktops. Cap will ask before enabling an extension."
 title = "Keep your capture clean"
 
 [main.clip]
@@ -1207,10 +1207,10 @@ filter = "Images"
 
 [main.device.access]
 allow_access = { text = "Allow access", max_px = 130, size = 11 }
-camera_denied = "Permanent Share can't use your camera. Turn it on in System Settings."
-camera_needed = "Permanent Share needs your OK to use your camera."
-microphone_denied = "Permanent Share can't use your microphone. Turn it on in System Settings."
-microphone_needed = "Permanent Share needs your OK to use your microphone."
+camera_denied = "Cap can't use your camera. Turn it on in System Settings."
+camera_needed = "Cap needs your OK to use your camera."
+microphone_denied = "Cap can't use your microphone. Turn it on in System Settings."
+microphone_needed = "Cap needs your OK to use your microphone."
 open_system_settings = "Open System Settings"
 turn_on_in_settings = { text = "Turn on in Settings", max_px = 130, size = 11 }
 
@@ -1328,7 +1328,7 @@ personal = "Personal"
 
 [main.recording]
 cancel = "Cancel recording"
-paused_notice = "Recording paused. Permanent Share will hide before resuming."
+paused_notice = "Recording paused. Cap will hide before resuming."
 resume = "Resume"
 saving = { text = "Saving... {percent}%", context = "Stop button while the stopped recording is being saved. {percent} is a whole number." }
 starting = "Starting..."
@@ -1356,15 +1356,15 @@ title = "Incomplete recording"
 
 [main.recovery.error]
 nothing_saved = { text = "No video was saved before this recording stopped, so there is nothing to recover. Its files are still in {path}.", context = "{path} is a folder path." }
-rebuild_failed = { text = "Permanent Share could not rebuild this recording ({error}). Nothing was deleted, and the original files are in {path}.", context = "{error} is a technical error message, usually in English. {path} is a folder path." }
-still_recording = { text = "Another Permanent Share process is still recording this. Try again when that recording stops.", context = "Shown when the Permanent Share command line or another copy of Permanent Share is recording into this project." }
+rebuild_failed = { text = "Cap could not rebuild this recording ({error}). Nothing was deleted, and the original files are in {path}.", context = "{error} is a technical error message, usually in English. {path} is a folder path." }
+still_recording = { text = "Another Cap process is still recording this. Try again when that recording stops.", context = "Shown when the Cap command line or another copy of Cap is recording into this project." }
 storage = { text = "There is not enough free space to recover this recording ({error}). Free up some space and press Recover again. Nothing was deleted, and the files are in {path}.", context = "{error} is a technical error message, usually in English. {path} is a folder path." }
 
 [main.sign_in]
 message = "Instant mode uploads while you record, so your shareable link is ready the moment you stop."
 not_now = "Not now"
 open_browser_again = "Open browser again"
-pending_message = "Finish signing in to Permanent Share in your browser. Permanent Share comes back here and opens the recorder when you're done."
+pending_message = "Finish signing in to Cap in your browser. Cap comes back here and opens the recorder when you're done."
 sign_in = "Sign in"
 timed_out = "Sign in timed out. Try again."
 title = "Sign in to use Instant mode"
@@ -1372,14 +1372,14 @@ use_studio = "Use Studio"
 waiting = "Waiting for your browser"
 
 [main.slow_upload]
-body = "Last time, Permanent Share recorded faster than it could upload. Use a lower resolution for this recording only?"
+body = "Last time, Cap recorded faster than it could upload. Use a lower resolution for this recording only?"
 keep_resolution = { text = "Keep {resolution}", context = "{resolution} is the selected maximum, such as 1080p or 4K." }
 title = "Upload fell behind"
 use_resolution = { text = "Use {resolution}", context = "{resolution} is a suggested lower resolution, such as 720p." }
 
 [main.storage]
 blocked = { text = "Only {available} GB is available on your recording drive. Free up space so at least 512 MB is available before recording.", context = "{available} is a number with two decimals, such as 0.40." }
-can_start = { text = "Only {available} GB is available on your recording drive. Permanent Share will stop automatically if storage gets too low, preserving your recording.", context = "{available} is a number with two decimals, such as 3.25." }
+can_start = { text = "Only {available} GB is available on your recording drive. Cap will stop automatically if storage gets too low, preserving your recording.", context = "{available} is a number with two decimals, such as 3.25." }
 check_failed = { text = "Could not check recording storage: {error}", context = "{error} is a technical error message, usually in English." }
 record_anyway = "Record anyway"
 title = "Low storage"
@@ -1437,7 +1437,7 @@ share_failed_hint = "Check your connection and try again."
 
 [controls]
 disk_full_resume = "Not enough disk space to resume. Free up space and try again, or press Stop to save."
-low_storage = "Low storage. Permanent Share will stop soon to save your recording."
+low_storage = "Low storage. Cap will stop soon to save your recording."
 paused_for_sleep = "Recording paused because your Mac went to sleep. Resume when you're ready, or press Stop to save it."
 
 [controls.confirm]
@@ -1504,7 +1504,7 @@ mirror_message = "Your camera preview is not mirrored."
 mirror_title = "Mirror unavailable"
 
 [camera.issue]
-access_message = "Click to allow Permanent Share to use your camera in System Settings."
+access_message = "Click to allow Cap to use your camera in System Settings."
 access_title = "Camera access needed"
 disconnected_message = "The selected camera stopped sending video."
 disconnected_title = "Camera disconnected"
@@ -1547,8 +1547,8 @@ cutout = { text = "Cutout", context = "Tiny 7px label under the background blur 
 
 [onboarding.customize]
 footer = "Change any of these at any time in Settings"
-subtitle = "Customize everything from keyboard shortcuts to storage. Permanent Share adapts to your workflow."
-title = "Make Permanent Share yours"
+subtitle = "Customize everything from keyboard shortcuts to storage. Cap adapts to your workflow."
+title = "Make Cap yours"
 
 [onboarding.customize.domain]
 description = "Use your own domain for shareable links instead of cap.so"
@@ -1571,7 +1571,7 @@ background = "Background"
 copied = "Copied!"
 copied_to_clipboard = "Copied to clipboard"
 copy = "Copy"
-editor = "Permanent Share editor"
+editor = "Cap editor"
 export = "Export"
 export_complete = "Export complete!"
 exporting = "Exporting..."
@@ -1600,15 +1600,15 @@ subtitle = "Everything you need to know to get started."
 title = "Frequently asked questions"
 
 [onboarding.faq.free]
-answer = "Permanent Share is free for personal use. For teams and commercial use, check out our pricing plans."
-question = "Is Permanent Share free to use?"
+answer = "Cap is free for personal use. For teams and commercial use, check out our pricing plans."
+question = "Is Cap free to use?"
 
 [onboarding.faq.instant_vs_studio]
 answer = "Instant mode uploads as you record. Stop recording and you'll have a shareable link immediately. Studio mode records locally in full quality, letting you edit with backgrounds, effects, and more before sharing."
 question = "What's the difference between Instant and Studio?"
 
 [onboarding.faq.sharing]
-answer = "In Instant mode, you get a shareable link automatically when you stop recording. In Studio mode, export your edited video and share via Permanent Share's cloud or save locally."
+answer = "In Instant mode, you get a shareable link automatically when you stop recording. In Studio mode, export your edited video and share via Cap's cloud or save locally."
 question = "How does sharing work?"
 
 [onboarding.faq.shortcuts]
@@ -1616,7 +1616,7 @@ answer = "Head to Settings → Shortcuts at any time to customize all your keybo
 question = "Can I change my shortcuts later?"
 
 [onboarding.faq.storage]
-answer = "All recordings are stored locally on your computer. In Instant mode, they're also uploaded to Permanent Share's cloud for easy sharing. You can manage storage in Settings."
+answer = "All recordings are stored locally on your computer. In Instant mode, they're also uploaded to Cap's cloud for easy sharing. You can manage storage in Settings."
 question = "Where are my recordings stored?"
 
 [onboarding.modes.instant]
@@ -1648,20 +1648,20 @@ title = "Studio mode"
 
 [onboarding.nav]
 back = "←  Back"
-continue_to_cap = "Continue to Permanent Share"
+continue_to_cap = "Continue to Cap"
 keyboard_hint = "Press Enter ↵ or use ← → arrow keys"
 next = "Continue"
 permissions_needed = "Allow the required permissions to continue"
-relaunch = "Relaunch Permanent Share"
+relaunch = "Relaunch Cap"
 skip = "Skip the tour"
-start = "Start using Permanent Share"
+start = "Start using Cap"
 
 [onboarding.overview]
-subtitle = "Whether you need speed, studio quality, or a quick screenshot, Permanent Share has a mode for it."
+subtitle = "Whether you need speed, studio quality, or a quick screenshot, Cap has a mode for it."
 title = "One app, every workflow"
 
 [onboarding.toggle]
-subtitle = "Toggle between modes with a single click from the main Permanent Share window."
+subtitle = "Toggle between modes with a single click from the main Cap window."
 title = "Switch modes anytime"
 
 [onboarding.welcome]
@@ -1682,7 +1682,7 @@ restart = "Restart to update…"
 
 [settings.general.updates.download_policy]
 auto = "Auto"
-description = "Choose whether Permanent Share downloads updates automatically."
+description = "Choose whether Cap downloads updates automatically."
 label = "Update downloads"
 manual = "Ask first"
 never = "Never"
@@ -1734,28 +1734,28 @@ no_microphone_body = "This recording will not include your voice."
 open_recording_failed = { text = "Opening this recording failed: {error}", context = "{error} is a technical error message, usually in English." }
 
 [dialog.capture]
-approve_shortcut = "Approve a recording shortcut, or activate the Permanent Share record tray icon when it appears. Recording has not started."
+approve_shortcut = "Approve a recording shortcut, or activate the Cap record tray icon when it appears. Recording has not started."
 area_unavailable = "The selected area changed or is no longer available. Select it again."
 camera_needs_x11 = "Instant camera overlays require an X11 desktop on Linux"
-camera_notice = "Permanent Share will hide its camera preview and recording controls. Any selected camera will keep recording as a separate editable track."
-camera_notice_instant = "Permanent Share will hide its preview and controls. Any selected camera will appear at its preview position with the selected shape and effects. Keep the whole preview inside the capture area. Opening Permanent Share will stop this Instant recording before showing its controls."
+camera_notice = "Cap will hide its camera preview and recording controls. Any selected camera will keep recording as a separate editable track."
+camera_notice_instant = "Cap will hide its preview and controls. Any selected camera will appear at its preview position with the selected shape and effects. Keep the whole preview inside the capture area. Opening Cap will stop this Instant recording before showing its controls."
 camera_outside_area = "Move the whole camera preview inside the capture area before starting Instant recording"
 camera_preview_closed = "Open the selected camera preview before Instant recording"
 cleanup_incomplete = { text = "Recording cleanup is incomplete: {error}. A new recording is blocked.", context = "{error} is a technical error message, usually in English." }
 devices_changed = "Selected devices changed. Start again to confirm the new recording inputs."
 devices_changed_before_start = "Selected devices changed before recording started. Start again to confirm the inputs."
-shortcut_conflict = "Ctrl+Shift+F9 is assigned to another Permanent Share action. Change that shortcut before recording."
-shortcut_description = { text = "Start or stop this Permanent Share recording", context = "Shown by the Linux desktop when it asks the user to approve a global shortcut." }
+shortcut_conflict = "Ctrl+Shift+F9 is assigned to another Cap action. Change that shortcut before recording."
+shortcut_description = { text = "Start or stop this Cap recording", context = "Shown by the Linux desktop when it asks the user to approve a global shortcut." }
 shortcut_hint = { text = "Press and release {shortcut} to start. Use the same shortcut to stop. This temporary shortcut does not change your settings.", context = "{shortcut} is a key combination such as Ctrl+Shift+F9." }
-source_lost = "Permanent Share stopped recording because what it was capturing went away, for example the display went to sleep or the window closed. Everything recorded up to then was saved."
+source_lost = "Cap stopped recording because what it was capturing went away, for example the display went to sleep or the window closed. Everything recorded up to then was saved."
 source_lost_title = "Recording stopped"
 stopped_updating = { text = "Your graphics driver stopped or restarted during this recording, so the picture stops changing at {time}. Sound was recorded to the end.", context = "{time} is a position in the recording such as 0:20." }
 stopped_updating_title = "Screen stopped updating"
 tray_start_entry = { text = "Start recording", context = "The one entry of the Linux tray item menu before the recording starts." }
-tray_start_title = { text = "Start Permanent Share recording", context = "Linux tray item title before the recording starts; tray hosts show it on hover." }
+tray_start_title = { text = "Start Cap recording", context = "Linux tray item title before the recording starts; tray hosts show it on hover." }
 tray_stop_entry = { text = "Stop recording", context = "The one entry of the Linux tray item menu once the recording has started." }
-tray_stop_hint = "Activate the Permanent Share record tray icon to start. It turns into a stop icon while recording. Activate it again to stop."
-tray_stop_title = { text = "Stop Permanent Share recording", context = "Linux tray item title once the recording has started." }
+tray_stop_hint = "Activate the Cap record tray icon to start. It turns into a stop icon while recording. Activate it again to stop."
+tray_stop_title = { text = "Stop Cap recording", context = "Linux tray item title once the recording has started." }
 window_unavailable = "The selected window is no longer available. Select it again."
 
 [dialog.clipboard]
@@ -1774,7 +1774,7 @@ editor_changed = "The editor changed while deletion was being confirmed. The rec
 editor_closed = "The editor has already closed. The recording was not deleted."
 failed = { text = "Recording deletion failed: {error}", context = "{error} is a technical error message, usually in English." }
 failed_title = "Could not delete recording"
-finishing_body = "Permanent Share is waiting for recording cleanup to finish before completing this deletion."
+finishing_body = "Cap is waiting for recording cleanup to finish before completing this deletion."
 finishing_title = "Deletion is still finishing"
 in_use = { text = "This recording is still in use. Finish or cancel its upload and try again: {error}", context = "{error} is a technical error message, usually in English." }
 open_in_editor = "This recording is open in the editor. Close the editor and try again."
@@ -1789,7 +1789,7 @@ export_filter = { text = "Export", context = "File type name in the save dialog'
 failed = { text = "The file dialog could not complete: {error}", context = "{error} is a technical error message, usually in English." }
 images_filter = { text = "Images", context = "File type name in the file picker's filter list." }
 unavailable_title = "File dialog unavailable"
-unconfirmed = "Permanent Share could not confirm that the file dialog closed. Close any remaining file dialog and restart Permanent Share before trying again."
+unconfirmed = "Cap could not confirm that the file dialog closed. Close any remaining file dialog and restart Cap before trying again."
 
 [dialog.linux]
 picker_window = { text = "Select window when recording", context = "Linux on Wayland: the only entry in the window list. The desktop's own window picker opens when recording starts." }
@@ -1804,7 +1804,7 @@ title = "Choose recording mode"
 
 [dialog.saving]
 in_background = "Your recording is still saving and will appear in your library when it is done. You can start a new recording now."
-stalled = "Your recording stopped making progress while it was saving. Nothing was deleted. If it does not appear in your library, Permanent Share will offer to recover it the next time it starts. You can start a new recording now."
+stalled = "Your recording stopped making progress while it was saving. Nothing was deleted. If it does not appear in your library, Cap will offer to recover it the next time it starts. You can start a new recording now."
 stalled_title = "Not saved yet"
 title = "Still saving"
 
@@ -1815,7 +1815,7 @@ stopping = "Low storage. Stopping and saving your recording…"
 
 [dialog.teleprompter]
 cue_markers = { text = "Cue markers", context = "Toggle in a 192px popover." }
-hidden = "This window is hidden from Permanent Share recordings"
+hidden = "This window is hidden from Cap recordings"
 mirror = { text = "Mirror text", context = "Toggle in a 192px popover." }
 paused = "Scrolling paused with recording"
 placeholder = "Paste or type your script…"
@@ -1894,13 +1894,13 @@ microphone_turn_on = "Turn on microphone access in Settings…"
 [overlay.start]
 instant = { text = "Instant mode · Record shareable link", context = "Second line of the start button, 11px, truncates." }
 instant_sign_in = { text = "Instant mode · Share with a link", context = "Second line of the start button, 11px, truncates." }
-sign_in = "Sign in to Permanent Share"
+sign_in = "Sign in to Cap"
 start_recording = "Start recording"
 studio = { text = "Studio mode · Record and edit locally", context = "Second line of the start button, 11px, truncates." }
 take_screenshot = "Take screenshot"
 
 [overlay.window]
-size_needs_permission_body = "Click to see how to let Permanent Share resize windows."
+size_needs_permission_body = "Click to see how to let Cap resize windows."
 size_needs_permission_title = "Resizing needs your OK"
 size_title = "Change window size"
 size_body = "Resize the window to a ratio or an exact size before you record."
@@ -1918,41 +1918,41 @@ center_description = { text = "Move the window to the middle when you pick it", 
 
 [permission.guide]
 accessibility_body = { text = "Drop it on the Accessibility list above, then make sure its switch is on.", context = "Accessibility is the name of the macOS System Settings pane; use the name macOS shows in this language." }
-input_monitoring_plus_body = { text = "Click + under the Input Monitoring list above, then choose Permanent Share.", context = "Input Monitoring is the macOS System Settings pane; use the name macOS shows in this language." }
-override_body = { text = "Click + above and choose Permanent Share. Then pick Choose Apps and add the apps Permanent Share should resize.", context = "Choose Apps and At Any Time are macOS button and menu labels; use the names macOS shows in this language." }
-override_title = "Add Permanent Share, then choose apps"
-plus_title = "Add Permanent Share with the + button"
+input_monitoring_plus_body = { text = "Click + under the Input Monitoring list above, then choose Cap.", context = "Input Monitoring is the macOS System Settings pane; use the name macOS shows in this language." }
+override_body = { text = "Click + above and choose Cap. Then pick Choose Apps and add the apps Cap should resize.", context = "Choose Apps and At Any Time are macOS button and menu labels; use the names macOS shows in this language." }
+override_title = "Add Cap, then choose apps"
+plus_title = "Add Cap with the + button"
 screen_body = { text = "Drop it on the Screen & System Audio Recording list above, then make sure its switch is on.", context = "Screen & System Audio Recording is the name of the macOS System Settings pane; use the name macOS shows in this language." }
-screen_plus_body = { text = "Click + under the Screen & System Audio Recording list above, then choose Permanent Share.", context = "Screen & System Audio Recording is the name of the macOS System Settings pane; use the name macOS shows in this language." }
-title = "Drag Permanent Share into the list"
+screen_plus_body = { text = "Click + under the Screen & System Audio Recording list above, then choose Cap.", context = "Screen & System Audio Recording is the name of the macOS System Settings pane; use the name macOS shows in this language." }
+title = "Drag Cap into the list"
 
 [permission.help]
 done = "Done"
 done_keystrokes = "Your next recording will include the keys you press."
 meeting_title = "Name speakers from meeting apps"
-meeting_body = "macOS needs your OK before Permanent Share can see who’s talking in Zoom, Teams or your browser."
-done_meeting = "Permanent Share can name speakers from your meeting apps now."
+meeting_body = "macOS needs your OK before Cap can see who’s talking in Zoom, Teams or your browser."
+done_meeting = "Cap can name speakers from your meeting apps now."
 meeting_step_choose_apps = "Pick Choose Apps, then add Zoom, Teams or your browser."
 meeting_step_add_apps = "Click + and add Zoom, Teams or your browser."
 done_title = "You're all set"
-done_window = "Permanent Share can resize windows now."
-keystrokes_body = "macOS needs your OK before Permanent Share can see the keys you press while recording."
+done_window = "Cap can resize windows now."
+keystrokes_body = "macOS needs your OK before Cap can see the keys you press while recording."
 keystrokes_title = "Show your keystrokes"
 not_now = "Not now"
-relaunch_keystrokes = "macOS turns on keystrokes once Permanent Share restarts."
-step_accessibility = { text = "Find Permanent Share under Accessibility and switch it on.", context = "Accessibility is the macOS System Settings pane; use the name macOS shows in this language." }
-step_choose_cap = "Choose Permanent Share and enter your Mac password."
+relaunch_keystrokes = "macOS turns on keystrokes once Cap restarts."
+step_accessibility = { text = "Find Cap under Accessibility and switch it on.", context = "Accessibility is the macOS System Settings pane; use the name macOS shows in this language." }
+step_choose_cap = "Choose Cap and enter your Mac password."
 step_input_monitoring = { text = "Click + under Input Monitoring.", context = "Input Monitoring is the macOS System Settings pane; use the name macOS shows in this language." }
 step_open = "Click Open System Settings below."
-window_body = "macOS needs your OK before Permanent Share can move or resize another app's window."
+window_body = "macOS needs your OK before Cap can move or resize another app's window."
 window_step_add_app = { text = "Click + and add {app}.", context = "{app} is the name of the app whose window is being resized." }
 window_step_add_apps = "Click + and add the app you're recording."
 window_step_any_time = { text = "Set it to At Any Time so macOS doesn't ask again every day.", context = "Choose Apps and At Any Time are macOS button and menu labels; use the names macOS shows in this language." }
 window_step_choose_app = { text = "Pick Choose Apps, then add {app}.", context = "Choose Apps and At Any Time are macOS button and menu labels; use the names macOS shows in this language. {app} is the name of the app whose window is being resized." }
 window_step_choose_apps = { text = "Pick Choose Apps, then add the app you're recording.", context = "Choose Apps and At Any Time are macOS button and menu labels; use the names macOS shows in this language." }
-window_step_info = "Click ⓘ next to Permanent Share."
-window_step_override = "Click + in the pane that opens and choose Permanent Share."
-window_title = "Let Permanent Share resize windows"
+window_step_info = "Click ⓘ next to Cap."
+window_step_override = "Click + in the pane that opens and choose Cap."
+window_title = "Let Cap resize windows"
 
 [permission.name]
 accessibility = "Accessibility"
@@ -1964,18 +1964,18 @@ screen_recording = "Screen Recording"
 [permission.onboarding]
 open_settings_again = "Open System Settings again"
 skip = "Skip for now"
-switch_on_title = "Switch Permanent Share on in System Settings"
+switch_on_title = "Switch Cap on in System Settings"
 
 [permission.onboarding.accessibility]
 allow = "Allow accessibility"
-body = "Accessibility lets Permanent Share see your clicks and cursor, on this Mac only, so auto zoom knows where to look."
+body = "Accessibility lets Cap see your clicks and cursor, on this Mac only, so auto zoom knows where to look."
 done_body = "Auto zoom can follow your clicks."
 done_title = "Accessibility is on"
-title = "Let Permanent Share follow your cursor"
+title = "Let Cap follow your cursor"
 
 [permission.onboarding.all_set]
-body = "Permanent Share has everything it needs. Next, a quick look at what it can do."
-regained = "Thanks. Permanent Share can record again."
+body = "Cap has everything it needs. Next, a quick look at what it can do."
+regained = "Thanks. Cap can record again."
 title = "You're all set"
 
 [permission.onboarding.camera]
@@ -1983,26 +1983,26 @@ allow = "Allow camera"
 body = "Show yourself in a corner of your recordings. Skip it if you don't need it."
 done_body = "You can add your camera to any recording."
 done_title = "Camera is on"
-title = "Let Permanent Share see you"
+title = "Let Cap see you"
 
 [permission.onboarding.checklist]
 lede = "macOS asks you to OK a few things first. It only takes a minute."
 regained_lede = "Something was switched off in System Settings. Turn it back on to keep recording."
-regained_title = "Permanent Share needs a permission back"
-title = "Let's get Permanent Share ready"
+regained_title = "Cap needs a permission back"
+title = "Let's get Cap ready"
 
 [permission.onboarding.hint]
-add_with_plus = "Click + under the Screen & System Audio Recording list in System Settings, then choose Permanent Share. Already listed? Just switch it on."
-drag_into_list = "Drag Permanent Share from the panel under System Settings into the list. Already listed? Just switch it on."
-find_in_list = "Find Permanent Share in the list and switch it on. If macOS asked first, choose Open System Settings."
-input_monitoring_plus = { text = "Click + under the Input Monitoring list in System Settings, then choose Permanent Share. Already listed? Just switch it on.", context = "Input Monitoring is the macOS System Settings pane; use the name macOS shows in this language." }
-no_prompt = "No prompt showed up? Switch Permanent Share on in System Settings."
-open_settings = "Open System Settings, find Permanent Share in the list and switch it on."
-turned_off = "It was turned off earlier, so switch Permanent Share on in System Settings. Or skip it for now."
+add_with_plus = "Click + under the Screen & System Audio Recording list in System Settings, then choose Cap. Already listed? Just switch it on."
+drag_into_list = "Drag Cap from the panel under System Settings into the list. Already listed? Just switch it on."
+find_in_list = "Find Cap in the list and switch it on. If macOS asked first, choose Open System Settings."
+input_monitoring_plus = { text = "Click + under the Input Monitoring list in System Settings, then choose Cap. Already listed? Just switch it on.", context = "Input Monitoring is the macOS System Settings pane; use the name macOS shows in this language." }
+no_prompt = "No prompt showed up? Switch Cap on in System Settings."
+open_settings = "Open System Settings, find Cap in the list and switch it on."
+turned_off = "It was turned off earlier, so switch Cap on in System Settings. Or skip it for now."
 
 [permission.onboarding.keystrokes]
 allow = "Set up keystrokes"
-body = { text = "Permanent Share can show the keys you press in your recordings. macOS calls this Input Monitoring. Skip it if you don't need it.", context = "Input Monitoring is the macOS System Settings pane; use the name macOS shows in this language." }
+body = { text = "Cap can show the keys you press in your recordings. macOS calls this Input Monitoring. Skip it if you don't need it.", context = "Input Monitoring is the macOS System Settings pane; use the name macOS shows in this language." }
 done_body = "Your recordings can show the keys you press."
 done_title = "Keystrokes are on"
 title = "Show your keystrokes"
@@ -2012,22 +2012,22 @@ allow = "Allow microphone"
 body = "Add your voice to your recordings. You can skip this and turn it on later."
 done_body = "Your voice can be in your recordings."
 done_title = "Microphone is on"
-title = "Let Permanent Share hear you"
+title = "Let Cap hear you"
 
 [permission.onboarding.relaunch]
-body = "macOS turns on screen recording once Permanent Share restarts. You'll pick up right here."
+body = "macOS turns on screen recording once Cap restarts. You'll pick up right here."
 button = { text = "Relaunch", context = "Small secondary button beside a hint." }
-hint = "Switched on but still waiting? Restart Permanent Share to apply it."
-keystrokes_body = "macOS turns on keystrokes once Permanent Share restarts. You'll pick up right here."
-later = "macOS applies it after Permanent Share restarts. You can do that once you're done here."
+hint = "Switched on but still waiting? Restart Cap to apply it."
+keystrokes_body = "macOS turns on keystrokes once Cap restarts. You'll pick up right here."
+later = "macOS applies it after Cap restarts. You can do that once you're done here."
 title = "One restart and you're set"
 
 [permission.onboarding.screen]
 allow = "Allow screen recording"
-body = "Screen Recording lets Permanent Share capture your displays, windows and system audio."
-done_body = "Permanent Share can capture your screen."
+body = "Screen Recording lets Cap capture your displays, windows and system audio."
+done_body = "Cap can capture your screen."
 done_title = "Screen recording is on"
-title = "Let Permanent Share see your screen"
+title = "Let Cap see your screen"
 
 [permission.onboarding.status]
 allowed = "Allowed"
@@ -2044,7 +2044,7 @@ system_settings = "Waiting for System Settings"
 loading_preview = "Loading preview..."
 zoom_in = "Zoom in"
 zoom_out = "Zoom out"
-project_lost = "Permanent Share couldn't read this capture's edits. Its redactions aren't shown, so add them again before sharing."
+project_lost = "Cap couldn't read this capture's edits. Its redactions aren't shown, so add them again before sharing."
 
 [screenshot_editor.annotation]
 done = "Done"
@@ -2461,7 +2461,7 @@ remove_default = "Remove as default"
 rename = "Rename"
 rename_title = "Rename style preset"
 save = "Save style as preset"
-save_failed = "Couldn't save presets. Permanent Share can't write its settings file."
+save_failed = "Couldn't save presets. Cap can't write its settings file."
 set_default = "Set as default"
 tooltip = "Style presets"
 update = "Update with current style"
@@ -2552,7 +2552,7 @@ title = "Title"
 typewriter = "Typewriter"
 
 [editor.panel.text_preset.sample]
-caption = "Recorded with Permanent Share"
+caption = "Recorded with Cap"
 cinematic = "Chapter one"
 gradient = "Beautiful text"
 headline = "Ship faster"
@@ -2563,7 +2563,7 @@ name_tag = { text = "Richie · Founder", context = "Richie is a person's name an
 neon = "Glow up"
 quote = "“Make it feel effortless”"
 sticker = "Boom!"
-title = { text = "Introducing Permanent Share", context = "Sample text a new text segment takes when this preset is applied. Permanent Share is the product name." }
+title = { text = "Introducing Cap", context = "Sample text a new text segment takes when this preset is applied. Cap is the product name." }
 typewriter = "typing it out…"
 
 [editor.panel.text_segment]
@@ -2823,7 +2823,7 @@ title = "Clips"
 
 [editor.clips.error]
 audio_only_mix = "You can’t add video to an audio-only project"
-unreadable_audio = "Permanent Share couldn’t read the audio for this clip"
+unreadable_audio = "Cap couldn’t read the audio for this clip"
 blank_source = "This project has no recording to add as a clip"
 cancelled = "Import cancelled"
 cannot_decode = "Cannot decode video {path}: {error}"
@@ -2833,11 +2833,11 @@ instant_target = "Instant mode recordings cannot be edited"
 into_itself = "Cannot import a recording into itself"
 missing_video = "Missing video file: {path}"
 no_duration = "Imported video has no valid duration"
-not_a_project = "Select a Permanent Share project folder"
-source_empty = "Source Permanent Share project has no recording segments"
-source_failed = "Source Permanent Share project failed: {error}"
-source_recording = "Source Permanent Share project is still recording"
-source_unimportable = "Source Permanent Share project has no importable recording segments"
+not_a_project = "Select a Cap project folder"
+source_empty = "Source Cap project has no recording segments"
+source_failed = "Source Cap project failed: {error}"
+source_recording = "Source Cap project is still recording"
+source_unimportable = "Source Cap project has no importable recording segments"
 unfinished_target = "Finish or recover this recording before importing a clip"
 unsupported_video = "Unsupported video file: {path}"
 
@@ -2911,7 +2911,7 @@ open_file = "Open file"
 open_link = "Open link"
 retry_copy = "Retry copy"
 reuploaded = "Your latest edit is ready at the same link"
-uploaded = "Your Permanent Share has been uploaded successfully"
+uploaded = "Your Cap has been uploaded successfully"
 
 [editor.export.enhance]
 description = "Sharpens text and fine detail when your recording is zoomed in or scaled down. Exports can take longer."
@@ -3131,11 +3131,11 @@ generate = "Generate captions"
 generate_failed = "Failed to generate captions: {reason}"
 generating = "Generating..."
 highlight_color = "Highlight color"
-highlight_note = "This is the first version of captions in Permanent Share. Active word highlighting may be inaccurate in some situations. We're working on a fix for this and it will be released in upcoming versions."
+highlight_note = "This is the first version of captions in Cap. Active word highlighting may be inaccurate in some situations. We're working on a fix for this and it will be released in upcoming versions."
 highlight_style = "Highlight style"
 horizontal_position = "Horizontal position"
 intel_unavailable = "Parakeet caption models are unavailable on Intel Macs. Whisper models remain available."
-keep_open = "Keep Permanent Share open while the model downloads. Editor reloads will reconnect automatically."
+keep_open = "Keep Cap open while the model downloads. Editor reloads will reconnect automatically."
 language_label = "Language"
 model_downloaded = "{model} model downloaded"
 model_label = "Model"
@@ -3274,7 +3274,7 @@ load_failed = "Failed to load recording data: {error}"
 no_presses = "No recorded keyboard presses were found."
 no_shortcuts = "No shortcuts were pressed in this recording."
 permission_action = "Show me how"
-permission_body = "Give Permanent Share your OK so your next recordings include the keys you press."
+permission_body = "Give Cap your OK so your next recordings include the keys you press."
 permission_title = "Keystrokes aren't being recorded"
 position = "Position"
 regenerate = "Regenerate keyboard segments"
@@ -3325,7 +3325,7 @@ top_left = "Top left"
 top_right = "Top right"
 
 [editor.tabs.sync]
-auto_description = "Permanent Share calculated these offsets automatically to keep audio in sync with the video. Adjust them if anything still sounds off."
+auto_description = "Cap calculated these offsets automatically to keep audio in sync with the video. Adjust them if anything still sounds off."
 auto_synced = "Auto-synced"
 camera = "Camera offset"
 clip = "Clip {number}"
@@ -3839,49 +3839,49 @@ zoom_all = { one = "All {count} selected", other = "All {count} selected", conte
 zoom_some = { one = "{count} of {total} selected", other = "{count} of {total} selected", context = "Some of the zoom segments on the track are selected." }
 
 [dialog.quit]
-canceled = { text = "Quit canceled: {error}. Permanent Share will stay open so you can finish or recover the recording.", context = "{error} explains why the recording could not stop." }
+canceled = { text = "Quit canceled: {error}. Cap will stay open so you can finish or recover the recording.", context = "{error} explains why the recording could not stop." }
 files_kept = "Everything recorded so far stays in the recording's folder."
-keep_open = "Keep Permanent Share open"
-pending = "Quit canceled because recording shutdown is still pending. Permanent Share will stay open. Use Stop once available, then try Quit again."
+keep_open = "Keep Cap open"
+pending = "Quit canceled because recording shutdown is still pending. Cap will stay open. Use Stop once available, then try Quit again."
 quit_anyway = "Quit anyway"
-still_open = "Permanent Share is still open"
-unconfirmed = "Quit canceled because recording shutdown could not be confirmed. Permanent Share will stay open. Use Stop, then try Quit again."
+still_open = "Cap is still open"
+unconfirmed = "Quit canceled because recording shutdown could not be confirmed. Cap will stay open. Use Stop, then try Quit again."
 meeting_title = "Stop recording this meeting?"
-meeting_message = "Quitting stops the recording. Permanent Share keeps everything so far and finishes the transcript."
+meeting_message = "Quitting stops the recording. Cap keeps everything so far and finishes the transcript."
 meeting_quit = "Stop and quit"
 meeting_keep = "Keep recording"
 
 [dialog.startup]
 failed = { text = "{error}\n\nDetails were saved in {folder}.", context = "{error} is a technical reason, usually in English. {folder} is a folder path." }
-failed_title = "Permanent Share couldn't start"
-quit_and_reopen = { text = "Quit and reopen", context = "Button: quit the copy of Permanent Share that is not responding and start a new one." }
-unresponsive = "Permanent Share is already running but isn't responding. Quit that copy and open Permanent Share again?"
-unresponsive_title = "Permanent Share isn't responding"
+failed_title = "Cap couldn't start"
+quit_and_reopen = { text = "Quit and reopen", context = "Button: quit the copy of Cap that is not responding and start a new one." }
+unresponsive = "Cap is already running but isn't responding. Quit that copy and open Cap again?"
+unresponsive_title = "Cap isn't responding"
 
 [dialog.update]
-already_getting = { text = "Permanent Share is already getting version {version} ready.", context = "{version} is a version number such as 0.6.2." }
-available = { text = "Version {version} of Permanent Share is available. Permanent Share will download it in the background and let you know when it's ready to install.", context = "{version} is a version number such as 0.6.2." }
-busy = "Finish your recording, export, upload, import, or transcription task before updating Permanent Share."
-busy_title = "Permanent Share is busy"
+already_getting = { text = "Cap is already getting version {version} ready.", context = "{version} is a version number such as 0.6.2." }
+available = { text = "Version {version} of Cap is available. Cap will download it in the background and let you know when it's ready to install.", context = "{version} is a version number such as 0.6.2." }
+busy = "Finish your recording, export, upload, import, or transcription task before updating Cap."
+busy_title = "Cap is busy"
 check_failed = { text = "Couldn't check for updates: {error}", context = "{error} is a technical reason, usually in English." }
 download = { text = "Download", context = "Button: download the update now." }
 download_failed = { text = "Couldn't download version {version}: {error}", context = "{error} is a technical reason, usually in English." }
 failed = { text = "{message}\n\nYou can always download the latest version from Cap.so/download.", context = "{message} is one of the other update error sentences." }
 install_failed = { text = "Couldn't install version {version}: {error}", context = "{error} is a technical reason, usually in English." }
 later = "Later"
-no_update = "You're already using the latest version of Permanent Share."
+no_update = "You're already using the latest version of Cap."
 no_update_title = "No update available"
 not_now = "Not now"
 package_not_installed = "The package wasn't installed. Approve the system prompt, or install it from Cap.so/download."
-pkexec_missing = { text = "Permanent Share can't ask for permission to install updates on this system. Install the latest version from Cap.so/download.", context = "Linux .deb update when pkexec, the system password prompt, is not installed." }
-ready = { text = "Permanent Share {version} is ready. Restart Permanent Share to finish updating.", context = "{version} is a version number such as 0.6.2." }
+pkexec_missing = { text = "Cap can't ask for permission to install updates on this system. Install the latest version from Cap.so/download.", context = "Linux .deb update when pkexec, the system password prompt, is not installed." }
+ready = { text = "Cap {version} is ready. Restart Cap to finish updating.", context = "{version} is a version number such as 0.6.2." }
 restart_now = "Restart now"
-title = { text = "Update Permanent Share", context = "Title of every update dialog." }
+title = { text = "Update Cap", context = "Title of every update dialog." }
 
 [message.recording]
-microphone_unavailable = "Permanent Share couldn't open the selected microphone. Check your sound settings or choose another microphone."
+microphone_unavailable = "Cap couldn't open the selected microphone. Check your sound settings or choose another microphone."
 task_failed = "Recording task failed."
-folder_unavailable = "Permanent Share can't safely save recordings here. Choose a local folder in Settings → General → Storage."
+folder_unavailable = "Cap can't safely save recordings here. Choose a local folder in Settings → General → Storage."
 startup_failed = "Recording startup failed"
 ended_unexpectedly = "Recording ended unexpectedly."
 stop_task_failed_plain = "Stop task failed."
@@ -3898,12 +3898,12 @@ finalization_no_result = "Recording finalization ended without a result. Your fi
 stopped_metadata_unsaved = "Capture stopped, but stopped metadata could not be saved; local files preserved"
 discard_stop_unconfirmed = "Studio discard stop is unconfirmed; local files preserved"
 discard_unconfirmed = "Studio discard is unconfirmed; local files preserved"
-crashed_before_capture = "Permanent Share closed before this recording captured anything."
+crashed_before_capture = "Cap closed before this recording captured anything."
 capture_state_failed = { text = "Could not confirm capture state: {error}", context = "{error} is a technical error message, usually in English." }
 completion_task_failed = { text = "Recording completion task failed: {error}", context = "{error} is a technical error message, usually in English." }
 stop_task_failed = { text = "Stop task failed: {error}", context = "{error} is a technical error message, usually in English." }
 control_task_failed = { text = "Capture control task failed: {error}", context = "{error} is a technical error message, usually in English." }
-restart_hide_failed = { text = "Restart could not hide Permanent Share windows: {error}", context = "{error} is a technical error message, usually in English." }
+restart_hide_failed = { text = "Restart could not hide Cap windows: {error}", context = "{error} is a technical error message, usually in English." }
 discard_task_failed = { text = "Discard task failed: {error}; cleanup is unconfirmed", context = "{error} is a technical error message, usually in English." }
 cancel_task_failed = { text = "Cancel task failed: {error}. Cleanup is unconfirmed; retry Stop.", context = "{error} is a technical error message, usually in English." }
 then_cleanup_unconfirmed_shortcut = { text = "{error}. Capture cleanup is unconfirmed. Use Ctrl+Shift+F9 to retry Stop.", context = "{error} is a technical error message, usually in English. Ctrl+Shift+F9 is a keyboard shortcut; keep it as written." }
@@ -3914,10 +3914,10 @@ then_use_stop_control = { text = "{error}. Use your recording Stop control to st
 then_discard_stopped = { text = "{error}; discard/restart stopped, local recording retained", context = "{error} is a technical error message, usually in English." }
 then_files_preserved = { text = "{error}. Failed recording files were preserved.", context = "{error} is a technical error message, usually in English." }
 then_cleanup_retry = { text = "{error}. Cleanup is unconfirmed; retry Stop.", context = "{error} is a technical error message, usually in English." }
-low_storage_preserved = { text = "Low storage. Your recording files are preserved at {path}. Free up space, then recover the recording in Permanent Share.", context = "{path} is a folder path." }
+low_storage_preserved = { text = "Low storage. Your recording files are preserved at {path}. Free up space, then recover the recording in Cap.", context = "{path} is a folder path." }
 
 [message.permission]
-unavailable = { text = "{permission} access is unavailable. Allow Permanent Share in System Settings > Privacy & Security > {permission}, then select the device again.", context = "{permission} is the macOS privacy pane name, such as Camera or Microphone, already translated." }
+unavailable = { text = "{permission} access is unavailable. Allow Cap in System Settings > Privacy & Security > {permission}, then select the device again.", context = "{permission} is the macOS privacy pane name, such as Camera or Microphone, already translated." }
 
 [message.upload]
 offline = { text = "offline", context = "Shown under a recording whose upload is waiting for the network. Written in lowercase in English." }
@@ -3949,7 +3949,7 @@ binary_missing = { text = "Bundled CLI binary not found at {path}", context = "{
 area_display_mismatch = "Select the same display in the screen-sharing dialog as the recording area"
 camera_preview_waiting = "Wait for the selected camera preview before recording"
 controls_still_open = "Close the previous recording controls before starting a clean capture."
-no_system_audio_source = "Permanent Share couldn't find a sound output to record system audio from. Turn off system audio, or check your sound settings, then try again."
+no_system_audio_source = "Cap couldn't find a sound output to record system audio from. Turn off system audio, or check your sound settings, then try again."
 pactl_missing = { text = "Linux system audio capture needs `pactl` to discover monitor sources, but it was not found on PATH. Install it with `apt install pulseaudio-utils`, `dnf install pulseaudio-utils`, or `pacman -S libpulse`, then try again. Available input devices: {devices}.", context = "{devices} is a list of device names. Text in backticks is a command or program name; keep it as written." }
 shortcut_removed = "The recording shortcut was removed. Recording has stopped."
 shortcut_reserved = "A recording shortcut is already reserved."
@@ -3958,12 +3958,12 @@ stop_key_taken = "Another app is using Ctrl+Shift+F9, so recording has not start
 stop_key_unavailable = { text = "Ctrl+Shift+F9 is unavailable: {error}. Recording has not started.", context = "{error} is a technical error message, usually in English. Ctrl+Shift+F9 is a keyboard shortcut; keep it as written." }
 stop_tray_gone = "The recording Stop tray is no longer available"
 system_audio_unreachable = "Linux system audio could not reach the output monitor"
-update_appimage_only = "This copy of Permanent Share isn't running from an AppImage"
-update_arch = "Update Permanent Share through your Arch package manager or install the latest Arch package from cap.so/download."
-update_extracted_appimage = "Launch the original Permanent Share AppImage to use automatic updates. An extracted AppImage cannot update itself."
+update_appimage_only = "This copy of Cap isn't running from an AppImage"
+update_arch = "Update Cap through your Arch package manager or install the latest Arch package from cap.so/download."
+update_extracted_appimage = "Launch the original Cap AppImage to use automatic updates. An extracted AppImage cannot update itself."
 update_package_kind = "This package can't be installed on Linux"
-update_rpm = "Update Permanent Share through your RPM package manager or install the latest RPM from cap.so/download."
-update_unknown_install = "Automatic updates are unavailable for this Permanent Share installation. Update it through your package manager or cap.so/download."
+update_rpm = "Update Cap through your RPM package manager or install the latest RPM from cap.so/download."
+update_unknown_install = "Automatic updates are unavailable for this Cap installation. Update it through your package manager or cap.so/download."
 
 [meeting.time]
 starts_in_minutes = { text = "Starts in {minutes} min", context = "{minutes} is a whole number of minutes." }
@@ -3982,7 +3982,7 @@ cancel = "Cancel"
 more = "More options"
 dismiss = "Dismiss"
 join_only = "Join only"
-open_cap = "Open Permanent Share"
+open_cap = "Open Cap"
 mute_app = { text = "Don't notify for {app}", context = "{app} is the meeting app, such as Zoom." }
 notification_settings = "Notification settings"
 
@@ -3997,7 +3997,7 @@ untitled = { text = "Meeting", context = "Fallback title for a meeting without o
 open_notes = "Open notes"
 call_ended = { text = "Call ended", context = "Floating indicator after the call ends; the countdown to the automatic stop shows beside it." }
 hide = "Hide the indicator"
-hidden = "Hidden. Permanent Share is still recording."
+hidden = "Hidden. Cap is still recording."
 
 [meeting.health]
 mic_permission = "Microphone access is off"
@@ -4045,7 +4045,7 @@ nav = { text = "Notes", context = "Settings sidebar item for Notes, including me
 
 [settings.meetings.overview]
 title = "Notes"
-description = "Write notes any time. When a meeting starts, Permanent Share can record it into a note and write it up. Audio is captured on this computer. Nothing joins your call."
+description = "Write notes any time. When a meeting starts, Cap can record it into a note and write it up. Audio is captured on this computer. Nothing joins your call."
 enable = "Meeting detection"
 enable_description = "Notice calls and upcoming meetings and offer to record them."
 setup_needed = "Set up recording to record meetings into notes."
@@ -4089,20 +4089,20 @@ never = "Never"
 detected = "Detected calls"
 scheduled = "Scheduled meetings"
 both = "Both"
-never_description = "Permanent Share asks before every recording."
-on_description = "Permanent Share starts recording on its own. A countdown with Cancel appears first."
+never_description = "Cap asks before every recording."
+on_description = "Cap starts recording on its own. A countdown with Cancel appears first."
 countdown = "Countdown"
 countdown_description = "How long you have to cancel."
 seconds = { one = "{count} second", other = "{count} seconds" }
-bring_forward = "Bring Permanent Share forward"
+bring_forward = "Bring Cap forward"
 bring_forward_description = "Open the note when a recording starts on its own or is about to stop."
-show_cap = "Show Permanent Share when notes close"
-show_cap_description = "Closing the notes window brings back the Permanent Share window."
+show_cap = "Show Cap when notes close"
+show_cap_description = "Closing the notes window brings back the Cap window."
 browsers = "Calls in browsers"
 browsers_any = { text = "Any microphone use", context = "Segmented option: any browser tab using the microphone counts as a call." }
 browsers_recognised = { text = "Only recognized meeting pages", context = "Segmented option: only known meeting sites count as a call." }
 browsers_any_description = "Any page using the microphone counts as a call. Nothing is missed, but a voice message can bring up a notification too."
-browsers_recognised_description = "Only pages like Google Meet, Zoom and Microsoft Teams count as a call. Permanent Share reads the page address, which needs Accessibility."
+browsers_recognised_description = "Only pages like Google Meet, Zoom and Microsoft Teams count as a call. Cap reads the page address, which needs Accessibility."
 ax_granted = "Accessibility is allowed."
 ax_missing = "Accessibility is not allowed yet."
 grant = "Allow"
@@ -4113,12 +4113,12 @@ title = "Recording"
 stop_on_end = "Stop when the call ends"
 stop_on_end_description = "A short countdown lets you keep going."
 silence = "Stop after silence"
-silence_description = "When nobody has spoken for this long, Permanent Share asks and then stops."
+silence_description = "When nobody has spoken for this long, Cap asks and then stops."
 never = "Never"
 minutes = { one = "{count} minute", other = "{count} minutes" }
 keep_audio = "Keep the audio"
 keep_audio_description = "Save the recording with the notes so you can play it back."
-keep_audio_off_description = "Permanent Share keeps a temporary copy of the audio on this computer until the transcript and notes are finished, so it can fill in missed words. Then it's deleted."
+keep_audio_off_description = "Cap keeps a temporary copy of the audio on this computer until the transcript and notes are finished, so it can fill in missed words. Then it's deleted."
 keep_for = "Keep audio for"
 forever = "Forever"
 days = { one = "{count} day", other = "{count} days" }
@@ -4130,7 +4130,7 @@ microphone = "Microphone"
 microphone_description = "The microphone that hears you."
 mic_auto = { text = "Automatic", context = "Use the current or default microphone." }
 indicator = "Show the recording indicator"
-indicator_description = "A small floating control while Permanent Share records."
+indicator_description = "A small floating control while Cap records."
 sounds = "Play start and stop sounds"
 
 [settings.meetings.transcription]
@@ -4146,9 +4146,9 @@ delete = "Delete"
 model_title = "Speech model"
 model_body = "Parakeet transcribes 25 European languages on this computer."
 model_body_nano = "Cohere Nano uses this Mac's GPU to transcribe speech offline."
-using_model = "Permanent Share can already transcribe with {model}."
-model_body_intel = "This Mac can't run the main speech model, so Permanent Share uses a lighter one. Cap Cloud is more accurate."
-model_body_language = "Permanent Share uses Whisper to transcribe this language on your computer."
+using_model = "Cap can already transcribe with {model}."
+model_body_intel = "This Mac can't run the main speech model, so Cap uses a lighter one. Cap Cloud is more accurate."
+model_body_language = "Cap uses Whisper to transcribe this language on your computer."
 model_ready = { text = "Ready", context = "The speech model is downloaded and ready to use." }
 downloading = { text = "Downloading {percent}%", context = "{percent} is a whole number." }
 download_failed = "Download failed"
@@ -4159,22 +4159,22 @@ cloud_signed_out = "Sign in to use Cap Cloud."
 cloud_free = "Cap Cloud is included with Cap Pro."
 cloud_checking = "Checking your account..."
 cloud_unavailable = "Cap Cloud is not available on this server."
-cloud_offline = "Permanent Share could not be reached. Check your connection."
+cloud_offline = "Cap could not be reached. Check your connection."
 language = "Language"
-language_description = "Permanent Share detects the spoken language unless you choose one."
+language_description = "Cap detects the spoken language unless you choose one."
 live = "Show the transcript live"
 live_description = "See words as they are spoken. Turn off to save power."
 slow_device = "This computer may be too slow to show the transcript live. Cap Cloud transcribes for you instead, so your notes keep up."
 slow_model = "This is the only model compatible with this computer's specs, and the live transcript may fall behind. On this device we recommend Cap Cloud."
 use_cloud = "Use Cap Cloud"
 old_model = "Previous speech model"
-old_model_description = { text = "Permanent Share no longer needs it on this computer. Delete it to free {size}.", context = "{size} is a file size such as 466 MB." }
+old_model_description = { text = "Cap no longer needs it on this computer. Delete it to free {size}.", context = "{size} is a file size such as 466 MB." }
 voice = "Recognise my voice"
 voice_description = "Learnt from meetings where only you spoke into the microphone, and kept on this computer. Your lines carry your name even with others in the room."
 app_names = "Name speakers from meeting apps"
-app_names_description = "While Permanent Share records, it reads who the meeting app shows as speaking and names the voices to match. Stays on this computer."
-app_names_setup = "Let Permanent Share read your meeting apps"
-app_names_setup_description = "On this version of macOS, Permanent Share needs your OK in System Settings before it can name speakers from Zoom, Teams or your browser."
+app_names_description = "While Cap records, it reads who the meeting app shows as speaking and names the voices to match. Stays on this computer."
+app_names_setup = "Let Cap read your meeting apps"
+app_names_setup_description = "On this version of macOS, Cap needs your OK in System Settings before it can name speakers from Zoom, Teams or your browser."
 app_names_setup_button = "Show me how"
 speakers_model = "Better speaker labels"
 speakers_model_description = "A 120 MB model that tells voices apart more reliably. Kept on this computer."
@@ -4187,18 +4187,18 @@ voice_forget = "Forget my voice"
 [settings.meetings.notes]
 title = "Notes"
 auto = "Write notes after a meeting"
-auto_description = "When the recording ends, Permanent Share writes a summary, decisions and action items."
+auto_description = "When the recording ends, Cap writes a summary, decisions and action items."
 template = "Default template"
 language = "Language of the notes"
 same_as_meeting = "Same as the meeting"
 auto_share = "Create a link after every meeting"
-auto_share_description = "Permanent Share creates a link to the summary when it’s ready. Your personal notes stay private."
+auto_share_description = "Cap creates a link to the summary when it’s ready. Your personal notes stay private."
 auto_share_transcript = "Include transcripts in automatic links"
 auto_share_transcript_description = "Anyone who can open the link can read the full transcript."
 
 [settings.meetings.calendars]
 title = "Calendars"
-description = "Permanent Share reminds you before meetings and names your notes after them."
+description = "Cap reminds you before meetings and names your notes after them."
 empty = "No calendars connected."
 add = "Add calendar"
 system = "Calendars on this Mac"
@@ -4223,13 +4223,13 @@ remove = "Remove"
 disconnect = "Disconnect"
 open_settings = "Open System Settings"
 allow_access = "Allow access"
-access_needed = "Permanent Share needs your permission to read these calendars."
+access_needed = "Cap needs your permission to read these calendars."
 error_offline = "Could not reach the calendar. Check your connection."
 error_rejected = "The calendar server refused this link. It may have changed or expired."
-error_server = "The calendar server had a problem. Permanent Share will try again later."
+error_server = "The calendar server had a problem. Cap will try again later."
 error_not_calendar = "That link did not return a calendar."
 error_too_large = "That calendar is too large to read."
-error_access = "Permanent Share is not allowed to read your calendars."
+error_access = "Cap is not allowed to read your calendars."
 error_unsupported = "Calendars on this computer are not supported."
 error_other = "The calendar could not be read."
 invalid_link = "That does not look like a calendar link."
@@ -4254,38 +4254,38 @@ mic_only = "Continue with microphone only"
 audio_missing = "Without computer audio, only your side of the call is recorded."
 
 [meeting_setup.permissions]
-title = "Let Permanent Share hear the call"
+title = "Let Cap hear the call"
 mic = "Microphone"
 audio = "Computer audio"
 allowed = "Allowed"
 ready = "Ready"
 unavailable = "Not available"
-waiting = { text = "Waiting for you", context = "Status under a permission while Permanent Share waits for the person to answer." }
-mic_body = "Permanent Share uses your mic only while recording."
-mic_denied = "The microphone is turned off for Permanent Share. Turn it on in System Settings."
-mic_settings = "Turn on Permanent Share under Microphone, then come back here."
+waiting = { text = "Waiting for you", context = "Status under a permission while Cap waits for the person to answer." }
+mic_body = "Cap uses your mic only while recording."
+mic_denied = "The microphone is turned off for Cap. Turn it on in System Settings."
+mic_settings = "Turn on Cap under Microphone, then come back here."
 allow_mic = "Allow microphone"
-audio_body = "Permanent Share records other speakers without a bot."
-audio_denied = "Computer audio is turned off for Permanent Share. Turn it on in System Settings."
-audio_settings = "Turn on Permanent Share under Screen & System Audio Recording, then come back here."
-audio_restart = "Already allowed? Try restarting Permanent Share."
+audio_body = "Cap records other speakers without a bot."
+audio_denied = "Computer audio is turned off for Cap. Turn it on in System Settings."
+audio_settings = "Turn on Cap under Screen & System Audio Recording, then come back here."
+audio_restart = "Already allowed? Try restarting Cap."
 allow_audio = "Allow computer audio"
 audio_old_macos = "This version of macOS cannot record the others in a call. Update to macOS 14.2 or later."
-audio_linux = "Install pulseaudio-utils (libpulse on Arch) so Permanent Share can hear the others and notice calls. Until then only your side is recorded."
+audio_linux = "Install pulseaudio-utils (libpulse on Arch) so Cap can hear the others and notice calls. Until then only your side is recorded."
 prompt_body = "Choose Allow in the dialog macOS just showed. It may be behind this window."
 open_settings = "Open System Settings"
 no_answer = "macOS did not ask. Try again, or turn it on in System Settings."
 try_again = "Try again"
 
 [meeting_setup.transcription]
-title = "Set up Permanent Share Notes"
+title = "Set up Cap Notes"
 subtitle = "Turn conversations into searchable notes."
 cloud_body = "Cap Pro transcribes your audio in the cloud. No download needed."
-sign_in = "Sign in to Permanent Share"
+sign_in = "Sign in to Cap"
 use_local = "Transcribe on this computer"
 learn_more = "Learn more"
 show_less = "Show less"
-local_download = "Permanent Share downloads a speech model (about {size}). After that, you can transcribe offline without an account."
+local_download = "Cap downloads a speech model (about {size}). After that, you can transcribe offline without an account."
 local_device = "Your computer turns speech into text. Audio stays here. Longer calls can take more time to process."
 local_ai = "When you’re signed in, Cap AI can send the transcript and your notes to the cloud for summaries. You can turn off automatic summaries in Settings."
 local_summary = "Automatic summaries send your transcript and notes to Cap AI."
@@ -4297,19 +4297,19 @@ continue_note = "You can continue while it downloads."
 ready = "Ready to use"
 failed = "The download did not finish."
 retry = "Retry"
-intel_note = "This Mac can't run the main speech model, so Permanent Share uses a lighter one. Cap Cloud is more accurate."
-language_note = "Permanent Share uses Whisper to transcribe this language on your computer."
+intel_note = "This Mac can't run the main speech model, so Cap uses a lighter one. Cap Cloud is more accurate."
+language_note = "Cap uses Whisper to transcribe this language on your computer."
 
 [meeting_setup.calendar]
 title = "Bring in your calendar"
-subtitle = "Permanent Share reminds you before meetings and names your notes after them."
+subtitle = "Cap reminds you before meetings and names your notes after them."
 system_description = "Every calendar in the Calendar app."
 system_waiting = "Waiting for macOS to ask..."
 connect = "Connect"
 connected = "Connected"
 link_toggle = "Other calendar link"
 link_body = "Paste a private iCal link from any calendar service."
-skip_note = "Skipping is fine. Permanent Share still takes notes for any call."
+skip_note = "Skipping is fine. Cap still takes notes for any call."
 
 [meeting_setup.ready]
 allowed = "Allowed"
@@ -4340,7 +4340,7 @@ new_note = "New note"
 settings = "Notes settings"
 
 [documents.start]
-record_detail = "Permanent Share listens and writes the summary"
+record_detail = "Cap listens and writes the summary"
 blank_detail = "A blank page, nothing recorded"
 more = "More ways to start"
 recording = { text = "Recording {elapsed}", context = "The start button while a meeting records: {elapsed} is how long it has been recording, like 2:47. A click opens that meeting." }
@@ -4409,7 +4409,7 @@ delete_folder = "Delete folder"
 no_audio_title = "No audio"
 no_audio_message = "This note has no audio."
 unreadable_title = "Couldn't read the audio"
-unreadable_message = "Permanent Share couldn't read this note's audio files."
+unreadable_message = "Cap couldn't read this note's audio files."
 not_ready_title = "Couldn't prepare the audio"
 not_ready_message = "Check the free space on your disk and try again."
 
@@ -4422,7 +4422,7 @@ empty = "Empty trash"
 delete_folder = { text = "Delete the folder “{name}”?", context = "{name} is the folder name." }
 delete_folder_detail = "The notes inside stay in your library."
 replace_notes = "Replace your edited notes?"
-replace_notes_detail = "Permanent Share writes a new version from the transcript. Your own notes are kept."
+replace_notes_detail = "Cap writes a new version from the transcript. Your own notes are kept."
 replace = "Replace"
 
 [documents.toast]
@@ -4456,7 +4456,7 @@ transcript = "Transcript"
 [documents.editor]
 editor = "Notes"
 placeholder = "Start writing"
-meeting_placeholder = "Permanent Share writes the notes when the meeting ends. Anything you type here is kept."
+meeting_placeholder = "Cap writes the notes when the meeting ends. Anything you type here is kept."
 own_placeholder = "Type your own notes. They're kept with the transcript."
 generated_placeholder = "The summary appears here"
 load_failed = { text = "This note couldn't be opened, so it's read-only and nothing in it changes.", context = "Shown in place of a note whose saved text could not be read. The note stays read-only so it is never saved over." }
@@ -4504,23 +4504,23 @@ instruction_placeholder = "Make it shorter"
 retry = "Try again"
 sign_in = "Sign in"
 upgrade = "Upgrade"
-error_sign_in = "Sign in to Permanent Share to write notes from the transcript."
-error_upgrade = "Cap Pro writes notes for you with Permanent Share's AI."
+error_sign_in = "Sign in to Cap to write notes from the transcript."
+error_upgrade = "Cap Pro writes notes for you with Cap's AI."
 error_rate_limited_soon = "Too many requests. Try again in a minute."
 error_rate_limited_minutes = { one = "Too many requests. Try again in {count} minute.", other = "Too many requests. Try again in {count} minutes." }
 error_not_configured = "Writing notes isn't available on this server."
-error_offline = "Permanent Share can't be reached. Check your connection."
+error_offline = "Cap can't be reached. Check your connection."
 error_interrupted = { text = "Cap AI stopped partway.", context = "Shown when the notes or an answer started arriving and then stopped before the end. A Try again button follows." }
 error_nothing = "There isn't enough in the transcript yet."
 error_not_found = "This note no longer exists."
 error_busy = "Notes are already being written."
 error_failed = "The notes couldn't be written."
 writing_yours = { text = "Writing the summary", context = "Faint line where the summary will start, shown while Cap AI writes it after a meeting." }
-waiting = { text = "Waiting for a connection…", context = "Shown instead of Writing summary while Permanent Share cannot reach its server and will try again." }
-waiting_server = { text = "Cap AI is having trouble. Trying again…", context = "Shown instead of Writing summary while Permanent Share's server answers with an error and Permanent Share will try again by itself." }
-recovered = { text = "Recovered after Permanent Share closed unexpectedly. Your audio and transcript are safe.", context = "One-time line on a meeting note Permanent Share finished after it quit by itself." }
-transcript_updated = { text = "Transcript updated with words Permanent Share recovered.", context = "One-time line on a note whose transcript grew after its notes were written." }
-missed_seconds = { one = "About {count} second of this meeting wasn’t recorded.", other = "About {count} seconds of this meeting weren’t recorded.", context = "One-time line on a finished meeting note when Permanent Share was held up and missed some audio while recording." }
+waiting = { text = "Waiting for a connection…", context = "Shown instead of Writing summary while Cap cannot reach its server and will try again." }
+waiting_server = { text = "Cap AI is having trouble. Trying again…", context = "Shown instead of Writing summary while Cap's server answers with an error and Cap will try again by itself." }
+recovered = { text = "Recovered after Cap closed unexpectedly. Your audio and transcript are safe.", context = "One-time line on a meeting note Cap finished after it quit by itself." }
+transcript_updated = { text = "Transcript updated with words Cap recovered.", context = "One-time line on a note whose transcript grew after its notes were written." }
+missed_seconds = { one = "About {count} second of this meeting wasn’t recorded.", other = "About {count} seconds of this meeting weren’t recorded.", context = "One-time line on a finished meeting note when Cap was held up and missed some audio while recording." }
 missed_minutes = { one = "About {count} minute of this meeting wasn’t recorded.", other = "About {count} minutes of this meeting weren’t recorded." }
 update_notes = "Update notes"
 
@@ -4531,11 +4531,11 @@ suggested = "Suggested"
 just_this_line = "Just this line"
 rename_hint = "Rename"
 names_offer_allow = "Allow"
-names_offer = "Permanent Share can name the speakers from Zoom, Teams and Meet when it may read their windows."
+names_offer = "Cap can name the speakers from Zoom, Teams and Meet when it may read their windows."
 maybe = { text = "{name}?", context = "A suggested name for a speaker, shown beside Person 2 in a transcript. Click to use it." }
 same_as = "Same person as"
 you = { text = "Me", context = "Speaker label for the user's own lines in a meeting transcript and its export, when they have not set a name." }
-captured = { text = "Everything Permanent Share captured", context = "Heading above a meeting transcript shown in place of AI notes." }
+captured = { text = "Everything Cap captured", context = "Heading above a meeting transcript shown in place of AI notes." }
 others = "Others"
 empty = "No transcript yet."
 listening = "Listening…"
@@ -4550,7 +4550,7 @@ person = { text = "Person {n}", context = "A speaker in a meeting whose name is 
 always_spell = { text = "Always spell “{word}” as", context = "Title of the small popover after right-clicking a word in a meeting transcript. {word} is the word as transcribed." }
 spell_note = "Fixed here and from now on"
 spell_save = "Save"
-spelled = { text = "Permanent Share spells it “{word}” from now on", context = "Toast after Always spell as. {word} is the new spelling." }
+spelled = { text = "Cap spells it “{word}” from now on", context = "Toast after Always spell as. {word} is the new spelling." }
 not_me = { text = "That's not me", context = "In the speaker popover of a meeting transcript, on the voice shown as the user: this voice is someone else." }
 is_me = { text = "That's me", context = "In the speaker popover, on a voice the user said was not them: take that back." }
 leave_out = { text = "Leave this voice out of the notes", context = "In the speaker popover: keep this voice's lines in the transcript but not in the AI summary or answers." }
@@ -4577,43 +4577,43 @@ record_more = "Record more"
 set_up = "Set up"
 error_start = "Recording couldn't start."
 error_not_found = "This meeting no longer exists."
-error_folder = { text = "Permanent Share can't save to your notes folder.", context = "Body of a system notification under Recording couldn't start., when the notes folder is not writable or is no longer a folder." }
-error_audio = { text = "Permanent Share couldn't open a microphone or the computer's audio.", context = "Body of a system notification under Recording couldn't start., when no microphone and no system audio could be opened." }
+error_folder = { text = "Cap can't save to your notes folder.", context = "Body of a system notification under Recording couldn't start., when the notes folder is not writable or is no longer a folder." }
+error_audio = { text = "Cap couldn't open a microphone or the computer's audio.", context = "Body of a system notification under Recording couldn't start., when no microphone and no system audio could be opened." }
 
 [documents.health]
-system_permission = "Permanent Share can't hear the other people on the call yet. Allow audio capture to include them."
+system_permission = "Cap can't hear the other people on the call yet. Allow audio capture to include them."
 allow = "Allow"
 allowed = "Allowed. Resume to include the call audio."
 still_denied = "Audio capture is still off. You can turn it on in System Settings."
 no_microphone = "No microphone is connected."
 lid_closed = "Your Mac's lid is closed, so its built-in microphone can't hear you. Connect a microphone or open the lid."
 lid_closed_linux = "The lid is closed, so the built-in microphone can't hear you. Connect a microphone or open the lid."
-mic_permission = "Permanent Share doesn't have access to your microphone."
+mic_permission = "Cap doesn't have access to your microphone."
 mic_silent = "Your microphone is silent. Check that it isn't muted."
 tap_unsupported = "This computer can't capture call audio, so only your microphone is recorded."
-tap_unsupported_linux = "Install pulseaudio-utils so Permanent Share can hear the others. Only your microphone is recorded now."
+tap_unsupported_linux = "Install pulseaudio-utils so Cap can hear the others. Only your microphone is recorded now."
 check_again = "Check again"
 linux_tools_found = "Found it. Stop, then Record more to include the call audio."
 linux_tools_missing = "Still not found. Install pulseaudio-utils, then check again."
 no_call_audio = "No sound is arriving from the call."
 failed = { text = "Something went wrong with the audio: {reason}", context = "{reason} is a technical message, usually in English." }
-system_opening = { text = "Permanent Share couldn't open the audio device and is trying again.", context = "Banner while recording a meeting on Windows: the computer audio device did not open in time." }
+system_opening = { text = "Cap couldn't open the audio device and is trying again.", context = "Banner while recording a meeting on Windows: the computer audio device did not open in time." }
 no_model = "Download a transcription model to see a live transcript."
 open_settings = "Open settings"
 mic_not_working = { text = "Your microphone stopped sending sound. Check that it is still connected.", context = "Banner while recording a meeting." }
-not_hearing_app = { text = "Permanent Share isn't hearing {app}. Check that the call's sound plays on this computer.", context = "{app} is the meeting app, like Zoom." }
-disk_full = "Your disk is almost full. Free some space so Permanent Share can keep saving this meeting."
-sign_in_again = "Sign in again to finish the transcript. Permanent Share is keeping the audio."
-offline_catching_up = "You're offline. Permanent Share is saving the audio and will finish the transcript when you're back."
+not_hearing_app = { text = "Cap isn't hearing {app}. Check that the call's sound plays on this computer.", context = "{app} is the meeting app, like Zoom." }
+disk_full = "Your disk is almost full. Free some space so Cap can keep saving this meeting."
+sign_in_again = "Sign in again to finish the transcript. Cap is keeping the audio."
+offline_catching_up = "You're offline. Cap is saving the audio and will finish the transcript when you're back."
 cloud_local = "Cap Cloud isn't answering, so this computer is transcribing for now."
-cloud_limit_waiting = "You've used today's cloud transcription. Permanent Share is saving the audio and will finish the transcript when it resets."
+cloud_limit_waiting = "You've used today's cloud transcription. Cap is saving the audio and will finish the transcript when it resets."
 cloud_limit_local = "You've used today's cloud transcription, so this computer is transcribing until it resets."
-words_missing = { text = "Permanent Share couldn't transcribe part of this meeting, so some words may be missing.", context = "Shown while recording when words were lost and the meeting keeps no audio to recover them from." }
+words_missing = { text = "Cap couldn't transcribe part of this meeting, so some words may be missing.", context = "Shown while recording when words were lost and the meeting keeps no audio to recover them from." }
 
 [documents.ask]
 placeholder = "Ask about this meeting"
 thinking = "Thinking…"
-thought_for = { text = "Thought for {seconds}s", context = "Quiet line above an Ask answer; {seconds} is how many whole seconds Permanent Share thought before the answer began." }
+thought_for = { text = "Thought for {seconds}s", context = "Quiet line above an Ask answer; {seconds} is how many whole seconds Cap thought before the answer began." }
 elapsed = { text = "{seconds}s", context = "Seconds counter beside Thinking… while Ask waits for its answer; {seconds} is a whole number." }
 suggest_decisions = "Summarize the decisions"
 suggest_actions = "List action items"
@@ -4629,7 +4629,7 @@ transcript = "Transcript"
 [documents.share]
 include_my_notes = "Include my notes"
 choose_content = "What would you like to share?"
-review_summary = "Check the summary for personal details. Permanent Share may have used your notes to write it."
+review_summary = "Check the summary for personal details. Cap may have used your notes to write it."
 no_summary = "There’s no summary yet. This link will share what you wrote in My notes."
 share_summary = "Share summary"
 share_both = "Share summary and my notes"
@@ -4648,12 +4648,12 @@ link_copied = "Link copied"
 open_link = "Open link"
 updated = "Shared copy updated"
 new_link = { text = "New link copied", context = "Toast when the note's earlier link no longer existed and a new one was made." }
-link_created = { text = "Link created", context = "Toast when Permanent Share made a link by itself after a meeting. A Copy link button follows." }
+link_created = { text = "Link created", context = "Toast when Cap made a link by itself after a meeting. A Copy link button follows." }
 stopped = "Sharing stopped"
 confirm_stop = "Stop sharing this note?"
 confirm_stop_detail = "The link stops working for everyone who has it."
 nothing = "Nothing to share yet"
-error_sign_in = "Sign in to Permanent Share to share this note."
+error_sign_in = "Sign in to Cap to share this note."
 error_too_long = "This note is too long to share."
 error_too_long_transcript = { text = "Too long to share with its transcript. It fits without it.", context = "The note with its transcript is over the size that can be shared; without the transcript it is not." }
 error_too_long_even = "This note is too long to share, even without its transcript."
@@ -4672,7 +4672,7 @@ outlook_detail = "Microsoft 365 or Outlook.com, in your browser."
 google_unavailable = "Google sign-in is unavailable in this build."
 outlook_unavailable = "Microsoft sign-in is unavailable in this build."
 choose = "Choose calendars"
-choose_body = "Permanent Share checks only the calendars you save for upcoming meetings."
+choose_body = "Cap checks only the calendars you save for upcoming meetings."
 save_calendars = "Save calendars"
 save_failed = "Couldn’t save your choices. Try again."
 select_all = "Select all"
@@ -4687,7 +4687,7 @@ cancel = "Cancel"
 try_again = "Try again"
 connected = "Connected"
 disconnected = "Disconnected from this computer."
-google_remove_access = "Remove Permanent Share from your Google Account"
+google_remove_access = "Remove Cap from your Google Account"
 waiting = "Finish signing in in your browser..."
 finishing = "Finishing..."
 error_not_configured = "Signing in is not available in this build."
@@ -4719,7 +4719,7 @@ no_calendar = "Connect a calendar to see your meetings here."
 meeting_mode_off = "Turn on meeting detection to see what's coming up."
 calendar_settings = "Calendar settings"
 empty_title = "Your notes will appear here"
-empty_body = "Press Start note when a meeting begins. Permanent Share listens and writes it up when you stop."
+empty_body = "Press Start note when a meeting begins. Cap listens and writes it up when you stop."
 just_you = "Just you"
 people = { one = "{count} person", other = "{count} people", context = "Notes list, a meeting note with no call app and no names: how many people the transcript heard (two or more)." }
 note = "Note"
@@ -4761,7 +4761,7 @@ unavailable_title = "Cap AI notes aren't available on this server"
 
 [cap_ai.live]
 sign_in = "Sign in and Cap AI writes this up when the meeting ends"
-unavailable = "AI notes aren't available on this server. Permanent Share keeps the full transcript."
+unavailable = "AI notes aren't available on this server. Cap keeps the full transcript."
 upgrade = "With Cap Pro, Cap AI writes this up when the meeting ends"
 
 [cap_ai.names]
@@ -4813,8 +4813,8 @@ stop = "Stop"
 [settings.dictionary]
 title = "Dictionary"
 description = "How names and terms are spelled in meeting notes, transcripts, captions and Ask."
-row_description = "Names and terms Permanent Share spells right everywhere."
-placeholder = "Add a name or term, like Permanent Share"
+row_description = "Names and terms Cap spells right everywhere."
+placeholder = "Add a name or term, like Cap"
 sounds_placeholder = "Heard as, like Kap"
 how = "Type the right spelling. If a transcript keeps getting a word wrong, add what it writes under Sounds like, or right-click the word in a transcript."
 words = "Words"
@@ -4823,15 +4823,15 @@ edit = "Edit"
 sounds_like = "+ Sounds like"
 
 [local_page]
-signed_in_title = { text = "You’re signed in", context = "Heading of the browser page shown after signing in to Permanent Share from the desktop app." }
-signed_in_body = "Head back to Permanent Share to pick up where you left off."
-calendar_title = "Return to Permanent Share"
+signed_in_title = { text = "You’re signed in", context = "Heading of the browser page shown after signing in to Cap from the desktop app." }
+signed_in_body = "Head back to Cap to pick up where you left off."
+calendar_title = "Return to Cap"
 calendar_body = "Finish connecting your account and choose which calendars to sync."
 calendar_denied_title = "Nothing was connected"
-calendar_denied_body = "Permanent Share didn’t get access to your calendar. You can try again from Permanent Share."
+calendar_denied_body = "Cap didn’t get access to your calendar. You can try again from Cap."
 unknown_title = "Nothing to see here"
-unknown_body = "This page only works when Permanent Share opens it."
-close_tab = { text = "You can close this tab.", context = "Quiet footer on the browser pages Permanent Share shows after sign-in or connecting a calendar." }
+unknown_body = "This page only works when Cap opens it."
+close_tab = { text = "You can close this tab.", context = "Quiet footer on the browser pages Cap shows after sign-in or connecting a calendar." }
 
 [library]
 add_rule = "Add rule"
@@ -4855,8 +4855,8 @@ field_pinned = "Pinned"
 field_summary = "Summary"
 field_title = "Title"
 field_transcript = "Transcript"
-field_unknown = "Made by a newer Permanent Share"
-file_read_only = "Smart folders were changed by a newer Permanent Share, so they are read only here."
+field_unknown = "Made by a newer Cap"
+file_read_only = "Smart folders were changed by a newer Cap, so they are read only here."
 file_unreadable = "Your smart folders could not be read. A copy was kept next to them."
 filter_all = "All"
 folder = "Folder"
@@ -5010,18 +5010,18 @@ scrolling = "Scrolling screenshot"
 [shot_entry.shortcuts]
 give_back = "Give ⇧⌘3 and ⇧⌘4 back to macOS…"
 give_back_confirm = "Give back"
-give_back_failed_message = "Permanent Share couldn't save its shortcuts, so nothing changed. Try again."
-give_back_failed_title = "Permanent Share still has these keys"
-give_back_message = "Permanent Share stops using ⇧⌘3, ⇧⌘4 and ⇧⌘5. In the window that opens, turn the macOS screenshot shortcuts back on."
+give_back_failed_message = "Cap couldn't save its shortcuts, so nothing changed. Try again."
+give_back_failed_title = "Cap still has these keys"
+give_back_message = "Cap stops using ⇧⌘3, ⇧⌘4 and ⇧⌘5. In the window that opens, turn the macOS screenshot shortcuts back on."
 give_back_title = "Give the screenshot keys back to macOS?"
 no_results = "No shortcuts match."
-not_disabled = "macOS still uses ⇧⌘3 and ⇧⌘4. Turn its screenshot shortcuts off to use them in Permanent Share."
+not_disabled = "macOS still uses ⇧⌘3 and ⇧⌘4. Turn its screenshot shortcuts off to use them in Cap."
 options_title = "Options"
 reserved = "macOS uses this shortcut"
 restore_cancel = "Cancel"
 restore_confirm = "Restore"
 restore_defaults = "Restore defaults"
-restore_message = "Every shortcut on this page goes back to how Permanent Share ships. Shortcuts you set are removed."
+restore_message = "Every shortcut on this page goes back to how Cap ships. Shortcuts you set are removed."
 restore_title = "Restore default shortcuts?"
 search = "Search shortcuts"
 show_how = "Show me how"
@@ -5033,10 +5033,10 @@ all_in_one_cancel = "Not now"
 all_in_one_message = "⇧⌘5 opens Quick Capture instead of the macOS screenshot bar."
 all_in_one_title = "Use ⇧⌘5 for Quick Capture?"
 done = "Done"
-intro_accept = "Use Permanent Share"
+intro_accept = "Use Cap"
 intro_cancel = "Not now"
-intro_message = "⇧⌘3 and ⇧⌘4 will open Permanent Share instead of the macOS tools."
-intro_title = "Use Permanent Share for screenshots?"
+intro_message = "⇧⌘3 and ⇧⌘4 will open Cap instead of the macOS tools."
+intro_title = "Use Cap for screenshots?"
 later = "Later"
 not_disabled_title = "macOS shortcuts are still on"
 ok = "OK"
@@ -5049,33 +5049,33 @@ screen = "Screen Recording access (screenshots and video)"
 shortcuts = "Turn off the macOS screenshot shortcuts"
 
 [shot_entry.onboarding]
-description = "Use ⇧⌘3 and ⇧⌘4 for Permanent Share screenshots instead of the macOS ones."
+description = "Use ⇧⌘3 and ⇧⌘4 for Cap screenshots instead of the macOS ones."
 done = "⇧⌘4 now picks an area and ⇧⌘3 takes the whole display."
-print_screen_description = "Print Screen opens Permanent Share's area picker instead of the Snipping Tool."
-print_screen_done = "Print Screen now picks an area with Permanent Share."
-set_up = { text = "Set up", context = "Button on the onboarding card that sets Permanent Share as the screenshot tool." }
-title = "Use Permanent Share for screenshots?"
+print_screen_description = "Print Screen opens Cap's area picker instead of the Snipping Tool."
+print_screen_done = "Print Screen now picks an area with Cap."
+set_up = { text = "Set up", context = "Button on the onboarding card that sets Cap as the screenshot tool." }
+title = "Use Cap for screenshots?"
 
 [url_api.notice]
-first_images = { text = "Permanent Share opened the first {number} images", context = "Shown when more images were sent from the Services menu than Permanent Share opens at once. {number} is always more than one." }
-image = { text = "Another app opened an image in Permanent Share", context = "Short notice after a permanent-share:// link from another app opened an image file in Permanent Share." }
-open_failed = { text = "Couldn't open that image: {error}", context = "Short notice when an image opened from outside Permanent Share cannot be opened. {error} is a technical reason, usually in English." }
-opening = { text = "Another app asked Permanent Share to open “{name}”", context = "Short notice shown just before Permanent Share reads a file another app named in a permanent-share:// link; macOS may then ask whether Permanent Share can use that folder. {name} is the file name." }
-screenshot = { text = "Another app took a screenshot with Permanent Share", context = "Short notice after a permanent-share:// link from another app took a screenshot." }
-settings = { text = "Settings", context = "Button on that notice: opens the setting that lets other apps control Permanent Share." }
+first_images = { text = "Cap opened the first {number} images", context = "Shown when more images were sent from the Services menu than Cap opens at once. {number} is always more than one." }
+image = { text = "Another app opened an image in Cap", context = "Short notice after a cap-desktop:// link from another app opened an image file in Cap." }
+open_failed = { text = "Couldn't open that image: {error}", context = "Short notice when an image opened from outside Cap cannot be opened. {error} is a technical reason, usually in English." }
+opening = { text = "Another app asked Cap to open “{name}”", context = "Short notice shown just before Cap reads a file another app named in a cap-desktop:// link; macOS may then ask whether Cap can use that folder. {name} is the file name." }
+screenshot = { text = "Another app took a screenshot with Cap", context = "Short notice after a cap-desktop:// link from another app took a screenshot." }
+settings = { text = "Settings", context = "Button on that notice: opens the setting that lets other apps control Cap." }
 
 [url_api.prompt]
 allow = "Allow"
 deny = "Don't Allow"
-message = { text = "Another app asked Permanent Share to run:\n\n“{command}”\n\nAllow other apps to control Permanent Share and capture your screen?", context = "{command} is the link another app opened, shown as it arrived." }
-title = "Let another app control Permanent Share?"
+message = { text = "Another app asked Cap to run:\n\n“{command}”\n\nAllow other apps to control Cap and capture your screen?", context = "{command} is the link another app opened, shown as it arrived." }
+title = "Let another app control Cap?"
 
 [url_api.settings]
-description = "Lets other apps start captures and recordings with permanent-share:// links."
-label = "Allow other apps to control Permanent Share"
+description = "Lets other apps start captures and recordings with cap-desktop:// links."
+label = "Allow other apps to control Cap"
 linux_stop_code = "Get a one-time Stop code"
-linux_stop_code_prompt = "Enter the eight-digit code from Permanent Share Settings."
-linux_stop_links = "Before recording a display or area, get a code here. When a Stop link arrives, you have 60 seconds to run Permanent Share --review-stop in a terminal outside the capture."
+linux_stop_code_prompt = "Enter the eight-digit code from Cap Settings."
+linux_stop_links = "Before recording a display or area, get a code here. When a Stop link arrives, you have 60 seconds to run Cap --review-stop in a terminal outside the capture."
 title = "Automation"
 
 [screenshot_output.output]
@@ -5177,7 +5177,7 @@ hold_ctrl = "While holding Ctrl"
 
 [capture_overlay.timer]
 hint_title = "Timer"
-hint_body = "Select, and Permanent Share waits a few seconds before it captures."
+hint_body = "Select, and Cap waits a few seconds before it captures."
 keys = "Space capture now · Esc cancel"
 display_disconnected = "Display disconnected. Screenshot cancelled."
 cancel_key_description = { text = "Cancel the screenshot timer", context = "Shown by the Linux desktop when it asks the user to approve Escape as a key during a screenshot countdown." }
@@ -5211,10 +5211,10 @@ upload_tooltip = "Get link"
 uploaded = "Uploaded"
 uploading = "Uploading…"
 nothing_to_restore = "Nothing to bring back"
-nothing_to_restore_body = "Permanent Share couldn't find a recently closed capture to restore."
+nothing_to_restore_body = "Cap couldn't find a recently closed capture to restore."
 sign_in_to_upload = "Sign in to upload screenshots"
 editor_busy = "Finish what the editor is doing, then try again."
-link_update_failed = "Couldn't update the shared link. Permanent Share will retry."
+link_update_failed = "Couldn't update the shared link. Cap will retry."
 change_failed = "Couldn't change the image"
 moved_to_trash = "Moved to Trash"
 moved_to_recycle_bin = "Moved to the Recycle Bin"
@@ -5364,7 +5364,7 @@ overlay_pill = "Copy text"
 
 [text_capture.download]
 title = "Choose a text reader"
-description = "Download a model to read text faster, or use Apple OCR without a download. Permanent Share uses Apple OCR when you select a language."
+description = "Download a model to read text faster, or use Apple OCR without a download. Cap uses Apple OCR when you select a language."
 privacy = "Both read text on your Mac without uploading your screenshot."
 apple = "Use Apple OCR"
 download = "Download ({size} MB)"
@@ -5374,7 +5374,7 @@ failed = "Couldn’t download the model"
 failed_description = "Try again or use Apple OCR without a download."
 retry = "Retry"
 use_installed = "Use downloaded model"
-installed = "The model is ready. Use it or switch to Apple OCR. Permanent Share uses Apple OCR when you select a language."
+installed = "The model is ready. Use it or switch to Apple OCR. Cap uses Apple OCR when you select a language."
 
 [text_capture.link]
 copy = "Copy"
@@ -5384,7 +5384,7 @@ title = "Found a link"
 [text_capture.settings]
 reader = "Text reader"
 manage_reader = "Manage…"
-reader_description = "Choose between the downloaded model and Apple’s built-in reader. If you select a language, Permanent Share uses Apple OCR."
+reader_description = "Choose between the downloaded model and Apple’s built-in reader. If you select a language, Cap uses Apple OCR."
 ask_before_opening_links = "Ask before opening links"
 ask_before_opening_links_description = "A link in a QR code offers Open and Copy. When off, the link is copied right away."
 automatic_language = "Detect language"
@@ -5410,7 +5410,7 @@ copied_words = { one = "Copied {count} word", other = "Copied {count} words", co
 failed = "No text found there"
 initializing = "Getting text recognition ready. This happens after an install or macOS update."
 keep_lines = { text = "Keep lines", context = "Switch on the Copy Text from Screen result: copy the text with its line breaks." }
-needs_tesseract = { text = "Copy text needs Tesseract. Install it with your package manager, then try again.", context = "Linux, on a distribution Permanent Share has no install command for. Tesseract is a product name; keep it." }
+needs_tesseract = { text = "Copy text needs Tesseract. Install it with your package manager, then try again.", context = "Linux, on a distribution Cap has no install command for. Tesseract is a product name; keep it." }
 needs_tesseract_command = { text = "Copy text needs Tesseract. Run this command to install it:", context = "Linux. Tesseract is a product name; keep it. The install command follows on its own line." }
 not_ready = "Text recognition is warming up. Try again shortly."
 paragraphs = { text = "Paragraphs", context = "Switch on the Copy Text from Screen result: copy the text joined into paragraphs." }
@@ -5422,9 +5422,9 @@ unreadable = { text = "Couldn't read that area", context = "Copy Text from Scree
 edit_not_ready = "Edits aren't ready. Try again."
 drag_me = { text = "Drag me", context = "Handle on a pinned screenshot that drags the image into another app." }
 error_no_screenshot = "Take a screenshot first, then pin it."
-error_save = "Permanent Share couldn't save this screenshot."
+error_save = "Cap couldn't save this screenshot."
 error_title = "Couldn't pin the screenshot"
-error_unreadable = "Permanent Share couldn't open this image."
+error_unreadable = "Cap couldn't open this image."
 zoom_badge = { text = "{percent}%", context = "A pinned screenshot's zoom or opacity as a whole percentage, for example 100%." }
 tooltip_lock = "Click-through"
 
@@ -5786,20 +5786,20 @@ background = "Add background (B)"
 crop_resize = "Crop & resize (K)"
 
 [screenshot_canvas.redraw]
-failed = "Permanent Share couldn't redraw this screenshot's redactions, so nothing was copied, saved or shared. Open it in the editor to redo them."
+failed = "Cap couldn't redraw this screenshot's redactions, so nothing was copied, saved or shared. Open it in the editor to redo them."
 failed_title = "Couldn't prepare the screenshot"
 
 [screenshot_canvas.save]
 done_tooltip = "Done (Ctrl+S)"
 done_tooltip_mac = "Done (⌘S)"
 failed = "Couldn't save. Try again."
-format_help = "Permanent Share files stay editable. Images don't."
+format_help = "Cap files stay editable. Images don't."
 format_image = { text = "{format} image", context = "{format} is a file format such as PNG or JPEG." }
 format_label = "Format:"
-previous_kept = { text = "Couldn't save. Your previous Permanent Share file is at {path}", context = "{path} is the full path of a hidden folder where the Permanent Share file the save would have replaced was left." }
-project = "Permanent Share file (editable)"
+previous_kept = { text = "Couldn't save. Your previous Cap file is at {path}", context = "{path} is the full path of a hidden folder where the Cap file the save would have replaced was left." }
+project = "Cap file (editable)"
 redactions_detail = "Export as an image to share it with the redactions locked in."
-redactions_title = "Redactions can be undone in a Permanent Share file"
+redactions_title = "Redactions can be undone in a Cap file"
 save_as = "Export…"
 save_as_tooltip = "Export (Ctrl+Shift+S)"
 save_as_tooltip_mac = "Export (⇧⌘S)"
@@ -5816,31 +5816,31 @@ title = "Window"
 fit = "Fit"
 
 [login_item]
-failed_message = "Your system didn't allow it. Check Permanent Share in your login or startup items, then try again in Settings, General."
-failed_title = "Permanent Share can't open at login"
+failed_message = "Your system didn't allow it. Check Cap in your login or startup items, then try again in Settings, General."
+failed_title = "Cap can't open at login"
 offer_accept = "Open at login"
 offer_cancel = "Not now"
-offer_message = "Your screenshot keys only work while Permanent Share is running. Permanent Share can start in the background each time you log in. You can change this in Settings, General."
-offer_message_linux = "Your screenshot keys only work while Permanent Share is running. Permanent Share can open each time you log in. You can change this in Settings, General."
-offer_title = "Open Permanent Share at login?"
-with_keys = "Also open Permanent Share at login, so the keys work after a restart"
+offer_message = "Your screenshot keys only work while Cap is running. Cap can start in the background each time you log in. You can change this in Settings, General."
+offer_message_linux = "Your screenshot keys only work while Cap is running. Cap can open each time you log in. You can change this in Settings, General."
+offer_title = "Open Cap at login?"
+with_keys = "Also open Cap at login, so the keys work after a restart"
 
 [print_screen]
 accept = "Use Print Screen"
 cancel = "Not now"
-failed_message = "Permanent Share could not change the Windows setting. Turn off \"Use the Print screen key to open screen capture\" in Settings, Accessibility, Keyboard, then try again."
+failed_message = "Cap could not change the Windows setting. Turn off \"Use the Print screen key to open screen capture\" in Settings, Accessibility, Keyboard, then try again."
 failed_title = "Print Screen still opens the Snipping Tool"
 give_back = "Give Print Screen back to Windows..."
 give_back_confirm = "Give back"
-give_back_message = "Permanent Share stops using Print Screen and puts the Windows setting back to its default."
-give_back_settings_message = "Permanent Share let go of Print Screen, but couldn't change the Windows setting. Turn it back on in Windows Settings."
+give_back_message = "Cap stops using Print Screen and puts the Windows setting back to its default."
+give_back_settings_message = "Cap let go of Print Screen, but couldn't change the Windows setting. Turn it back on in Windows Settings."
 give_back_settings_title = "Windows didn't take Print Screen back"
 give_back_title = "Give Print Screen back to Windows?"
-in_use_message = "Another app already uses Print Screen. Permanent Share left your shortcuts and the Windows setting as they were."
+in_use_message = "Another app already uses Print Screen. Cap left your shortcuts and the Windows setting as they were."
 in_use_title = "Print Screen is in use"
-message = "Windows opens the Snipping Tool when you press Print Screen. Permanent Share can turn that off and use Print Screen for the Screenshot area shortcut. You can turn it back on in Windows Settings."
+message = "Windows opens the Snipping Tool when you press Print Screen. Cap can turn that off and use Print Screen for the Screenshot area shortcut. You can turn it back on in Windows Settings."
 open_settings = "Open Settings"
-title = "Use Print Screen for Permanent Share screenshots?"
+title = "Use Print Screen for Cap screenshots?"
 use_print_screen = { text = "Use Print Screen for screenshots...", context = "Button: turns off the Windows Snipping Tool binding and binds Print Screen to the Screenshot area shortcut." }
 
 [capture_overlay.picker]
@@ -5879,11 +5879,11 @@ upload = "get a link"
 
 [wayland_shortcuts]
 approve = "Approve shortcuts"
-declined = "Permanent Share's shortcuts were not approved, so they may not work in every app."
-hyprland = "Hyprland runs app shortcuts only when you bind them in its config. Run hyprctl globalshortcuts to see Permanent Share's."
-pending = "Approve Permanent Share's shortcuts when your desktop asks."
-ready = "Permanent Share's shortcuts work in every app. Change them in your desktop's keyboard settings."
-unavailable = "This desktop does not let apps add global shortcuts, so Permanent Share's shortcuts may not work in every app."
+declined = "Cap's shortcuts were not approved, so they may not work in every app."
+hyprland = "Hyprland runs app shortcuts only when you bind them in its config. Run hyprctl globalshortcuts to see Cap's."
+pending = "Approve Cap's shortcuts when your desktop asks."
+ready = "Cap's shortcuts work in every app. Change them in your desktop's keyboard settings."
+unavailable = "This desktop does not let apps add global shortcuts, so Cap's shortcuts may not work in every app."
 
 [pro_link]
 badge = { text = "Pro", context = "Small marker beside Get Link in the screenshot editor on a plan without links." }
@@ -5909,9 +5909,9 @@ display = { text = "Display", context = "Screenshot of a whole display, shown in
 window = { text = "Window", context = "Screenshot of one window, shown in brackets in the screenshot's name." }
 
 [editor.voiceover]
-storage_failed = "Permanent Share couldn’t write the voiceover. Check the project folder and free disk space."
+storage_failed = "Cap couldn’t write the voiceover. Check the project folder and free disk space."
 storage_stopped = "Recording stopped early. Your voiceover may be incomplete. Check the available disk space."
-recovery = "Permanent Share couldn’t finish saving the voiceover. The recovery file may be incomplete."
+recovery = "Cap couldn’t finish saving the voiceover. The recovery file may be incomplete."
 playback_stopped = "Playback stopped before the end of the project."
 finish_before_closing = "Stop or discard your voiceover before closing the editor."
 interrupted = "The microphone stopped. Your voiceover was saved up to that point."
@@ -5919,7 +5919,7 @@ title = "Voiceover"
 busy = "Finish recording or importing before you start a voiceover."
 play_audio = "Play project audio while recording"
 system_default = "System default"
-permission = "Allow Permanent Share to use your microphone in System Settings."
+permission = "Allow Cap to use your microphone in System Settings."
 failed = "Couldn’t save the voiceover. Check your microphone and free disk space."
 starting = "Starting…"
 discard = "Discard"

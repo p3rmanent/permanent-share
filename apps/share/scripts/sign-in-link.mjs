@@ -21,5 +21,5 @@ await sql`
 	INSERT INTO login_links (token_hash, user_id, expires_at)
 	VALUES (${hash}, ${user.id}, now() + make_interval(hours => ${Number(hours)}))`;
 
-const origin = process.env.SITE_URL ?? "https://share.prmnt.is";
+const origin = process.env.SITE_URL ?? "http://localhost:3000";
 console.log(`${origin}/welcome#${token}`);

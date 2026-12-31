@@ -10,6 +10,15 @@ entitlements="$repo_root/apps/desktop-gpui/packaging/macos/Entitlements.plist"
 app="$repo_root/apps/desktop-gpui/target/$target/release/bundle/macos/Permanent Share.app"
 
 cd "$repo_root"
+for name in PERMANENT_SHARE_SITE PERMANENT_SHARE_SOURCE; do
+	value="${!name:?Set $name for the build and for this script}"
+	grep -qF "$value" "apps/desktop-gpui/target/$target/release/cap-gpui" \
+		|| { echo "error: the app was built without $name" >&2; exit 1; }
+done
+if git diff --quiet HEAD -- apps/desktop-gpui/icons; then
+	echo "error: the app icons are not in place" >&2
+	exit 1
+fi
 node scripts/bundle-gpui.mjs "$target" --skip-build --bundles app \
 	--config '{"bundle":{"createUpdaterArtifacts":false}}'
 

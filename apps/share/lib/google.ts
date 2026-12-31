@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { createRemoteJWKSet, errors, jwtVerify } from "jose";
 
-export const DOMAIN = "permanent.is";
+export const signInDomain = () =>
+	process.env.SIGN_IN_DOMAIN?.trim().toLowerCase() || null;
 
 export type Provider = {
 	issuers: string[];
@@ -58,7 +59,7 @@ export function authorizeUrl(provider: Provider, attempt: SignInAttempt) {
 			.update(attempt.verifier)
 			.digest("base64url"),
 		code_challenge_method: "S256",
-		hd: DOMAIN,
+		hd: signInDomain() ?? "",
 		prompt: "select_account",
 	}).toString();
 	return url.toString();
@@ -110,6 +111,8 @@ async function exchangeCode(
 // that owns the account. Without it, a private Google account that was once
 // opened with a company address would keep working after the person leaves.
 export function checkClaims(claims: Record<string, unknown>): GooglePerson {
+	const ours = signInDomain();
+	if (!ours) throw new SignInRefused("refused", "SIGN_IN_DOMAIN is not set");
 	const { sub, email, name, picture } = claims;
 	if (typeof sub !== "string" || !sub || typeof email !== "string") {
 		throw new SignInRefused("refused", "The ID token has no account");
@@ -118,7 +121,7 @@ export function checkClaims(claims: Record<string, unknown>): GooglePerson {
 	const [local, domain, ...rest] = address.split("@");
 	if (
 		rest.length > 0 ||
-		domain !== DOMAIN ||
+		domain !== ours ||
 		!/^[a-z0-9._%+'-]+$/.test(local ?? "")
 	) {
 		throw new SignInRefused("other_domain", "The address is not ours");
@@ -126,7 +129,7 @@ export function checkClaims(claims: Record<string, unknown>): GooglePerson {
 	if (claims.email_verified !== true) {
 		throw new SignInRefused("unverified", "The address is not verified");
 	}
-	if (claims.hd !== DOMAIN) {
+	if (claims.hd !== ours) {
 		throw new SignInRefused("other_domain", "The account is not a Workspace");
 	}
 	return {

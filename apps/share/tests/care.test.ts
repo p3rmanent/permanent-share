@@ -123,7 +123,7 @@ before(async () => {
 	trim = await import("../lib/trim.ts");
 	await db("INSERT INTO users (id, email, name) VALUES ($1, $2, 'Care')", [
 		owner,
-		`test-care-${owner}@permanent.is`,
+		`test-care-${owner}@example.org`,
 	]);
 });
 

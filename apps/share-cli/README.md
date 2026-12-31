@@ -1,13 +1,13 @@
 # permanent-share
 
-Upload a video file and get a `share.prmnt.is` link. Made for people and for agents. `pshare` is the short name.
+Upload a video file and get a link anyone can watch. Made for people and for agents. `pshare` is the short name.
 
 ```bash
 permanent-share upload demo.mp4 --title "New menu" --json
 ```
 
 ```json
-{"durationSeconds":26.4,"id":"0123456789abcde","state":"ready","title":"New menu","url":"https://share.prmnt.is/0123456789abcde"}
+{"durationSeconds":26.4,"id":"0123456789abcde","state":"ready","title":"New menu","url":"https://share.example.com/0123456789abcde"}
 ```
 
 ## Install
@@ -15,7 +15,8 @@ permanent-share upload demo.mp4 --title "New menu" --json
 On a Mac, with Rust, from this repo:
 
 ```bash
-bun install && bun run cap-setup && apps/share-cli/install.sh
+bun install && bun run cap-setup
+PERMANENT_SHARE_SITE=https://share.example.com apps/share-cli/install.sh
 ```
 
 This puts the tool in `~/.permanent-share/app` and links `permanent-share` and `pshare` in `~/.local/bin`.

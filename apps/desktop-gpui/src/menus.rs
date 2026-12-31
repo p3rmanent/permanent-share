@@ -1297,10 +1297,10 @@ mod tests {
         store::set_test_tauri_store_path(Some(directory.path().join("store.json")));
         cx.update(init);
         let cases = [
-            (None, "https://share.prmnt.is"),
+            (None, store::DEFAULT_SERVER_URL),
             (Some("https://cap.example.com/"), "https://cap.example.com"),
             (Some("http://localhost:3000"), "http://localhost:3000"),
-            (Some(""), "https://share.prmnt.is"),
+            (Some(""), store::DEFAULT_SERVER_URL),
         ];
         let mut opened = Vec::new();
         for (server, _) in cases {

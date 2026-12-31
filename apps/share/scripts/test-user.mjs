@@ -2,7 +2,7 @@ import "./env.mjs";
 import { createHash, randomBytes } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 
-const [email = "test-one@permanent.is", kind = "app"] = process.argv.slice(2);
+const [email = "test-one@example.org", kind = "app"] = process.argv.slice(2);
 if (!email.startsWith("test-")) {
 	console.error("Test accounts start with test-");
 	process.exit(1);

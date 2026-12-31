@@ -10,7 +10,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 bundle="$repo_root/apps/desktop-gpui/target/$target/release/bundle"
 app="$bundle/macos/Permanent Share.app"
 out="$bundle/permanent"
-repository="https://github.com/p3rmanent/permanent-share"
+repository="${PERMANENT_SHARE_SOURCE:?}"
 
 [[ -z "$notes_file" ]] || notes_file="$(cd "$(dirname "$notes_file")" && pwd)/$(basename "$notes_file")"
 cd "$repo_root/apps/desktop-gpui"

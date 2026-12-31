@@ -237,11 +237,12 @@ fn fail(errors: &[String]) -> ! {
 }
 
 /// The catalogs stay as Cap wrote them, so its updates merge cleanly. Our name
-/// goes in here: every standalone "Cap" becomes "Permanent Share".
+/// and link scheme go in here: every standalone "Cap" becomes "Permanent Share".
 fn branded(text: &str) -> String {
     const NAME: &str = "Cap";
     let mut out = String::with_capacity(text.len());
-    let mut rest = text;
+    let text = text.replace("cap-desktop://", "permanent-share://");
+    let mut rest = text.as_str();
     while let Some(at) = rest.find(NAME) {
         let after = &rest[at + NAME.len()..];
         let joined = |c: char| c.is_ascii_alphanumeric() || c == '_';

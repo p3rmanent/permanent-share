@@ -6,6 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
 	metadataBase: new URL(brand.origin),
 	title: { default: brand.name, template: `%s · ${brand.name}` },
+	icons: { icon: { url: "/logo.svg", type: "image/svg+xml" } },
 	robots: { index: false, follow: false },
 };
 

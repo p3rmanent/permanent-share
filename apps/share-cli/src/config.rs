@@ -5,7 +5,10 @@ use std::{
 
 const KEY_VARIABLE: &str = "PERMANENT_SHARE_KEY";
 const SERVER_VARIABLE: &str = "PERMANENT_SHARE_SERVER";
-const DEFAULT_SERVER: &str = "https://share.prmnt.is";
+const DEFAULT_SERVER: &str = match option_env!("PERMANENT_SHARE_SITE") {
+    Some(url) => url,
+    None => "https://share.example.com",
+};
 const HOME_VARIABLE: &str = "PERMANENT_SHARE_HOME";
 
 pub fn home() -> Result<PathBuf, String> {
@@ -200,16 +203,16 @@ mod tests {
     #[test]
     fn only_https_or_this_computer_may_receive_the_key() {
         assert_eq!(
-            check_server("https://share.prmnt.is/").unwrap(),
-            "https://share.prmnt.is"
+            check_server("https://share.example.com/").unwrap(),
+            "https://share.example.com"
         );
         assert!(check_server("http://localhost:4304").is_ok());
         for value in [
-            "http://share.prmnt.is",
-            "https://user:pass@share.prmnt.is",
-            "https://share.prmnt.is/?a=b",
+            "http://share.example.com",
+            "https://user:pass@share.example.com",
+            "https://share.example.com/?a=b",
             "ftp://localhost",
-            "share.prmnt.is",
+            "share.example.com",
         ] {
             assert!(check_server(value).is_err(), "{value}");
         }

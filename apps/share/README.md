@@ -1,6 +1,6 @@
 # Permanent Share
 
-Permanent's own tool for recording a screen and sharing it as a link. Record in the Mac app, stop, and `https://share.prmnt.is/<id>` plays for anyone who has it.
+A tool for recording a screen and sharing it as a link. Record in the Mac app, stop, and `https://share.example.com/<id>` plays for anyone who has it.
 
 This folder is the website: the watch page, the library, sign-in, trimming, transcripts and the API the Mac app uses. The Mac app is in [`apps/desktop-gpui`](../desktop-gpui). Both are built on [Cap](https://github.com/CapSoftware/Cap).
 
@@ -34,11 +34,15 @@ Put the settings in `.env.local`, which git ignores:
 | `CAP_WEBHOOK_SECRET` | Signs Cap Infra's messages to us. `bun run create-webhook` makes it |
 | `ASSEMBLY_API_KEY` | AssemblyAI key |
 | `CRON_SECRET` | Long random text. Vercel sends it with the scheduled checks |
-| `SITE_URL` | `http://localhost:3000` here, `https://share.prmnt.is` live |
+| `SITE_URL` | `http://localhost:3000` here, your own address live |
+| `SIGN_IN_DOMAIN` | The only email domain Google sign-in accepts. Without it Google sign-in is off |
+| `NEXT_PUBLIC_COMPANY_NAME`, `NEXT_PUBLIC_COMPANY_URL` | Name in page titles and the header, and where the header links |
+| `NEXT_PUBLIC_LOGO_SVG` | Logo as one `<svg viewBox="0 0 w h">…</svg>`. Uses the text colour |
+| `NEXT_PUBLIC_SOURCE_URL` | Repository with the code you run. The Source link, downloads and updates use it |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in, see below |
 | `TALK_TO_US_URL`, `TALK_TO_US_LABEL` | Optional link on the watch page |
 
-Never develop against the live database. At Permanent, `node scripts/dev-db.mjs <name>` makes a separate one and writes `.env.local`.
+Never develop against the live database. `node scripts/dev-db.mjs <name>` makes a separate one and writes `.env.local`.
 
 Checks:
 
@@ -64,13 +68,13 @@ Trimming runs for up to 30 minutes in one function, which needs Vercel Pro with 
 **Private link**, works without Google. It can be used once and expires after 7 days. A number at the end sets other hours:
 
 ```bash
-bun run sign-in-link name@permanent.is "First Last"
+bun run sign-in-link name@example.com "First Last"
 ```
 
-**Google**, for everyone with a `permanent.is` account:
+**Google**, for everyone at `SIGN_IN_DOMAIN`:
 
 1. In Google Cloud, set up the OAuth consent screen as **Internal**.
-2. Create an OAuth client of type **Web application** with the redirect address `https://share.prmnt.is/api/auth/callback/google`.
+2. Create an OAuth client of type **Web application** with the redirect address `https://share.example.com/api/auth/callback/google`.
 3. Add its two values to Vercel as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then deploy.
 
 The button appears by itself. Anyone who used a private link before keeps their videos, because the address is the same.
@@ -78,8 +82,8 @@ The button appears by itself. Anyone who used a private link before keeps their 
 ## Block someone
 
 ```bash
-bun run person block name@permanent.is
-bun run person unblock name@permanent.is
+bun run person block name@example.com
+bun run person unblock name@example.com
 ```
 
 Blocking ends every browser, Mac app and access key session at once and stops new sign-ins. Their videos stay and keep playing. Run it with the live `DATABASE_URL`.
@@ -105,4 +109,4 @@ Cap Infra is prepaid. `.github/workflows/share-credit.yml` checks the credit eve
 
 The code is under the [AGPL-3.0](../../LICENSE), like Cap, with some parts under the [MIT licence](../../licenses/LICENSE-MIT). Cap's copyright notices stay in place. If you run a changed version for others, you have to offer them its source.
 
-**Not covered by those licences:** the name Permanent, the Permanent logo and its fonts. They belong to Permanent or their makers. Replace them if you run your own copy.
+**Not covered by those licences:** the name Permanent Share, and any company name and logo you see on a running copy.

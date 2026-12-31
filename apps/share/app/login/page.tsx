@@ -3,23 +3,24 @@ import { LogoMark } from "@/components/logo";
 import ui from "@/components/ui/ui.module.css";
 import { currentUser } from "@/lib/auth";
 import { brand } from "@/lib/brand";
+import { signInDomain } from "@/lib/google";
 import { googleProvider } from "@/lib/google-provider";
 import { safeNext } from "@/lib/next-path";
 
 export const metadata = { title: "Sign in" };
 
-const PROBLEMS: Record<string, string> = {
+const problems = (): Record<string, string> => ({
 	cancelled: "Sign-in was cancelled.",
 	expired: "This sign-in took too long or was already used. Start again.",
 	refused: "Google's answer could not be checked. Start again.",
-	other_domain: "Use your permanent.is account. Other accounts can't sign in.",
+	other_domain: `Use your ${signInDomain()} account. Other accounts can't sign in.`,
 	unverified: "Google has not verified this address yet.",
 	unavailable: "Google can't be reached right now. Try again in a moment.",
 	too_many: "Too many tries. Wait ten minutes and start again.",
 	blocked: "This account no longer has access.",
 	other_account:
 		"This address belongs to a different Google account here. Ask the person who runs Permanent Share.",
-};
+});
 
 export default async function Login({
 	searchParams,
@@ -29,9 +30,10 @@ export default async function Login({
 	const search = await searchParams;
 	const next = safeNext([search.next].flat()[0]);
 	if (await currentUser()) redirect(next);
+	const known = problems();
 	const problem =
-		search.error && Object.hasOwn(PROBLEMS, search.error)
-			? PROBLEMS[search.error]
+		search.error && Object.hasOwn(known, search.error)
+			? known[search.error]
 			: null;
 	const connecting = next.startsWith("/connect?");
 	return (
@@ -46,7 +48,7 @@ export default async function Login({
 			{googleProvider() ? (
 				<>
 					<p className={ui.muted}>
-						For people at {brand.company}, with your permanent.is account.
+						For people at {brand.company}, with your {signInDomain()} account.
 					</p>
 					<a
 						href={`/api/auth/google?next=${encodeURIComponent(next)}`}

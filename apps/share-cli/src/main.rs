@@ -21,7 +21,7 @@ KEY
 
 EXAMPLES
   permanent-share upload demo.mp4 --title \"New menu\" --json
-  permanent-share delete https://share.prmnt.is/<id>";
+  permanent-share delete https://share.example.com/<id>";
 
 #[derive(Parser)]
 #[command(
