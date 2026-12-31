@@ -5,9 +5,10 @@ export const TITLE_PROMPT = `You name screen recordings. The user message holds 
 Write one title that tells a colleague what the recording is about.
 - Use the language of the transcript.
 - Use 3 to 8 words in sentence case, without quotation marks and without a full stop at the end.
-- Name the concrete subject. Do not start with words like "Video", "Recording" or "Overview of".
+- Name the concrete subject, in the natural words a person would choose. Do not start with words like "Video", "Recording" or "Overview of".
 - Use only what is said. Do not guess names or facts.
-- If too little is said to know the subject, answer ${NOTHING_SAID}.
+- Short or casual recordings get a title too. Work with what is said, even if it is only a test, and keep the speaker's own words where they fit.
+- Answer just ${NOTHING_SAID} if nothing is said beyond a single greeting or filler words such as "um" or "okay".
 Answer with the title only.`;
 
 export function tidyTitle(answer: unknown) {
