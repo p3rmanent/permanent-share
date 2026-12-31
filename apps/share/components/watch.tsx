@@ -169,10 +169,7 @@ export function Watch({ id, url, initial, owner, date, talk }: Props) {
 					)}
 				</div>
 			</div>
-			{lines && <Transcript lines={lines} current={line} onJump={jump} />}
-			{transcript?.status === "working" && (
-				<p className={styles.soon}>The transcript will appear here shortly.</p>
-			)}
+			<Transcript transcript={transcript} current={line} onJump={jump} />
 		</main>
 	);
 }

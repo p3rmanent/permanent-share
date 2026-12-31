@@ -108,66 +108,6 @@
 	animation: appear 240ms ease-out;
 }
 
-.soon {
-	margin: 40px 0 0;
-	color: var(--muted);
-}
-
-.transcript {
-	margin-top: 32px;
-	padding-top: 28px;
-	border-top: 1px solid var(--line);
-}
-
-.transcript h2 {
-	margin: 0 0 8px;
-	font-size: 16px;
-	font-weight: 550;
-}
-
-.transcript ol {
-	margin: 0 -8px;
-	padding: 0;
-	list-style: none;
-}
-
-.line {
-	display: grid;
-	grid-template-columns: 48px 1fr;
-	width: 100%;
-	padding: 8px;
-	border: 0;
-	border-radius: 8px;
-	background: transparent;
-	color: var(--dim);
-	font-size: 15px;
-	line-height: 22px;
-	text-align: left;
-	cursor: pointer;
-}
-
-.line[aria-current] {
-	background: var(--surface);
-	color: var(--text);
-}
-
-.stamp {
-	color: var(--muted);
-	font-variant-numeric: lining-nums tabular-nums;
-}
-
-@media (hover: hover) {
-	.line:hover {
-		background: var(--hover);
-		color: var(--text);
-	}
-
-	.line:hover .stamp {
-		text-decoration: underline;
-		text-underline-offset: 3px;
-	}
-}
-
 @media (max-width: 640px) {
 	.page {
 		width: 100%;
@@ -182,21 +122,6 @@
 		flex-direction: column;
 		gap: 16px;
 		padding: 16px 16px 0;
-	}
-
-	.transcript {
-		margin: 28px 16px 0;
-		padding-top: 24px;
-	}
-
-	.soon {
-		margin-top: 28px;
-		padding: 0 16px;
-	}
-
-	.line {
-		grid-template-columns: 46px 1fr;
-		padding-block: 9px;
 	}
 }
 
