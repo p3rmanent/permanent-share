@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { LogoMark } from "@/components/logo";
-import ui from "@/components/ui/ui.module.css";
+import { SignInCard } from "@/app/login/card";
+import { Button } from "@/components/ui/button";
 import { returnPath } from "@/lib/return-path";
 import { signIn } from "./actions";
 
@@ -24,38 +24,38 @@ export default function Welcome() {
 	}, []);
 
 	return (
-		<main className={ui.panel}>
+		<>
 			<title>Sign in · Permanent Share</title>
-			<LogoMark size={32} />
-			<h1>Welcome to Permanent Share</h1>
-			<p className={ui.muted}>
-				This link works once and signs you in on this browser.
-			</p>
-			{error ? (
-				<p role="alert" className={ui.error}>
-					{error}
-				</p>
-			) : (
-				<button
-					type="button"
-					className={ui.primary}
-					disabled={pending}
-					onClick={() =>
-						start(async () => {
-							const problem = await signIn(token.current, returnPath()).catch(
-								() => null,
-							);
-							setError(
-								problem === null
-									? "The connection failed. Open the link again."
-									: (problem ?? null),
-							);
-						})
-					}
-				>
-					{pending ? "Signing in…" : "Sign in"}
-				</button>
-			)}
-		</main>
+			<SignInCard
+				title="Welcome to Permanent Share"
+				problem={error}
+				action={
+					!error && (
+						<Button
+							variant="tertiary"
+							size="lg"
+							disabled={pending}
+							onClick={() =>
+								start(async () => {
+									const problem = await signIn(
+										token.current,
+										returnPath(),
+									).catch(() => null);
+									setError(
+										problem === null
+											? "The connection failed. Open the link again."
+											: (problem ?? null),
+									);
+								})
+							}
+						>
+							{pending ? "Signing in…" : "Sign in"}
+						</Button>
+					)
+				}
+			>
+				<p>This link works once and signs you in on this browser.</p>
+			</SignInCard>
+		</>
 	);
 }
