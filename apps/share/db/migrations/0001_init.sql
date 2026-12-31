@@ -101,7 +101,7 @@ CREATE TABLE glossary (
 
 CREATE UNIQUE INDEX glossary_term ON glossary (lower(term));
 
-INSERT INTO glossary (id, term) VALUES ('permanent', 'Permanent'), ('picnic', 'Picnic'), ('pronto', 'Pronto');
+INSERT INTO glossary (id, term) VALUES ('permanent', 'Permanent');
 
 CREATE TABLE webhook_events (
 	id text PRIMARY KEY,

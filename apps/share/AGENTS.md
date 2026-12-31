@@ -1,3 +1,7 @@
+# Permanent Share
+
+This repo is public. Commit only technical documentation: how to run, build, deploy and use the code, and how its parts talk to each other. Keep out plans, briefs, reports, meeting or status notes, costs, and names of people, customers or internal products. The same goes for comments, test data, commit messages and release notes.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

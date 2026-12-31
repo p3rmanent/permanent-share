@@ -1,6 +1,6 @@
 # Permanent Share: contract between the parts
 
-The schema is `db/migrations`. Change it only with a new numbered file. This page is the API. Changing either affects other lanes, so tell the main session.
+The schema is `db/migrations`. Change it only with a new numbered file. This page is the API. The Mac app, the website and the command line tool all rely on both.
 
 ## Words
 
@@ -54,18 +54,9 @@ Cap Infra connections sometimes stall. Use short timeouts and retry.
 
 The update route reads `update.json`, a file attached to our latest GitHub Release: `{ version, url, signature, notes }`. `url` must start with `https://github.com/p3rmanent/permanent-share/releases/download/`, `version` is `x.y.z`, and the platform is `darwin-aarch64`.
 
-## Who owns what
+## Styles
 
-| Part | Lane |
-|---|---|
-| `app/[videoId]`, `components/watch*`, `components/player*`, error and not-found pages, `app/download`, `app/globals.css` | Watch page |
-| `app/library`, `app/login`, `app/welcome`, `app/connect`, `app/settings`, `app/api/auth`, `lib/auth.ts`, `lib/videos.ts`, `lib/trim*`, scripts, README, `.github/workflows/share-*` | Library and server |
-| `lib/on-ready.ts`, `lib/transcripts*`, the captions and transcript routes, `apps/cli`, `apps/share-cli` with its skill | Transcripts and agents |
-| `apps/desktop-gpui`, recording crates, release workflow | Mac app |
-
-Shared style names live in `app/globals.css`: `--bg --surface --text --muted --line --accent --accent-text --danger --radius --font`. The watch page lane sets the values. Others use the names, and keep their own styles in CSS modules.
-
-A change outside your part: keep it tiny and name it in your report.
+Shared style names live in `app/globals.css`: `--bg --surface --text --muted --line --accent --accent-text --danger --radius --font`. Set values only there. Everything else uses the names and keeps its own styles in CSS modules.
 
 ## Server code
 

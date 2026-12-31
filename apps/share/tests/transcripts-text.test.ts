@@ -18,7 +18,7 @@ function speak(text: string, pauses: Record<number, number> = {}): Word[] {
 }
 
 const LONG =
-	"Yesterday we moved the Picnic components into the new library, and the buttons finally look right because Dr. Smith checked version 3.5 on a phone. Thank you for watching. Pronto still opens the old settings page, so I will fix that before Thursday.";
+	"Yesterday we moved the Screen components into the new library, and the buttons finally look right because Dr. Smith checked version 3.5 on a phone. Thank you for watching. Studio still opens the old settings page, so I will fix that before Thursday.";
 
 test("captions have at most two short lines and never overlap", () => {
 	const cues = captionCues(speak(LONG), "en");
@@ -34,7 +34,7 @@ test("captions have at most two short lines and never overlap", () => {
 
 test("a caption starts with a new sentence and after a pause", () => {
 	const cues = captionCues(speak(LONG), "en");
-	assert.ok(cues.some((cue) => cue.text.startsWith("Pronto still")));
+	assert.ok(cues.some((cue) => cue.text.startsWith("Studio still")));
 	const paused = captionCues(
 		speak("this is the menu and here comes the price list", { 4: 1200 }),
 		"en",
@@ -59,7 +59,7 @@ test("transcript lines are sentences, and titles do not end one", () => {
 		[
 			LONG.slice(0, LONG.indexOf(" Thank")),
 			"Thank you for watching.",
-			LONG.slice(LONG.indexOf("Pronto")),
+			LONG.slice(LONG.indexOf("Studio")),
 		],
 	);
 });

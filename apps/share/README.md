@@ -97,18 +97,9 @@ Backups are never deleted by the script. A video that was trimmed or deleted lat
 
 To read a dump: `pg_restore --dbname=<empty database> <file>.dump`.
 
-## What it costs
+## Credit check
 
-Cap Infra is prepaid. Prices on 30 December 2026, for 1440p:
-
-| | |
-|---|---|
-| Keeping 1,000 minutes for a month | $1.45 |
-| 1,000 minutes watched | $0.95 |
-
-AssemblyAI charges per recorded hour. The website uses Permanent's existing Vercel plan and Neon's free plan.
-
-`.github/workflows/share-credit.yml` checks the credit every morning and fails when less than $5 is left or uploads are blocked. GitHub then emails whoever last changed its schedule. When the credit runs out, Cap Infra stops uploads first and playback later. The same check by hand: `bun run check-credit`.
+Cap Infra is prepaid. `.github/workflows/share-credit.yml` checks the credit every morning and fails when less than $5 is left or uploads are blocked. GitHub then emails whoever last changed its schedule. When the credit runs out, Cap Infra stops uploads first and playback later. The same check by hand: `bun run check-credit`.
 
 ## Licences
 
